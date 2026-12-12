@@ -12,6 +12,34 @@ const lessonSets = {
         { word: "Scusa", answers: ["Dziękuję", "Dzień dobry", "Przepraszam", "Tak"], correct: "Przepraszam" },
         { word: "Sì", answers: ["Nie", "Tak", "Proszę", "Cześć"], correct: "Tak" },
         { word: "No", answers: ["Tak", "Dziękuję", "Nie", "Przepraszam"], correct: "Nie" }
+    ],
+    numbers: [
+        { word: "Uno", answers: ["Jeden", "Dwa", "Trzy", "Pięć"], correct: "Jeden" },
+        { word: "Due", answers: ["Cztery", "Dwa", "Pięć", "Jeden"], correct: "Dwa" },
+        { word: "Tre", answers: ["Dwa", "Trzy", "Cztery", "Pięć"], correct: "Trzy" },
+        { word: "Quattro", answers: ["Jeden", "Pięć", "Cztery", "Trzy"], correct: "Cztery" },
+        { word: "Cinque", answers: ["Pięć", "Dwa", "Jeden", "Cztery"], correct: "Pięć" }
+    ],
+    colors: [
+        { word: "Rosso", answers: ["Niebieski", "Czerwony", "Zielony", "Żółty"], correct: "Czerwony" },
+        { word: "Blu", answers: ["Zielony", "Czarny", "Niebieski", "Biały"], correct: "Niebieski" },
+        { word: "Verde", answers: ["Zielony", "Czerwony", "Żółty", "Czarny"], correct: "Zielony" },
+        { word: "Giallo", answers: ["Biały", "Żółty", "Niebieski", "Czerwony"], correct: "Żółty" },
+        { word: "Bianco", answers: ["Czarny", "Zielony", "Biały", "Żółty"], correct: "Biały" }
+    ],
+    family: [
+        { word: "Madre", answers: ["Ojciec", "Mama", "Siostra", "Brat"], correct: "Mama" },
+        { word: "Padre", answers: ["Mama", "Brat", "Ojciec", "Dziadek"], correct: "Ojciec" },
+        { word: "Fratello", answers: ["Siostra", "Brat", "Mama", "Tata"], correct: "Brat" },
+        { word: "Sorella", answers: ["Babcia", "Mama", "Siostra", "Brat"], correct: "Siostra" },
+        { word: "Famiglia", answers: ["Dom", "Rodzina", "Przyjaciel", "Szkoła"], correct: "Rodzina" }
+    ],
+    food: [
+        { word: "Acqua", answers: ["Chleb", "Woda", "Mleko", "Sok"], correct: "Woda" },
+        { word: "Pane", answers: ["Chleb", "Ser", "Woda", "Jabłko"], correct: "Chleb" },
+        { word: "Mela", answers: ["Gruszka", "Pomarańcza", "Jabłko", "Banan"], correct: "Jabłko" },
+        { word: "Latte", answers: ["Kawa", "Herbata", "Mleko", "Woda"], correct: "Mleko" },
+        { word: "Pizza", answers: ["Makaron", "Pizza", "Chleb", "Ser"], correct: "Pizza" }
     ]
 };
 
@@ -74,14 +102,15 @@ function getLevel() {
 function updateStats() {
     const level = getLevel();
     const levelXp = progress.xp % 50;
-    const completedCount = lessonSets ? progress.completed.filter(id => lessonSets[id]).length : 0;
+    const lessonIds = Object.keys(lessonSets);
+    const completedCount = progress.completed.filter(id => lessonSets[id]).length;
     const badges = Number(completedCount >= 1) + Number(progress.xp >= 20) + Number(progress.streak >= 3);
 
     xpCounter.textContent = `⭐ ${progress.xp} XP`;
     levelCounter.textContent = `Poziom ${level}`;
     streakCounter.textContent = `🔥 ${progress.streak} dni`;
     byId("summary-xp").textContent = progress.xp;
-    byId("summary-lessons").textContent = `${completedCount}/2`;
+    byId("summary-lessons").textContent = `${completedCount}/${lessonIds.length}`;
     byId("summary-badges").textContent = badges;
     byId("progress-level").textContent = `Poziom ${level}`;
     byId("level-rank").textContent = levelNames[Math.min(level - 1, levelNames.length - 1)];
@@ -93,7 +122,7 @@ function updateStats() {
     setBadge("badge-xp", progress.xp >= 20);
     setBadge("badge-streak", progress.streak >= 3);
 
-    ["greetings", "basics"].forEach(id => {
+    lessonIds.forEach(id => {
         byId(`complete-${id}`).hidden = !progress.completed.includes(id);
     });
 }
@@ -276,12 +305,21 @@ byId("word-search").addEventListener("input", event => {
 });
 
 const themeSelect = byId("theme-select");
-const savedTheme = localStorage.getItem(THEME_KEY) || "light";
-document.body.dataset.theme = savedTheme;
-themeSelect.value = savedTheme;
-themeSelect.addEventListener("change", () => {
-    document.body.dataset.theme = themeSelect.value;
-    localStorage.setItem(THEME_KEY, themeSelect.value);
-});
+const availableThemes = ["light", "dark", "italy", "ocean"];
+function applyTheme(theme) {
+    const safeTheme = availableThemes.includes(theme) ? theme : "light";
+    document.body.dataset.theme = safeTheme;
+    document.documentElement.style.colorScheme = safeTheme === "dark" ? "dark" : "light";
+    if (themeSelect) themeSelect.value = safeTheme;
+    try { localStorage.setItem(THEME_KEY, safeTheme); } catch (error) {
+        console.warn("Nie udało się zapisać motywu:", error);
+    }
+}
+let savedTheme = "light";
+try { savedTheme = localStorage.getItem(THEME_KEY) || "light"; } catch (error) {
+    console.warn("Nie udało się odczytać motywu:", error);
+}
+applyTheme(savedTheme);
+themeSelect?.addEventListener("change", () => applyTheme(themeSelect.value));
 
 updateStats();
