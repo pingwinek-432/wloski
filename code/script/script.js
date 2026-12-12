@@ -530,7 +530,11 @@ const heygenWordAudio = {
     "Arrivederci": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/arrivederci.mp3",
     "Scusa": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/scusa.mp3",
     "Grazie": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/grazie.mp3",
-    "Sì": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/s%C3%AC.mp3"
+    "Sì": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/s%C3%AC.mp3",
+    "No": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/no.mp3",
+    "Per favore": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/per%20favore.mp3",
+    "Uno": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/uno.mp3",
+    "Due": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/due.mp3"
 };
 
 // Dźwięki są ładowane dopiero po kliknięciu, żeby nie spowalniać startu strony.
