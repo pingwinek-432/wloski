@@ -121,6 +121,21 @@ function recordStudyDay() {
 
 import { speakItalian } from "./speech.js";
 
+const heygenWordAudio = {
+    "Ciao": "https://resource2.heygen.ai/text_to_speech/6c77674e5b0348969c897f23c4629465/4f653609f7ae41d7a5d6dc35e4cc5dd9/id=792623287aec498a8af0c22e4238b3c8.mp3",
+    "Buongiorno": "https://resource2.heygen.ai/text_to_speech/6c77674e5b0348969c897f23c4629465/4f653609f7ae41d7a5d6dc35e4cc5dd9/id=5be95ecf66cd4bc9afeee3fa0376f9c0.mp3"
+};
+
+function playItalianWord(word) {
+    const audioUrl = heygenWordAudio[word];
+    if (!audioUrl) {
+        speakItalian(word);
+        return;
+    }
+    const audio = new Audio(audioUrl);
+    audio.play().catch(() => speakItalian(word));
+}
+
 function startLesson(lessonId) {
     if (!lessonSets[lessonId]) return;
     activeLesson = lessonId;
@@ -223,11 +238,11 @@ byId("close-quiz").addEventListener("click", () => {
 });
 
 byId("speak-question").addEventListener("click", () => {
-    speakItalian(questionText.textContent);
+    playItalianWord(questionText.textContent);
 });
 
 document.querySelectorAll(".word-sound").forEach(button => {
-    button.addEventListener("click", () => speakItalian(button.dataset.word));
+    button.addEventListener("click", () => playItalianWord(button.dataset.word));
 });
 
 byId("word-search").addEventListener("input", event => {
