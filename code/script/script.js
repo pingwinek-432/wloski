@@ -75,6 +75,76 @@ const lessonSets = {
         { word: "Monumento", answers: ["Restauracja", "Dworzec", "Zabytek / pomnik", "Hotel"], correct: "Zabytek / pomnik" },
         { word: "Chiesa", answers: ["Muzeum", "Kościół", "Sklep", "Zamek"], correct: "Kościół" },
         { word: "Mappa", answers: ["Walizka", "Mapa", "Pocztówka", "Broszura"], correct: "Mapa" }
+    ],
+    restaurant: [
+        { word: "Il menù", answers: ["Menu", "Rachunek", "Kelner", "Stolik"], correct: "Menu" },
+        { word: "Il cameriere", answers: ["Kucharz", "Kelner", "Klient", "Właściciel"], correct: "Kelner" },
+        { word: "Vorrei...", answers: ["Nie chcę", "Poproszę...", "Gdzie jest...?", "Dziękuję"], correct: "Poproszę..." },
+        { word: "Il tavolo", answers: ["Stolik", "Talerz", "Widelec", "Szklanka"], correct: "Stolik" },
+        { word: "Il conto", answers: ["Menu", "Rachunek", "Napiwek", "Zamówienie"], correct: "Rachunek" }
+    ],
+    drinks: [
+        { word: "Il caffè", answers: ["Herbata", "Kawa", "Woda", "Sok"], correct: "Kawa" },
+        { word: "Il tè", answers: ["Mleko", "Sok", "Herbata", "Woda"], correct: "Herbata" },
+        { word: "Il succo", answers: ["Sok", "Kawa", "Lemoniada", "Wino"], correct: "Sok" },
+        { word: "L'acqua", answers: ["Mleko", "Woda", "Herbata", "Kawa"], correct: "Woda" },
+        { word: "Il latte", answers: ["Sok", "Woda", "Mleko", "Herbata"], correct: "Mleko" }
+    ],
+    dishes: [
+        { word: "La pasta", answers: ["Pizza", "Makaron", "Zupa", "Sałatka"], correct: "Makaron" },
+        { word: "La zuppa", answers: ["Zupa", "Chleb", "Ryba", "Ser"], correct: "Zupa" },
+        { word: "L'insalata", answers: ["Deser", "Sałatka", "Mięso", "Makaron"], correct: "Sałatka" },
+        { word: "Il formaggio", answers: ["Chleb", "Ser", "Ryż", "Owoc"], correct: "Ser" },
+        { word: "Il gelato", answers: ["Lody", "Ciasto", "Cukierek", "Jogurt"], correct: "Lody" }
+    ],
+    paying: [
+        { word: "Quanto costa?", answers: ["Gdzie jest?", "Ile kosztuje?", "Co polecasz?", "Czy jest wolne?"], correct: "Ile kosztuje?" },
+        { word: "Il conto, per favore", answers: ["Poproszę menu", "Poproszę rachunek", "Poproszę wodę", "Dziękuję bardzo"], correct: "Poproszę rachunek" },
+        { word: "Pagare", answers: ["Jeść", "Pić", "Płacić", "Zamawiać"], correct: "Płacić" },
+        { word: "La carta", answers: ["Gotówka", "Karta", "Moneta", "Cena"], correct: "Karta" },
+        { word: "In contanti", answers: ["Kartą", "Gotówką", "Za darmo", "Na wynos"], correct: "Gotówką" }
+    ],
+    cafe: [
+        { word: "La caffetteria", answers: ["Kawiarnia", "Hotel", "Sklep", "Szkoła"], correct: "Kawiarnia" },
+        { word: "Un cappuccino", answers: ["Herbata", "Cappuccino", "Sok", "Woda"], correct: "Cappuccino" },
+        { word: "Un cornetto", answers: ["Rogal", "Kanapka", "Ciastko", "Lody"], correct: "Rogal" },
+        { word: "Al banco", answers: ["Przy stoliku", "Przy barze", "Na zewnątrz", "W domu"], correct: "Przy barze" },
+        { word: "Da portare via", answers: ["Na miejscu", "Na wynos", "Na później", "Dla wszystkich"], correct: "Na wynos" }
+    ],
+    school: [
+        { word: "La scuola", answers: ["Dom", "Szkoła", "Sklep", "Park"], correct: "Szkoła" },
+        { word: "Il libro", answers: ["Zeszyt", "Książka", "Długopis", "Biurko"], correct: "Książka" },
+        { word: "La penna", answers: ["Długopis", "Książka", "Plecak", "Tablica"], correct: "Długopis" },
+        { word: "L'insegnante", answers: ["Uczeń", "Nauczyciel", "Dyrektor", "Kolega"], correct: "Nauczyciel" },
+        { word: "Lo zaino", answers: ["Plecak", "Ołówek", "Krzesło", "Lekcja"], correct: "Plecak" }
+    ],
+    weekdays: [
+        { word: "Lunedì", answers: ["Poniedziałek", "Wtorek", "Środa", "Piątek"], correct: "Poniedziałek" },
+        { word: "Martedì", answers: ["Środa", "Wtorek", "Czwartek", "Sobota"], correct: "Wtorek" },
+        { word: "Mercoledì", answers: ["Piątek", "Niedziela", "Środa", "Poniedziałek"], correct: "Środa" },
+        { word: "Venerdì", answers: ["Czwartek", "Piątek", "Wtorek", "Sobota"], correct: "Piątek" },
+        { word: "Domenica", answers: ["Sobota", "Poniedziałek", "Niedziela", "Środa"], correct: "Niedziela" }
+    ],
+    time: [
+        { word: "Che ore sono?", answers: ["Jaki dziś dzień?", "Która godzina?", "Gdzie jesteś?", "Ile to kosztuje?"], correct: "Która godzina?" },
+        { word: "L'una", answers: ["Pierwsza", "Druga", "Trzecia", "Czwarta"], correct: "Pierwsza" },
+        { word: "Mezzogiorno", answers: ["Północ", "Południe", "Wieczór", "Rano"], correct: "Południe" },
+        { word: "Mezzanotte", answers: ["Południe", "Północ", "Świt", "Popołudnie"], correct: "Północ" },
+        { word: "Oggi", answers: ["Jutro", "Wczoraj", "Dzisiaj", "Zawsze"], correct: "Dzisiaj" }
+    ],
+    routine: [
+        { word: "Svegliarsi", answers: ["Zasypiać", "Budzić się", "Jeść", "Czytać"], correct: "Budzić się" },
+        { word: "Fare colazione", answers: ["Jeść śniadanie", "Iść spać", "Iść do szkoły", "Gotować obiad"], correct: "Jeść śniadanie" },
+        { word: "Studiare", answers: ["Pracować", "Odpoczywać", "Uczyć się", "Biegać"], correct: "Uczyć się" },
+        { word: "Lavorare", answers: ["Spać", "Pracować", "Czytać", "Pływać"], correct: "Pracować" },
+        { word: "Dormire", answers: ["Jeść", "Pić", "Spać", "Wstawać"], correct: "Spać" }
+    ],
+    weather: [
+        { word: "Che tempo fa?", answers: ["Jaka jest pogoda?", "Która godzina?", "Jak się czujesz?", "Gdzie mieszkasz?"], correct: "Jaka jest pogoda?" },
+        { word: "C'è il sole", answers: ["Pada deszcz", "Świeci słońce", "Jest zimno", "Wieje wiatr"], correct: "Świeci słońce" },
+        { word: "Piove", answers: ["Śnieży", "Pada deszcz", "Jest gorąco", "Jest pochmurno"], correct: "Pada deszcz" },
+        { word: "Fa freddo", answers: ["Jest gorąco", "Jest zimno", "Jest słonecznie", "Jest wietrznie"], correct: "Jest zimno" },
+        { word: "Fa caldo", answers: ["Jest zimno", "Pada śnieg", "Jest gorąco", "Jest pochmurno"], correct: "Jest gorąco" }
     ]
 };
 
