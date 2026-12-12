@@ -198,3 +198,20 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* Odtwarzacz próbki głosu HeyGen */
+.voice-sample {
+    display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    margin: 0 0 22px; padding: 18px 20px; border: 1px solid #cfe2d3;
+    border-radius: 15px; background: #f1f8f2;
+}
+.voice-sample-copy { display: grid; gap: 4px; }
+.voice-sample-label { color: var(--green); font-size: .7rem; font-weight: 850; letter-spacing: .12em; }
+.voice-sample-copy strong { font-size: 1rem; }
+.voice-sample-copy > span:last-child { color: var(--muted); font-size: .88rem; }
+.voice-sample audio { width: min(100%, 330px); }
+@media (max-width: 650px) {
+    .voice-sample { align-items: stretch; flex-direction: column; }
+    .voice-sample audio { width: 100%; }
+}
