@@ -156,7 +156,10 @@ import { speakItalian } from "./speech.js";
 const heygenWordAudio = {
     "Ciao": "https://resource2.heygen.ai/text_to_speech/6c77674e5b0348969c897f23c4629465/4f653609f7ae41d7a5d6dc35e4cc5dd9/id=792623287aec498a8af0c22e4238b3c8.mp3",
     "Buongiorno": "https://resource2.heygen.ai/text_to_speech/6c77674e5b0348969c897f23c4629465/4f653609f7ae41d7a5d6dc35e4cc5dd9/id=5be95ecf66cd4bc9afeee3fa0376f9c0.mp3",
-    "Arrivederci": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/arrivederci.mp3"
+    "Arrivederci": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/arrivederci.mp3",
+    "Scusa": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/scusa.mp3",
+    "Grazie": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/grazie.mp3",
+    "Sì": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/si.mp3"
 };
 
 const heygenAudioPlayers = {};
@@ -323,3 +326,20 @@ applyTheme(savedTheme);
 themeSelect?.addEventListener("change", () => applyTheme(themeSelect.value));
 
 updateStats();
+
+
+// Okna Ustawienia i O stronie
+document.querySelectorAll("[data-open-dialog]").forEach(button => {
+    button.addEventListener("click", () => {
+        const dialog = byId(button.dataset.openDialog);
+        if (dialog && !dialog.open) dialog.showModal();
+    });
+});
+document.querySelectorAll("[data-close-dialog]").forEach(button => {
+    button.addEventListener("click", () => button.closest("dialog")?.close());
+});
+document.querySelectorAll("dialog.app-dialog").forEach(dialog => {
+    dialog.addEventListener("click", event => {
+        if (event.target === dialog) dialog.close();
+    });
+});
