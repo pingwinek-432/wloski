@@ -217,6 +217,147 @@ const lessonSets = {
         { word: "Fa freddo", answers: ["Jest gorąco", "Jest zimno", "Jest słonecznie", "Jest wietrznie"], correct: "Jest zimno" },
         { word: "Fa caldo", answers: ["Jest zimno", "Pada śnieg", "Jest gorąco", "Jest pochmurno"], correct: "Jest gorąco" }
     ]
+
+    a2_intro: [
+        { word: "Mi chiamo Luca", answers: ["Mam na imię Luca", "Mieszkam w Rzymie", "Lubię muzykę", "Mam dwadzieścia lat"], correct: "Mam na imię Luca" },
+        { word: "Abito vicino al centro", answers: ["Pracuję w centrum", "Mieszkam blisko centrum", "Idę do centrum", "Centrum jest daleko"], correct: "Mieszkam blisko centrum" },
+        { word: "Nel tempo libero", answers: ["W wolnym czasie", "W poniedziałek", "W zeszłym roku", "W przyszłym tygodniu"], correct: "W wolnym czasie" },
+        { word: "Sono appassionato di sport", answers: ["Nie lubię sportu", "Interesuję się sportem", "Uprawiam sport zawodowo", "Szukam boiska"], correct: "Interesuję się sportem" },
+        { word: "Piacere di conoscerti", answers: ["Miło cię poznać", "Do zobaczenia jutro", "Jak się nazywasz?", "Gdzie mieszkasz?"], correct: "Miło cię poznać" }
+    ],
+    a2_past: [
+        { word: "Ieri ho studiato", answers: ["Jutro będę się uczyć", "Wczoraj się uczyłem", "Dzisiaj odpoczywam", "Często czytam"], correct: "Wczoraj się uczyłem" },
+        { word: "Siamo andati al cinema", answers: ["Poszliśmy do kina", "Wracamy do domu", "Jesteśmy w szkole", "Pójdziemy do kina"], correct: "Poszliśmy do kina" },
+        { word: "Ho mangiato una pizza", answers: ["Zamówię pizzę", "Zjadłem pizzę", "Lubię pizzę", "Robię pizzę"], correct: "Zjadłem pizzę" },
+        { word: "La settimana scorsa", answers: ["W przyszłym tygodniu", "W zeszłym tygodniu", "W każdy weekend", "W tym miesiącu"], correct: "W zeszłym tygodniu" },
+        { word: "Che cosa hai fatto?", answers: ["Co zrobiłeś?", "Co teraz robisz?", "Co będziesz robić?", "Dokąd idziesz?"], correct: "Co zrobiłeś?" }
+    ],
+    a2_health: [
+        { word: "Mi fa male la testa", answers: ["Boli mnie głowa", "Mam dobry humor", "Jestem głodny", "Boli mnie noga"], correct: "Boli mnie głowa" },
+        { word: "Ho la febbre", answers: ["Jestem zmęczony", "Mam gorączkę", "Jest mi zimno", "Mam katar"], correct: "Mam gorączkę" },
+        { word: "Mi sento meglio", answers: ["Czuję się gorzej", "Czuję się lepiej", "Jestem spóźniony", "Jestem zajęty"], correct: "Czuję się lepiej" },
+        { word: "Ho bisogno di riposo", answers: ["Potrzebuję odpoczynku", "Potrzebuję wody", "Szukam lekarza", "Idę do szkoły"], correct: "Potrzebuję odpoczynku" },
+        { word: "Dov'è la farmacia?", answers: ["Gdzie jest apteka?", "Gdzie jest dworzec?", "Gdzie jest hotel?", "Gdzie jest szkoła?"], correct: "Gdzie jest apteka?" }
+    ],
+    a2_city: [
+        { word: "L'ufficio postale", answers: ["Poczta", "Biblioteka", "Dworzec", "Muzeum"], correct: "Poczta" },
+        { word: "La banca", answers: ["Bank", "Sklep", "Apteka", "Piekarnia"], correct: "Bank" },
+        { word: "Il municipio", answers: ["Ratusz", "Szpital", "Kino", "Park"], correct: "Ratusz" },
+        { word: "Devo prelevare", answers: ["Muszę wypłacić pieniądze", "Muszę kupić bilet", "Muszę zadzwonić", "Muszę odpocząć"], correct: "Muszę wypłacić pieniądze" },
+        { word: "È dall'altra parte della strada", answers: ["Jest po drugiej stronie ulicy", "Jest za miastem", "Jest obok dworca", "Jest na końcu parku"], correct: "Jest po drugiej stronie ulicy" }
+    ],
+    a2_hairdresser: [
+        { word: "Vorrei tagliare i capelli", answers: ["Chciałbym obciąć włosy", "Chciałbym umyć samochód", "Chciałbym kupić buty", "Chciałbym zmienić pokój"], correct: "Chciałbym obciąć włosy" },
+        { word: "Solo le punte", answers: ["Tylko końcówki", "Bardzo krótko", "Na czarno", "Na jutro"], correct: "Tylko końcówki" },
+        { word: "Lo shampoo", answers: ["Szampon", "Grzebień", "Lustro", "Ręcznik"], correct: "Szampon" },
+        { word: "Quanto tempo ci vuole?", answers: ["Ile to kosztuje?", "Ile to potrwa?", "O której otwieracie?", "Gdzie mam usiąść?"], correct: "Ile to potrwa?" },
+        { word: "Va benissimo così", answers: ["Tak jest bardzo dobrze", "To jest za krótkie", "Proszę poczekać", "Nie podoba mi się"], correct: "Tak jest bardzo dobrze" }
+    ],
+    a2_post: [
+        { word: "Vorrei spedire un pacco", answers: ["Chciałbym wysłać paczkę", "Chciałbym odebrać list", "Chciałbym kupić znaczek", "Chciałbym znaleźć adres"], correct: "Chciałbym wysłać paczkę" },
+        { word: "Il francobollo", answers: ["Znaczek pocztowy", "Koperta", "Paczka", "Pocztówka"], correct: "Znaczek pocztowy" },
+        { word: "Quanto pesa?", answers: ["Ile waży?", "Ile kosztuje?", "Jak daleko?", "Kiedy przyjdzie?"], correct: "Ile waży?" },
+        { word: "L'indirizzo", answers: ["Adres", "Numer telefonu", "Nazwisko", "Kod kraju"], correct: "Adres" },
+        { word: "Quando arriva?", answers: ["Kiedy przyjdzie?", "Gdzie to wysłać?", "Kto to odbierze?", "Ile to waży?"], correct: "Kiedy przyjdzie?" }
+    ],
+    a2_booking: [
+        { word: "Vorrei prenotare una camera", answers: ["Chciałbym zarezerwować pokój", "Chciałbym zamówić obiad", "Chciałbym kupić bilet", "Chciałbym wynająć rower"], correct: "Chciałbym zarezerwować pokój" },
+        { word: "Per due notti", answers: ["Na dwie noce", "Na dwa tygodnie", "Dla dwóch osób", "O drugiej godzinie"], correct: "Na dwie noce" },
+        { word: "A che ora è la partenza?", answers: ["O której jest odjazd?", "Gdzie jest wejście?", "Kiedy jest śniadanie?", "Ile kosztuje bilet?"], correct: "O której jest odjazd?" },
+        { word: "La conferma", answers: ["Potwierdzenie", "Rezerwacja", "Walizka", "Podróż"], correct: "Potwierdzenie" },
+        { word: "C'è una camera libera?", answers: ["Czy jest wolny pokój?", "Czy jest wolny stolik?", "Czy jest autobus?", "Czy jest bilet?"], correct: "Czy jest wolny pokój?" }
+    ],
+    a2_compare: [
+        { word: "Più grande", answers: ["Większy", "Mniejszy", "Tańszy", "Wolniejszy"], correct: "Większy" },
+        { word: "Meno caro", answers: ["Mniej drogi", "Bardzo drogi", "Największy", "Bardziej nowy"], correct: "Mniej drogi" },
+        { word: "Il migliore", answers: ["Najlepszy", "Najgorszy", "Najmniejszy", "Najstarszy"], correct: "Najlepszy" },
+        { word: "Come questo", answers: ["Taki jak ten", "Większy od tego", "Mniejszy od tego", "Inny niż tamten"], correct: "Taki jak ten" },
+        { word: "È più facile", answers: ["To jest łatwiejsze", "To jest trudniejsze", "To jest droższe", "To jest wolniejsze"], correct: "To jest łatwiejsze" }
+    ],
+    a2_phone: [
+        { word: "Pronto, chi parla?", answers: ["Halo, kto mówi?", "Dzień dobry, kto idzie?", "Proszę wejść", "Do kogo to jest?"], correct: "Halo, kto mówi?" },
+        { word: "Puoi richiamarmi?", answers: ["Możesz oddzwonić?", "Możesz napisać?", "Możesz poczekać?", "Możesz przyjść?"], correct: "Możesz oddzwonić?" },
+        { word: "La linea è occupata", answers: ["Linia jest zajęta", "Telefon jest nowy", "Nie ma zasięgu", "Bateria jest pełna"], correct: "Linia jest zajęta" },
+        { word: "Ti passo Marco", answers: ["Przełączę cię do Marco", "Poczekam na Marco", "Zadzwonię do Marco", "Napiszę do Marco"], correct: "Przełączę cię do Marco" },
+        { word: "Ci sentiamo dopo", answers: ["Usłyszymy się później", "Spotkamy się wczoraj", "Zobaczymy się rano", "Porozmawiajmy teraz"], correct: "Usłyszymy się później" }
+    ],
+    a2_seasons: [
+        { word: "La primavera", answers: ["Wiosna", "Lato", "Jesień", "Zima"], correct: "Wiosna" },
+        { word: "In autunno piove spesso", answers: ["Jesienią często pada", "Latem jest gorąco", "Zimą pada śnieg", "Wiosną wieje wiatr"], correct: "Jesienią często pada" },
+        { word: "Fa molto caldo", answers: ["Jest bardzo gorąco", "Jest bardzo zimno", "Pada deszcz", "Wieje wiatr"], correct: "Jest bardzo gorąco" },
+        { word: "La temperatura", answers: ["Temperatura", "Pogoda", "Chmura", "Burza"], correct: "Temperatura" },
+        { word: "Preferisco l'inverno", answers: ["Wolę zimę", "Lubię lato", "Nie lubię jesieni", "Wybieram wiosnę"], correct: "Wolę zimę" }
+    ],
+    b1_story: [
+        { word: "All'improvviso", answers: ["Nagle", "Na końcu", "Na początku", "Powoli"], correct: "Nagle" },
+        { word: "Mentre camminavo", answers: ["Kiedy spacerowałem", "Zanim wyszedłem", "Kiedy zasnąłem", "Gdy wróciłem"], correct: "Kiedy spacerowałem" },
+        { word: "Dopo qualche minuto", answers: ["Po kilku minutach", "Przed chwilą", "Za kilka dni", "Przez cały tydzień"], correct: "Po kilku minutach" },
+        { word: "Alla fine", answers: ["Na końcu", "Na początku", "W międzyczasie", "Następnego dnia"], correct: "Na końcu" },
+        { word: "È successo qualcosa", answers: ["Coś się wydarzyło", "Nic się nie stało", "Coś się zgubiło", "Ktoś zadzwonił"], correct: "Coś się wydarzyło" }
+    ],
+    b1_opinion: [
+        { word: "Secondo me", answers: ["Moim zdaniem", "Z twojej strony", "Na przykład", "Z tego powodu"], correct: "Moim zdaniem" },
+        { word: "Sono d'accordo", answers: ["Zgadzam się", "Nie rozumiem", "Nie pamiętam", "Mam wątpliwości"], correct: "Zgadzam się" },
+        { word: "Non sono convinto", answers: ["Nie jestem przekonany", "Jestem zachwycony", "Nie mam czasu", "Jestem gotowy"], correct: "Nie jestem przekonany" },
+        { word: "Da una parte", answers: ["Z jednej strony", "Z drugiej strony", "W każdym razie", "W tej chwili"], correct: "Z jednej strony" },
+        { word: "A mio parere", answers: ["Według mnie", "Według ciebie", "Na szczęście", "Niestety"], correct: "Według mnie" }
+    ],
+    b1_future: [
+        { word: "Mi piacerebbe viaggiare", answers: ["Chciałbym podróżować", "Podróżowałem wczoraj", "Nie lubię podróży", "Muszę wracać"], correct: "Chciałbym podróżować" },
+        { word: "Il mio obiettivo", answers: ["Mój cel", "Moja przeszłość", "Moja decyzja", "Mój problem"], correct: "Mój cel" },
+        { word: "Ho intenzione di studiare", answers: ["Zamierzam się uczyć", "Skończyłem naukę", "Uczę się od rana", "Nie chcę się uczyć"], correct: "Zamierzam się uczyć" },
+        { word: "In futuro", answers: ["W przyszłości", "W przeszłości", "W tej chwili", "W zeszłym roku"], correct: "W przyszłości" },
+        { word: "Spero di riuscirci", answers: ["Mam nadzieję, że mi się uda", "Wiem, że to niemożliwe", "Nie chcę próbować", "Muszę to kupić"], correct: "Mam nadzieję, że mi się uda" }
+    ],
+    b1_work: [
+        { word: "Il colloquio", answers: ["Rozmowa kwalifikacyjna", "Przerwa", "Wykład", "Spotkanie rodzinne"], correct: "Rozmowa kwalifikacyjna" },
+        { word: "Le competenze", answers: ["Umiejętności", "Obowiązki", "Wynagrodzenie", "Wakacje"], correct: "Umiejętności" },
+        { word: "Frequentare un corso", answers: ["Uczęszczać na kurs", "Prowadzić samochód", "Szukać pracy", "Odpoczywać"], correct: "Uczęszczać na kurs" },
+        { word: "L'esperienza", answers: ["Doświadczenie", "Wykształcenie", "Wynik", "Zadanie"], correct: "Doświadczenie" },
+        { word: "Lavoro a tempo pieno", answers: ["Pracuję na pełny etat", "Pracuję z domu", "Pracuję w weekend", "Szukam pracy"], correct: "Pracuję na pełny etat" }
+    ],
+    b1_tech: [
+        { word: "Scaricare un file", answers: ["Pobrać plik", "Usunąć zdjęcie", "Wysłać list", "Włączyć muzykę"], correct: "Pobrać plik" },
+        { word: "La password", answers: ["Hasło", "Ekran", "Klawiatura", "Ładowarka"], correct: "Hasło" },
+        { word: "Aggiornare il programma", answers: ["Zaktualizować program", "Zamknąć okno", "Zapisać dokument", "Wyłączyć komputer"], correct: "Zaktualizować program" },
+        { word: "La connessione è lenta", answers: ["Połączenie jest wolne", "Bateria jest słaba", "Ekran jest jasny", "Plik jest duży"], correct: "Połączenie jest wolne" },
+        { word: "Condividere una foto", answers: ["Udostępnić zdjęcie", "Wydrukować zdjęcie", "Zrobić zdjęcie", "Usunąć zdjęcie"], correct: "Udostępnić zdjęcie" }
+    ],
+    b1_culture: [
+        { word: "La tradizione", answers: ["Tradycja", "Podróż", "Wystawa", "Wiadomość"], correct: "Tradycja" },
+        { word: "La festa nazionale", answers: ["Święto narodowe", "Urodziny", "Festiwal filmowy", "Wakacje szkolne"], correct: "Święto narodowe" },
+        { word: "Un'opera d'arte", answers: ["Dzieło sztuki", "Przedstawienie", "Książka kucharska", "Zabytek"], correct: "Dzieło sztuki" },
+        { word: "La mostra", answers: ["Wystawa", "Koncert", "Parada", "Lekcja"], correct: "Wystawa" },
+        { word: "Celebrare insieme", answers: ["Świętować razem", "Podróżować samotnie", "Pracować wspólnie", "Uczyć się szybko"], correct: "Świętować razem" }
+    ],
+    b1_environment: [
+        { word: "La raccolta differenziata", answers: ["Segregacja odpadów", "Ochrona zabytków", "Prognoza pogody", "Energia słoneczna"], correct: "Segregacja odpadów" },
+        { word: "Risparmiare energia", answers: ["Oszczędzać energię", "Zużywać wodę", "Sadzać kwiaty", "Sortować ubrania"], correct: "Oszczędzać energię" },
+        { word: "L'inquinamento", answers: ["Zanieczyszczenie", "Oczyszczenie", "Krajobraz", "Ochrona"], correct: "Zanieczyszczenie" },
+        { word: "Proteggere la natura", answers: ["Chronić przyrodę", "Podziwiać miasto", "Podróżować pociągiem", "Oszczędzać czas"], correct: "Chronić przyrodę" },
+        { word: "Le energie rinnovabili", answers: ["Odnawialne źródła energii", "Paliwa kopalne", "Zasoby wody", "Odpady domowe"], correct: "Odnawialne źródła energii" }
+    ],
+    b1_problems: [
+        { word: "Ho un problema con la prenotazione", answers: ["Mam problem z rezerwacją", "Mam pytanie o drogę", "Chcę zmienić termin", "Zgubiłem bilet"], correct: "Mam problem z rezerwacją" },
+        { word: "Potrebbe aiutarmi?", answers: ["Czy mógłby mi pan pomóc?", "Czy może pan poczekać?", "Czy mogę zapłacić?", "Czy mogę wejść?"], correct: "Czy mógłby mi pan pomóc?" },
+        { word: "Propongo una soluzione", answers: ["Proponuję rozwiązanie", "Szukam odpowiedzi", "Zgłaszam problem", "Zmieniam zdanie"], correct: "Proponuję rozwiązanie" },
+        { word: "È necessario controllare", answers: ["Trzeba sprawdzić", "Nie trzeba czekać", "Można zapłacić", "Warto odpocząć"], correct: "Trzeba sprawdzić" },
+        { word: "Possiamo trovare un accordo", answers: ["Możemy znaleźć porozumienie", "Możemy odwołać spotkanie", "Możemy cambiare strada", "Możemy zadzwonić później"], correct: "Możemy znaleźć porozumienie" }
+    ],
+    b1_people: [
+        { word: "Ci vediamo sabato?", answers: ["Widzimy się w sobotę?", "Pracujesz w sobotę?", "Wyjeżdżasz w sobotę?", "Uczysz się w sobotę?"], correct: "Widzimy się w sobotę?" },
+        { word: "Mi fa piacere rivederti", answers: ["Miło znów cię widzieć", "Nie chcę cię widzieć", "Miło cię poznać", "Do zobaczenia jutro"], correct: "Miło znów cię widzieć" },
+        { word: "Ci conosciamo da anni", answers: ["Znamy się od lat", "Poznaliśmy się wczoraj", "Mieszkamy obok siebie", "Pracujemy razem"], correct: "Znamy się od lat" },
+        { word: "Che ne dici di uscire?", answers: ["Co powiesz na wyjście?", "Dokąd teraz idziesz?", "Kiedy wracasz?", "Czy chcesz coś zjeść?"], correct: "Co powiesz na wyjście?" },
+        { word: "È stato un piacere", answers: ["To była przyjemność", "To było trudne", "To było daleko", "To było ciekawe"], correct: "To była przyjemność" }
+    ],
+    b1_debate: [
+        { word: "Da questo punto di vista", answers: ["Z tego punktu widzenia", "Z drugiej strony", "W tym samym czasie", "Na przykład"], correct: "Z tego punktu widzenia" },
+        { word: "Vorrei aggiungere che", answers: ["Chciałbym dodać, że", "Chciałbym zapytać, czy", "Muszę powiedzieć, że", "Nie zgadzam się, bo"], correct: "Chciałbym dodać, że" },
+        { word: "Tuttavia", answers: ["Jednak", "Dlatego", "Ponieważ", "Oprócz"], correct: "Jednak" },
+        { word: "In conclusione", answers: ["Podsumowując", "Na początku", "Na przykład", "W międzyczasie"], correct: "Podsumowując" },
+        { word: "È importante considerare", answers: ["Ważne jest, aby wziąć pod uwagę", "Warto o tym zapomnieć", "Nie trzeba tego zmieniać", "Trudno to zrozumieć"], correct: "Ważne jest, aby wziąć pod uwagę" }
+    ],
 };
 
 const STORAGE_KEY = "impara-italiano-progress-v2";
@@ -245,9 +386,9 @@ function loadProgress() {
 
 let progress = loadProgress();
 const levelLessonIds = {
-    A1: ["greetings", "basics", "numbers", "colors", "family", "food", "airport", "hotel", "directions", "transport"],
-    A2: ["sightseeing", "restaurant", "drinks", "dishes", "paying", "cafe", "school", "weekdays", "time", "routine"],
-    B1: ["weather", "shopping", "clothes", "prices", "sizes", "gifts", "home", "furniture", "sports", "hobbies", "weekend"]
+    A1: ["greetings","basics","numbers","colors","family","food","airport","hotel","directions","transport","sightseeing","restaurant","drinks","dishes","paying","cafe","school","weekdays","time","routine","weather","shopping","clothes","prices","sizes","gifts","home","furniture","sports","hobbies","weekend"],
+    A2: ["a2_intro","a2_past","a2_health","a2_city","a2_hairdresser","a2_post","a2_booking","a2_compare","a2_phone","a2_seasons"],
+    B1: ["b1_story","b1_opinion","b1_future","b1_work","b1_tech","b1_culture","b1_environment","b1_problems","b1_people","b1_debate"]
 };
 const levelOrder = ["A1", "A2", "B1"];
 
