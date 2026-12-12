@@ -437,3 +437,16 @@ body[data-theme] .site-header, body[data-theme] .site-footer { background:var(--
 }
 body[data-theme="dark"] .nav-illustration-learn { background:linear-gradient(145deg,#315f43,#254431); }
 body[data-theme="dark"] .nav-illustration-words { background:linear-gradient(145deg,#31536e,#263e59); }
+
+
+/* Nagłówek kolejnego modułu kursu */
+.module-heading {
+    margin: 42px 0 18px;
+    padding: 22px 24px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface-soft);
+}
+.module-heading .eyebrow { margin: 0 0 6px; color: var(--accent); font-size: .75rem; font-weight: 850; letter-spacing: .1em; }
+.module-heading h2 { margin: 0 0 6px; color: var(--text-main); }
+.module-heading p:last-child { margin: 0; color: var(--text-muted); }
