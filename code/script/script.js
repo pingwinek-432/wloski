@@ -360,6 +360,27 @@ const lessonSets = {
     ],
 };
 
+
+const sentenceModules = {"presentarsi":{"title":"Przedstaw się","icon":"👋","description":"Imię, wiek, pochodzenie, języki i kilka informacji o sobie.","sentences":[["Mi chiamo Anna.","Mam na imię Anna."],["Come ti chiami?","Jak masz na imię?"],["Ho tredici anni.","Mam trzynaście lat."],["Quanti anni hai?","Ile masz lat?"],["Sono polacco.","Jestem Polakiem."],["Sono polacca.","Jestem Polką."],["Vengo dalla Polonia.","Pochodzę z Polski."],["Di dove sei?","Skąd jesteś?"],["Abito a Varsavia.","Mieszkam w Warszawie."],["Dove abiti?","Gdzie mieszkasz?"],["Parlo polacco.","Mówię po polsku."],["Studio italiano.","Uczę się włoskiego."],["Parlo un po' di italiano.","Mówię trochę po włosku."],["Quali lingue parli?","Jakimi językami mówisz?"],["Sono uno studente.","Jestem uczniem."],["Sono una studentessa.","Jestem uczennicą."],["Mi piace la musica.","Lubię muzykę."],["Mi piace giocare ai videogiochi.","Lubię grać w gry komputerowe."],["Ho un fratello e una sorella.","Mam brata i siostrę."],["Vivo con la mia famiglia.","Mieszkam z moją rodziną."],["Piacere di conoscerti.","Miło cię poznać."],["Piacere, anche per me.","Mnie również miło."],["Questa è la mia amica.","To jest moja przyjaciółka."],["Lui è mio fratello.","On jest moim bratem."],["E tu, raccontami di te.","A ty opowiedz mi o sobie."]]},"dove_sei":{"title":"Opowiedz, gdzie jesteś","icon":"🗺️","description":"Mów, gdzie się znajdujesz, pytaj o drogę i opisuj okolicę.","sentences":[["Sono in Italia.","Jestem we Włoszech."],["Mi trovo a Roma.","Znajduję się w Rzymie."],["Dove sei?","Gdzie jesteś?"],["Sono in centro.","Jestem w centrum."],["Sono vicino alla stazione.","Jestem blisko dworca."],["La piazza è qui vicino.","Plac jest tutaj niedaleko."],["Dov'è il museo?","Gdzie jest muzeum?"],["Il museo è davanti alla banca.","Muzeum jest przed bankiem."],["La farmacia è a destra.","Apteka jest po prawej."],["La scuola è a sinistra.","Szkoła jest po lewej."],["Vai sempre dritto.","Idź cały czas prosto."],["Gira a destra alla prossima strada.","Skręć w prawo na następnej ulicy."],["Gira a sinistra al semaforo.","Skręć w lewo przy światłach."],["Quanto dista il centro?","Jak daleko jest centrum?"],["È molto lontano?","Czy to bardzo daleko?"],["È a cinque minuti a piedi.","To pięć minut pieszo."],["Sono in albergo.","Jestem w hotelu."],["La mia camera è al secondo piano.","Mój pokój jest na drugim piętrze."],["Cerco una fermata dell'autobus.","Szukam przystanku autobusowego."],["L'autobus arriva tra dieci minuti.","Autobus przyjedzie za dziesięć minut."],["Vorrei andare al Colosseo.","Chciałbym pojechać do Koloseum."],["Può indicarmi la strada?","Czy może mi pan wskazać drogę?"],["Mi sono perso.","Zgubiłem się."],["Ho una mappa sul telefono.","Mam mapę w telefonie."],["Grazie per il suo aiuto.","Dziękuję za pańską pomoc."]]},"al_caffe":{"title":"Zamawiaj w kawiarni","icon":"☕","description":"Zamawiaj napoje i przekąski, pytaj o ceny i rozmawiaj z obsługą.","sentences":[["Buongiorno, vorrei un cappuccino.","Dzień dobry, poproszę cappuccino."],["Vorrei un caffè, per favore.","Poproszę kawę."],["Avete un tavolo libero?","Czy macie wolny stolik?"],["Un tavolo per due, per favore.","Stolik dla dwóch osób, proszę."],["Posso vedere il menù?","Czy mogę zobaczyć menu?"],["Che cosa mi consiglia?","Co mi pan/pani poleca?"],["Prendo un tè caldo.","Wezmę gorącą herbatę."],["Vorrei anche un cornetto.","Poproszę również rogalika."],["Avete qualcosa senza latte?","Czy macie coś bez mleka?"],["Sono allergico alle noci.","Mam alergię na orzechy."],["Per me un succo d'arancia.","Dla mnie sok pomarańczowy."],["Con zucchero, per favore.","Z cukrem, proszę."],["Senza zucchero, grazie.","Bez cukru, dziękuję."],["È possibile pagare con la carta?","Czy można zapłacić kartą?"],["Quanto costa il cappuccino?","Ile kosztuje cappuccino?"],["Il conto, per favore.","Poproszę rachunek."],["Da portare via, per favore.","Na wynos, proszę."],["Vorrei un bicchiere d'acqua.","Poproszę szklankę wody."],["Possiamo sederci fuori?","Czy możemy usiąść na zewnątrz?"],["Questo tavolo è libero?","Czy ten stolik jest wolny?"],["La colazione è inclusa?","Czy śniadanie jest wliczone?"],["È tutto molto buono.","Wszystko jest bardzo dobre."],["Mi porta un altro cucchiaino?","Czy przyniesie mi pan/pani kolejną małą łyżeczkę?"],["Posso avere una bustina di zucchero?","Czy mogę prosić o saszetkę cukru?"],["Grazie, buona giornata!","Dziękuję, miłego dnia!"]]}};
+const sentenceLessonSets = {};
+const sentenceModuleIds = {};
+Object.entries(sentenceModules).forEach(([moduleId, module]) => {
+    sentenceModuleIds[moduleId] = [];
+    for (let i=0;i<25;i++) {
+        const id=moduleId+"_"+String(i+1).padStart(2,"0");
+        sentenceModuleIds[moduleId].push(id);
+        const questions=[];
+        for(let q=0;q<5;q++){
+            const index=(i+q)%module.sentences.length;
+            const pair=module.sentences[index];
+            const wrong=module.sentences.filter((_,n)=>n!==index).map(x=>x[1]);
+            const start=(index*3)%wrong.length;
+            questions.push({word:pair[0],correct:pair[1],answers:[pair[1],wrong[start],wrong[(start+1)%wrong.length],wrong[(start+2)%wrong.length]]});
+        }
+        sentenceLessonSets[id]=questions;
+    }
+});
+const allLessonSets={...lessonSets,...sentenceLessonSets};
 const STORAGE_KEY = "impara-italiano-progress-v2";
 const LEGACY_XP_KEY = "impara-italiano-xp";
 const THEME_KEY = "impara-italiano-theme";
@@ -435,8 +456,8 @@ function getLevel() {
 function updateStats() {
     const level = getLevel();
     const levelXp = progress.xp % 50;
-    const lessonIds = Object.keys(lessonSets);
-    const completedCount = progress.completed.filter(id => lessonSets[id]).length;
+    const lessonIds = Object.keys(allLessonSets);
+    const completedCount = progress.completed.filter(id => allLessonSets[id]).length;
     const badges = Number(completedCount >= 1) + Number(progress.xp >= 20) + Number(progress.streak >= 3);
 
     xpCounter.textContent = `⭐ ${progress.xp} XP`;
@@ -460,6 +481,7 @@ function updateStats() {
         if (marker) marker.hidden = !progress.completed.includes(id);
     });
     updateLevelPath();
+    updateSentenceModuleProgress();
 }
 
 function updateLevelPath() {
@@ -582,12 +604,36 @@ function shuffleArray(items) {
     return copy;
 }
 
+
+function renderSentenceModules(){
+ const root=byId("sentence-modules"); if(!root)return; root.replaceChildren();
+ Object.entries(sentenceModules).forEach(([moduleId,module,index])=>{
+  const section=document.createElement("section"); section.className="sentence-module";
+  const heading=document.createElement("div"); heading.className="sentence-module-heading";
+  heading.innerHTML=`<span class="sentence-module-icon">${module.icon}</span><div><p class="eyebrow">MODUŁ · 25 LEKCJI</p><h2>${module.title}</h2><p>${module.description}</p><div class="sentence-module-progress"><span id="sentence-progress-${moduleId}">0/25 ukończonych</span><span class="sentence-progress-track"><i id="sentence-fill-${moduleId}"></i></span></div></div>`;
+  section.appendChild(heading); const grid=document.createElement("div"); grid.className="sentence-lesson-grid";
+  sentenceModuleIds[moduleId].forEach((id,i)=>{
+   const card=document.createElement("article"); card.className="sentence-lesson-card";
+   card.innerHTML=`<span class="sentence-lesson-number">${i+1}</span><div class="sentence-lesson-copy"><strong>Lekcja ${i+1}</strong><small>5 ćwiczeń · całe zdania</small></div><button type="button" class="button sentence-start" data-sentence-lesson="${id}">Start</button>`;
+   grid.appendChild(card);
+  }); section.appendChild(grid); root.appendChild(section);
+ }); updateSentenceModuleProgress();
+}
+function updateSentenceModuleProgress(){
+ Object.entries(sentenceModuleIds).forEach(([moduleId,ids])=>{
+  const count=ids.filter(id=>progress.completed.includes(id)).length;
+  const label=byId("sentence-progress-"+moduleId),fill=byId("sentence-fill-"+moduleId);
+  if(label)label.textContent=count+"/25 ukończonych"; if(fill)fill.style.width=(count/25*100)+"%";
+  ids.forEach(id=>{const b=document.querySelector('[data-sentence-lesson="'+id+'"]');if(b){const done=progress.completed.includes(id);b.textContent=done?"Powtórz":"Start";b.parentElement.querySelector("small").textContent=done?"Ukończono ✓":"5 ćwiczeń · całe zdania";}});
+ });
+}
+
 function startLesson(lessonId) {
-    if (!lessonSets[lessonId]) return;
-    const button = document.querySelector(`[data-lesson="${lessonId}"]`);
+    if (!allLessonSets[lessonId]) return;
+    const button = document.querySelector(`[data-lesson="${lessonId}"], [data-sentence-lesson="${lessonId}"]`);
     if (button?.disabled) return;
     activeLesson = lessonId;
-    activeQuestionSet = shuffleArray(lessonSets[lessonId].map(question => ({ ...question, answers: [...question.answers] })));
+    activeQuestionSet = shuffleArray(allLessonSets[lessonId].map(question => ({ ...question, answers: [...question.answers] })));
     isReviewMode = false;
     activeReviewLevel = null;
     questionIndex = 0;
@@ -616,7 +662,7 @@ function exitLessonScreen() {
     lessonScreen.hidden = true;
     quizPanel.hidden = true;
     document.body.classList.remove("lesson-mode");
-    showAppView("learn");
+    showAppView(currentAppView);
 }
 
 function showQuestion() {
@@ -651,8 +697,8 @@ function showQuestion() {
     progressFill.style.width = `${percent}%`;
     quizProgress.setAttribute("aria-valuenow", String(Math.round(percent)));
     byId("question-instruction").textContent = isReverse
-        ? "Wybierz włoskie słowo pasujące do polskiego tłumaczenia."
-        : "Wybierz poprawne polskie tłumaczenie.";
+        ? "Wybierz włoskie zdanie pasujące do polskiego tłumaczenia."
+        : "Wybierz poprawne polskie tłumaczenie zdania.";
     questionText.textContent = currentPromptText;
     byId("speak-question").hidden = false;
     answersBox.replaceChildren();
@@ -732,7 +778,7 @@ function finishLesson() {
     answersBox.replaceChildren();
     feedback.textContent = isFirstCompletion
         ? `Zdobywasz ${lessonXp} XP! Ukończono Twoją pierwszą próbę tej lekcji.`
-        : "Ta lekcja jest już zaliczona. Możesz ją powtórzyć, aby utrwalić słówka!";
+        : "Ta lekcja jest już zaliczona. Możesz ją powtórzyć, aby utrwalić materiał!";
     feedback.className = "quiz-feedback good";
     nextButton.hidden = true;
 }
@@ -750,6 +796,10 @@ function nextQuestion() {
 document.querySelectorAll(".start-lesson").forEach(button => {
     button.addEventListener("click", () => startLesson(button.dataset.lesson));
 });
+byId("sentence-modules")?.addEventListener("click",event=>{
+ const button=event.target.closest("[data-sentence-lesson]"); if(button)startLesson(button.dataset.sentenceLesson);
+});
+
 
 nextButton.addEventListener("click", nextQuestion);
 document.querySelectorAll("[data-review-level]").forEach(button => {
@@ -795,8 +845,11 @@ try { savedTheme = localStorage.getItem(THEME_KEY) || "light"; } catch (error) {
 applyTheme(savedTheme);
 themeSelect?.addEventListener("change", () => applyTheme(themeSelect.value));
 
+renderSentenceModules();
 updateStats();
 
+
+document.querySelector("[data-open-lessons]")?.addEventListener("click",event=>{event.preventDefault();showAppView("lessons");});
 
 // Okna Ustawienia i O stronie
 document.querySelectorAll("[data-open-dialog]").forEach(button => {
@@ -816,10 +869,12 @@ document.querySelectorAll("dialog.app-dialog").forEach(dialog => {
 
 
 // Nawigacja między dwoma ekranami: Nauka i Słówka
+let currentAppView="words";
 function showAppView(viewName) {
     lessonScreen.hidden = true;
     document.body.classList.remove("lesson-mode");
-    const safeView = viewName === "words" ? "words" : "learn";
+    const safeView = ["words","pronunciation","lessons"].includes(viewName) ? viewName : "words";
+    currentAppView=safeView;
     document.querySelectorAll("[data-app-view]").forEach(section => {
         section.hidden = section.dataset.appView !== safeView;
     });
@@ -838,8 +893,7 @@ document.querySelectorAll("[data-view]").forEach(button => {
     button.addEventListener("click", () => showAppView(button.dataset.view));
 });
 
-let savedView = "learn";
-try { savedView = localStorage.getItem("impara-italiano-view") || "learn"; } catch (error) {
-    console.warn("Nie udało się odczytać ekranu:", error);
-}
+let savedView="words";
+try { savedView=localStorage.getItem("impara-italiano-view")||"words"; } catch(error) { console.warn("Nie udało się odczytać ekranu:",error); }
+if(savedView==="learn")savedView="words";
 showAppView(savedView);
