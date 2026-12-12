@@ -119,43 +119,7 @@ function recordStudyDay() {
     progress.lastStudy = today;
 }
 
-let speechRequestId = 0;
-
-function speakItalian(word) {
-    if (!("speechSynthesis" in window)) {
-        alert("Twoja przeglądarka nie obsługuje odtwarzania wymowy.");
-        return;
-    }
-
-    const requestId = ++speechRequestId;
-    const speech = window.speechSynthesis;
-
-    // Zatrzymaj poprzednie słowo, ale daj przeglądarce chwilę na wyczyszczenie kolejki.
-    speech.cancel();
-
-    window.setTimeout(() => {
-        if (requestId !== speechRequestId) return;
-
-        const utterance = new SpeechSynthesisUtterance(String(word).trim());
-        const italianVoice = speech.getVoices().find(voice =>
-            voice.lang && voice.lang.toLowerCase().replace("_", "-").startsWith("it")
-        );
-
-        utterance.lang = "it-IT";
-        if (italianVoice) utterance.voice = italianVoice;
-        utterance.rate = 0.82;
-        utterance.pitch = 1;
-        utterance.volume = 1;
-
-        utterance.onerror = event => {
-            if (event.error !== "canceled" && event.error !== "interrupted") {
-                console.warn("Problem z odtwarzaniem wymowy:", event.error);
-            }
-        };
-
-        speech.speak(utterance);
-    }, 120);
-}
+import { speakItalian } from "./speech.js";
 
 function startLesson(lessonId) {
     if (!lessonSets[lessonId]) return;
