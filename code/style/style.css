@@ -399,3 +399,41 @@ body[data-theme] .site-header, body[data-theme] .site-footer { background:var(--
     .dialog-heading { padding:20px 20px 15px; }
     .dialog-content { padding:20px; }
 }
+
+
+/* Graficzna nawigacja ekranów Nauka / Słówka */
+.main-nav { display:flex; align-items:center; gap:12px; padding-top:13px; padding-bottom:13px; }
+.nav-tile {
+    display:flex; align-items:center; gap:12px; min-width:190px;
+    padding:9px 16px 9px 9px; border:2px solid var(--line); border-radius:17px;
+    background:var(--surface); color:var(--text-main); text-align:left; cursor:pointer;
+    box-shadow:0 4px 14px rgba(20,50,35,.06);
+    transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.nav-tile:hover { transform:translateY(-2px); border-color:var(--accent); box-shadow:0 8px 22px rgba(20,50,35,.12); }
+.nav-tile.is-active { border-color:var(--accent); background:var(--surface-soft); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent); }
+.nav-illustration { position:relative; display:grid; place-items:center; flex:0 0 58px; width:58px; height:58px; overflow:hidden; border-radius:14px; font-size:1.8rem; }
+.nav-illustration > span { position:relative; z-index:1; filter:drop-shadow(0 2px 1px #0002); }
+.nav-illustration > i { position:absolute; right:4px; top:2px; z-index:2; font-size:.9rem; font-style:normal; }
+.nav-illustration-learn { background:radial-gradient(circle at 75% 20%,#fff4ad 0 12%,transparent 13%),linear-gradient(145deg,#c8f0d4,#7dc99a); }
+.nav-illustration-words { background:radial-gradient(circle at 20% 20%,#fff 0 8%,transparent 9%),linear-gradient(145deg,#c8e9ff,#8cb9ed); }
+.nav-tile-copy { display:grid; gap:3px; }
+.nav-tile-copy strong { color:var(--text-main); font-size:1rem; }
+.nav-tile-copy small { color:var(--text-muted); font-size:.75rem; }
+.nav-spacer { flex:1; }
+.main-nav .nav-action { padding:10px 12px; border-radius:10px; }
+.main-nav .nav-action:hover { background:var(--surface-soft); }
+[data-app-view][hidden] { display:none !important; }
+@media (max-width:720px) {
+    .main-nav { align-items:stretch; flex-wrap:wrap; gap:9px; }
+    .nav-tile { flex:1 1 145px; min-width:0; }
+    .nav-spacer { display:none; }
+    .main-nav .nav-action { flex:1 1 auto; }
+}
+@media (max-width:420px) {
+    .nav-tile { gap:8px; padding:7px; }
+    .nav-illustration { flex-basis:48px; width:48px; height:48px; font-size:1.5rem; }
+    .nav-tile-copy small { font-size:.68rem; }
+}
+body[data-theme="dark"] .nav-illustration-learn { background:linear-gradient(145deg,#315f43,#254431); }
+body[data-theme="dark"] .nav-illustration-words { background:linear-gradient(145deg,#31536e,#263e59); }
