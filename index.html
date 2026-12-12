@@ -17,10 +17,20 @@
             <span class="brand-flag">🇮🇹</span>
             <span>Impara <strong>Italiano</strong></span>
         </a>
+        <div class="header-tools">
+            <label class="theme-picker" for="theme-select">🎨 <span>Kolory</span>
+                <select id="theme-select" aria-label="Wybierz motyw kolorystyczny">
+                    <option value="light">Jasny</option>
+                    <option value="dark">Ciemny</option>
+                    <option value="italy">Włoska flaga</option>
+                    <option value="ocean">Ocean</option>
+                </select>
+            </label>
         <div class="header-stats" aria-label="Twoje postępy">
             <span class="stat-pill" id="xp-counter">⭐ 0 XP</span>
             <span class="stat-pill" id="level-counter">Poziom 1</span>
             <span class="stat-pill" id="streak-counter">🔥 0 dni</span>
+        </div>
         </div>
     </header>
 
@@ -188,7 +198,7 @@
             </div>
             <div class="progress-card">
                 <div class="progress-card-heading">
-                    <div><span class="eyebrow">TWÓJ POZIOM</span><h3 id="progress-level">Poziom 1</h3></div>
+                    <div><span class="eyebrow">TWÓJ POZIOM</span><h3 id="progress-level">Poziom 1</h3><p class="level-rank" id="level-rank">🐣 Początkujący</p></div>
                     <strong id="progress-xp">0 / 50 XP</strong>
                 </div>
                 <div class="progress-track"><div class="progress-fill" id="level-progress"></div></div>
