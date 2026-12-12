@@ -159,7 +159,7 @@ const heygenWordAudio = {
     "Arrivederci": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/arrivederci.mp3",
     "Scusa": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/scusa.mp3",
     "Grazie": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/grazie.mp3",
-    "Sì": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/si.mp3"
+    "Sì": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/s%C3%AC.mp3"
 };
 
 const heygenAudioPlayers = {};
