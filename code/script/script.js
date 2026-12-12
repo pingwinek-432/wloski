@@ -343,3 +343,31 @@ document.querySelectorAll("dialog.app-dialog").forEach(dialog => {
         if (event.target === dialog) dialog.close();
     });
 });
+
+
+// Nawigacja między dwoma ekranami: Nauka i Słówka
+function showAppView(viewName) {
+    const safeView = viewName === "words" ? "words" : "learn";
+    document.querySelectorAll("[data-app-view]").forEach(section => {
+        section.hidden = section.dataset.appView !== safeView;
+    });
+    document.querySelectorAll("[data-view]").forEach(button => {
+        const active = button.dataset.view === safeView;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", String(active));
+    });
+    try { localStorage.setItem("impara-italiano-view", safeView); } catch (error) {
+        console.warn("Nie udało się zapisać ekranu:", error);
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.querySelectorAll("[data-view]").forEach(button => {
+    button.addEventListener("click", () => showAppView(button.dataset.view));
+});
+
+let savedView = "learn";
+try { savedView = localStorage.getItem("impara-italiano-view") || "learn"; } catch (error) {
+    console.warn("Nie udało się odczytać ekranu:", error);
+}
+showAppView(savedView);
