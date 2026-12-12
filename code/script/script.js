@@ -67,7 +67,7 @@ const lessonSets = {
         { word: "Autobus", answers: ["Autobus", "Samochód", "Statek", "Metro"], correct: "Autobus" },
         { word: "Stazione", answers: ["Lotnisko", "Przystanek", "Dworzec", "Hotel"], correct: "Dworzec" },
         { word: "Fermata", answers: ["Przystanek", "Bilet", "Ulica", "Pociąg"], correct: "Przystanek" },
-        { word: " biglietteria", answers: ["Restauracja", "Kasa biletowa", "Poczekalnia", "Peron"], correct: "Kasa biletowa" }
+        { word: "Biglietteria", answers: ["Restauracja", "Kasa biletowa", "Poczekalnia", "Peron"], correct: "Kasa biletowa" }
     ],
     sightseeing: [
         { word: "Museo", answers: ["Muzeum", "Kościół", "Park", "Sklep"], correct: "Muzeum" },
