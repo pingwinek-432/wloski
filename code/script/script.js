@@ -352,7 +352,7 @@ function updateLevelPath() {
         if (reviewStatus) {
             reviewStatus.textContent = progress.reviews.includes(level)
                 ? "Powtórka zaliczona ✓ Możesz ją zrobić ponownie."
-                : (reviewUnlocked ? "Odblokowano! 20 losowych zadań." : `Ukończ ${ids.length} lekcji, aby odblokować.`);
+                : (!unlocked ? "Najpierw zalicz poprzedni poziom." : (reviewUnlocked ? "Odblokowano! 20 losowych zadań." : `Ukończ ${ids.length} lekcji, aby odblokować.`));
         }
     });
 }
