@@ -216,7 +216,7 @@ const lessonSets = {
         { word: "Piove", answers: ["Śnieży", "Pada deszcz", "Jest gorąco", "Jest pochmurno"], correct: "Pada deszcz" },
         { word: "Fa freddo", answers: ["Jest gorąco", "Jest zimno", "Jest słonecznie", "Jest wietrznie"], correct: "Jest zimno" },
         { word: "Fa caldo", answers: ["Jest zimno", "Pada śnieg", "Jest gorąco", "Jest pochmurno"], correct: "Jest gorąco" }
-    ]
+    ],
 
     a2_intro: [
         { word: "Mi chiamo Luca", answers: ["Mam na imię Luca", "Mieszkam w Rzymie", "Lubię muzykę", "Mam dwadzieścia lat"], correct: "Mam na imię Luca" },
@@ -342,7 +342,7 @@ const lessonSets = {
         { word: "Potrebbe aiutarmi?", answers: ["Czy mógłby mi pan pomóc?", "Czy może pan poczekać?", "Czy mogę zapłacić?", "Czy mogę wejść?"], correct: "Czy mógłby mi pan pomóc?" },
         { word: "Propongo una soluzione", answers: ["Proponuję rozwiązanie", "Szukam odpowiedzi", "Zgłaszam problem", "Zmieniam zdanie"], correct: "Proponuję rozwiązanie" },
         { word: "È necessario controllare", answers: ["Trzeba sprawdzić", "Nie trzeba czekać", "Można zapłacić", "Warto odpocząć"], correct: "Trzeba sprawdzić" },
-        { word: "Possiamo trovare un accordo", answers: ["Możemy znaleźć porozumienie", "Możemy odwołać spotkanie", "Możemy cambiare strada", "Możemy zadzwonić później"], correct: "Możemy znaleźć porozumienie" }
+        { word: "Possiamo trovare un accordo", answers: ["Możemy znaleźć porozumienie", "Możemy odwołać spotkanie", "Możemy zmienić drogę", "Możemy zadzwonić później"], correct: "Możemy znaleźć porozumienie" }
     ],
     b1_people: [
         { word: "Ci vediamo sabato?", answers: ["Widzimy się w sobotę?", "Pracujesz w sobotę?", "Wyjeżdżasz w sobotę?", "Uczysz się w sobotę?"], correct: "Widzimy się w sobotę?" },
