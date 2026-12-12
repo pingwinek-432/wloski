@@ -126,15 +126,30 @@ const heygenWordAudio = {
     "Buongiorno": "https://resource2.heygen.ai/text_to_speech/6c77674e5b0348969c897f23c4629465/4f653609f7ae41d7a5d6dc35e4cc5dd9/id=5be95ecf66cd4bc9afeee3fa0376f9c0.mp3"
 };
 
+const heygenAudioPlayers = {};
+
+function preloadHeyGenAudio() {
+    Object.entries(heygenWordAudio).forEach(([word, url]) => {
+        const audio = new Audio();
+        audio.preload = "auto";
+        audio.src = url;
+        audio.load();
+        heygenAudioPlayers[word] = audio;
+    });
+}
+
 function playItalianWord(word) {
-    const audioUrl = heygenWordAudio[word];
-    if (!audioUrl) {
+    const audio = heygenAudioPlayers[word];
+    if (!audio) {
         speakItalian(word);
         return;
     }
-    const audio = new Audio(audioUrl);
+
+    audio.currentTime = 0;
     audio.play().catch(() => speakItalian(word));
 }
+
+preloadHeyGenAudio();
 
 function startLesson(lessonId) {
     if (!lessonSets[lessonId]) return;
