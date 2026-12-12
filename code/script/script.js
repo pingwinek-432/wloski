@@ -533,30 +533,31 @@ const heygenWordAudio = {
     "Sì": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/s%C3%AC.mp3"
 };
 
+// Dźwięki są ładowane dopiero po kliknięciu, żeby nie spowalniać startu strony.
 const heygenAudioPlayers = {};
 
-function preloadHeyGenAudio() {
-    Object.entries(heygenWordAudio).forEach(([word, url]) => {
-        const audio = new Audio();
-        audio.preload = "auto";
-        audio.src = url;
-        audio.load();
-        heygenAudioPlayers[word] = audio;
-    });
-}
-
 function playItalianWord(word) {
-    const audio = heygenAudioPlayers[word];
-    if (!audio) {
+    const url = heygenWordAudio[word];
+    if (!url) {
         speakItalian(word);
         return;
     }
 
-    audio.currentTime = 0;
+    let audio = heygenAudioPlayers[word];
+    if (!audio) {
+        audio = new Audio(url);
+        audio.preload = "none";
+        heygenAudioPlayers[word] = audio;
+    }
+
+    try {
+        audio.pause();
+        audio.currentTime = 0;
+    } catch (error) {
+        // Przeglądarka może jeszcze przygotowywać plik; play() obsłuży ten przypadek.
+    }
     audio.play().catch(() => speakItalian(word));
 }
-
-preloadHeyGenAudio();
 
 function openLessonScreen(title, label) {
     document.querySelectorAll("[data-app-view]").forEach(section => { section.hidden = true; });
@@ -615,15 +616,27 @@ function exitLessonScreen() {
 
 function showQuestion() {
     answered = false;
-    const question = activeQuestionSet[questionIndex];
+    const question = activeQuestionSet?.[questionIndex];
+
+    // Zabezpieczenie: nie pokazuj pustego pytania, jeśli zestaw jest niekompletny.
+    if (!question || !question.word || !question.correct || !Array.isArray(question.answers)) {
+        questionText.textContent = "Nie udało się wczytać tego pytania.";
+        answersBox.replaceChildren();
+        feedback.textContent = "Wróć do ścieżki i uruchom lekcję ponownie.";
+        feedback.className = "quiz-feedback bad";
+        nextButton.hidden = true;
+        return;
+    }
+
     const isReverse = Math.random() < 0.45;
     currentPromptIsItalian = !isReverse;
     currentPromptText = isReverse ? question.correct : question.word;
     currentCorrectAnswer = isReverse ? question.word : question.correct;
 
-    const distractors = isReverse
-        ? activeQuestionSet.map(item => item.word).filter(word => word !== question.word)
-        : question.answers.filter(answer => answer !== question.correct);
+    const sourceOptions = isReverse
+        ? activeQuestionSet.map(item => item.word)
+        : question.answers;
+    const distractors = [...new Set(sourceOptions)].filter(value => value && value !== currentCorrectAnswer);
     const options = shuffleArray([currentCorrectAnswer, ...shuffleArray(distractors).slice(0, 3)]);
 
     questionNumber.textContent = `Pytanie ${questionIndex + 1} z ${activeQuestionSet.length}`;
