@@ -40,6 +40,41 @@ const lessonSets = {
         { word: "Mela", answers: ["Gruszka", "Pomarańcza", "Jabłko", "Banan"], correct: "Jabłko" },
         { word: "Latte", answers: ["Kawa", "Herbata", "Mleko", "Woda"], correct: "Mleko" },
         { word: "Pizza", answers: ["Makaron", "Pizza", "Chleb", "Ser"], correct: "Pizza" }
+    ],
+    airport: [
+        { word: "Aeroporto", answers: ["Lotnisko", "Hotel", "Dworzec", "Muzeum"], correct: "Lotnisko" },
+        { word: "Biglietto", answers: ["Paszport", "Bilet", "Walizka", "Mapa"], correct: "Bilet" },
+        { word: "Passaporto", answers: ["Bagaż", "Pociąg", "Paszport", "Samolot"], correct: "Paszport" },
+        { word: "Valigia", answers: ["Walizka", "Bilet", "Brama", "Samochód"], correct: "Walizka" },
+        { word: "Aereo", answers: ["Autobus", "Pociąg", "Statek", "Samolot"], correct: "Samolot" }
+    ],
+    hotel: [
+        { word: "Albergo", answers: ["Restauracja", "Hotel", "Sklep", "Lotnisko"], correct: "Hotel" },
+        { word: "Camera", answers: ["Pokój", "Klucz", "Łazienka", "Recepcja"], correct: "Pokój" },
+        { word: "Chiave", answers: ["Walizka", "Łóżko", "Klucz", "Okno"], correct: "Klucz" },
+        { word: "Prenotazione", answers: ["Rezerwacja", "Śniadanie", "Rachunek", "Adres"], correct: "Rezerwacja" },
+        { word: "Colazione", answers: ["Kolacja", "Obiad", "Śniadanie", "Przekąska"], correct: "Śniadanie" }
+    ],
+    directions: [
+        { word: "Dov'è...?", answers: ["Ile to kosztuje?", "Gdzie jest...?", "Która godzina?", "Jak się nazywasz?"], correct: "Gdzie jest...?" },
+        { word: "A destra", answers: ["W lewo", "Prosto", "W prawo", "Daleko"], correct: "W prawo" },
+        { word: "A sinistra", answers: ["W lewo", "W prawo", "Blisko", "Prosto"], correct: "W lewo" },
+        { word: "Dritto", answers: ["W prawo", "Prosto", "W lewo", "Za rogiem"], correct: "Prosto" },
+        { word: "Vicino", answers: ["Daleko", "Zamknięte", "Blisko", "Dalej"], correct: "Blisko" }
+    ],
+    transport: [
+        { word: "Treno", answers: ["Autobus", "Pociąg", "Samolot", "Rower"], correct: "Pociąg" },
+        { word: "Autobus", answers: ["Autobus", "Samochód", "Statek", "Metro"], correct: "Autobus" },
+        { word: "Stazione", answers: ["Lotnisko", "Przystanek", "Dworzec", "Hotel"], correct: "Dworzec" },
+        { word: "Fermata", answers: ["Przystanek", "Bilet", "Ulica", "Pociąg"], correct: "Przystanek" },
+        { word: " biglietteria", answers: ["Restauracja", "Kasa biletowa", "Poczekalnia", "Peron"], correct: "Kasa biletowa" }
+    ],
+    sightseeing: [
+        { word: "Museo", answers: ["Muzeum", "Kościół", "Park", "Sklep"], correct: "Muzeum" },
+        { word: "Piazza", answers: ["Ulica", "Plac", "Most", "Plaża"], correct: "Plac" },
+        { word: "Monumento", answers: ["Restauracja", "Dworzec", "Zabytek / pomnik", "Hotel"], correct: "Zabytek / pomnik" },
+        { word: "Chiesa", answers: ["Muzeum", "Kościół", "Sklep", "Zamek"], correct: "Kościół" },
+        { word: "Mappa", answers: ["Walizka", "Mapa", "Pocztówka", "Broszura"], correct: "Mapa" }
     ]
 };
 
