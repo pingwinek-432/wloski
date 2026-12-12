@@ -1,47 +1,155 @@
-const questions = [
-    { word: "Ciao", answers: ["Cześć", "Dziękuję", "Dobranoc", "Proszę"], correct: "Cześć" },
-    { word: "Buongiorno", answers: ["Do widzenia", "Dzień dobry", "Dobranoc", "Przepraszam"], correct: "Dzień dobry" },
-    { word: "Grazie", answers: ["Tak", "Nie", "Dziękuję", "Proszę"], correct: "Dziękuję" },
-    { word: "Arrivederci", answers: ["Do widzenia", "Cześć", "Dobry wieczór", "Witaj"], correct: "Do widzenia" },
-    { word: "Per favore", answers: ["Przepraszam", "Dziękuję", "Proszę", "Dzień dobry"], correct: "Proszę" }
-];
+const lessonSets = {
+    greetings: [
+        { word: "Ciao", answers: ["Cześć", "Dziękuję", "Dobranoc", "Proszę"], correct: "Cześć" },
+        { word: "Buongiorno", answers: ["Do widzenia", "Dzień dobry", "Dobranoc", "Przepraszam"], correct: "Dzień dobry" },
+        { word: "Buonasera", answers: ["Dobry wieczór", "Dzień dobry", "Do jutra", "Dziękuję"], correct: "Dobry wieczór" },
+        { word: "Arrivederci", answers: ["Cześć", "Witaj", "Do widzenia", "Proszę"], correct: "Do widzenia" },
+        { word: "Buonanotte", answers: ["Dzień dobry", "Dobranoc", "Dobry wieczór", "Dziękuję"], correct: "Dobranoc" }
+    ],
+    basics: [
+        { word: "Grazie", answers: ["Tak", "Dziękuję", "Przepraszam", "Nie"], correct: "Dziękuję" },
+        { word: "Per favore", answers: ["Proszę", "Do widzenia", "Dobranoc", "Cześć"], correct: "Proszę" },
+        { word: "Scusa", answers: ["Dziękuję", "Dzień dobry", "Przepraszam", "Tak"], correct: "Przepraszam" },
+        { word: "Sì", answers: ["Nie", "Tak", "Proszę", "Cześć"], correct: "Tak" },
+        { word: "No", answers: ["Tak", "Dziękuję", "Nie", "Przepraszam"], correct: "Nie" }
+    ]
+};
 
-const xpKey = "impara-italiano-xp";
-let xp = Number(localStorage.getItem(xpKey)) || 0;
+const STORAGE_KEY = "impara-italiano-progress-v2";
+const LEGACY_XP_KEY = "impara-italiano-xp";
+
+function loadProgress() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && typeof saved === "object") {
+            return {
+                xp: Number.isFinite(saved.xp) ? Math.max(0, saved.xp) : 0,
+                completed: Array.isArray(saved.completed) ? saved.completed : [],
+                streak: Number.isFinite(saved.streak) ? Math.max(0, saved.streak) : 0,
+                lastStudy: typeof saved.lastStudy === "string" ? saved.lastStudy : ""
+            };
+        }
+    } catch (error) {
+        console.warn("Nie udało się odczytać postępów:", error);
+    }
+    const oldXp = Number(localStorage.getItem(LEGACY_XP_KEY)) || 0;
+    return { xp: Math.max(0, oldXp), completed: [], streak: 0, lastStudy: "" };
+}
+
+let progress = loadProgress();
+let activeLesson = "greetings";
 let questionIndex = 0;
 let lessonXp = 0;
 let answered = false;
 
-const xpCounter = document.getElementById("xp-counter");
-const levelCounter = document.getElementById("level-counter");
-const quizPanel = document.getElementById("quiz");
-const questionNumber = document.getElementById("question-number");
-const quizScore = document.getElementById("quiz-score");
-const progressFill = document.getElementById("progress-fill");
-const questionText = document.getElementById("question-text");
-const answersBox = document.getElementById("answers");
-const feedback = document.getElementById("quiz-feedback");
-const nextButton = document.getElementById("next-question");
+const byId = id => document.getElementById(id);
+const xpCounter = byId("xp-counter");
+const levelCounter = byId("level-counter");
+const streakCounter = byId("streak-counter");
+const quizPanel = byId("quiz");
+const questionNumber = byId("question-number");
+const quizScore = byId("quiz-score");
+const progressFill = byId("progress-fill");
+const quizProgress = byId("quiz-progress");
+const questionText = byId("question-text");
+const answersBox = byId("answers");
+const feedback = byId("quiz-feedback");
+const nextButton = byId("next-question");
 
-function updateStats() {
-    xpCounter.textContent = `⭐ ${xp} XP`;
-    levelCounter.textContent = `Poziom ${Math.floor(xp / 50) + 1}`;
+function saveProgress() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+        localStorage.setItem(LEGACY_XP_KEY, String(progress.xp));
+    } catch (error) {
+        console.warn("Nie udało się zapisać postępów:", error);
+    }
 }
 
-function startLesson() {
+function getLevel() {
+    return Math.floor(progress.xp / 50) + 1;
+}
+
+function updateStats() {
+    const level = getLevel();
+    const levelXp = progress.xp % 50;
+    const completedCount = lessonSets ? progress.completed.filter(id => lessonSets[id]).length : 0;
+    const badges = Number(completedCount >= 1) + Number(progress.xp >= 20) + Number(progress.streak >= 3);
+
+    xpCounter.textContent = `⭐ ${progress.xp} XP`;
+    levelCounter.textContent = `Poziom ${level}`;
+    streakCounter.textContent = `🔥 ${progress.streak} dni`;
+    byId("summary-xp").textContent = progress.xp;
+    byId("summary-lessons").textContent = `${completedCount}/2`;
+    byId("summary-badges").textContent = badges;
+    byId("progress-level").textContent = `Poziom ${level}`;
+    byId("progress-xp").textContent = `${levelXp} / 50 XP`;
+    byId("level-progress").style.width = `${(levelXp / 50) * 100}%`;
+    byId("progress-hint").textContent = `${50 - levelXp} XP do następnego poziomu.`;
+
+    setBadge("badge-first", completedCount >= 1);
+    setBadge("badge-xp", progress.xp >= 20);
+    setBadge("badge-streak", progress.streak >= 3);
+
+    ["greetings", "basics"].forEach(id => {
+        byId(`complete-${id}`).hidden = !progress.completed.includes(id);
+    });
+}
+
+function setBadge(id, earned) {
+    const card = byId(id);
+    card.classList.toggle("earned", earned);
+    card.querySelector("em").textContent = earned ? "Zdobyto ✓" : "Nie zdobyto";
+}
+
+function todayKey() {
+    const date = new Date();
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+
+function yesterdayKey() {
+    const date = new Date();
+    date.setDate(date.getDate() - 1);
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+
+function recordStudyDay() {
+    const today = todayKey();
+    if (progress.lastStudy === today) return;
+    progress.streak = progress.lastStudy === yesterdayKey() ? progress.streak + 1 : 1;
+    progress.lastStudy = today;
+}
+
+function speakItalian(word) {
+    if (!("speechSynthesis" in window)) {
+        alert("Twoja przeglądarka nie obsługuje odtwarzania wymowy.");
+        return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(word);
+    utterance.lang = "it-IT";
+    utterance.rate = 0.88;
+    window.speechSynthesis.speak(utterance);
+}
+
+function startLesson(lessonId) {
+    if (!lessonSets[lessonId]) return;
+    activeLesson = lessonId;
     questionIndex = 0;
     lessonXp = 0;
     quizPanel.hidden = false;
-    quizPanel.scrollIntoView({ behavior: "smooth", block: "start" });
     showQuestion();
+    quizPanel.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function showQuestion() {
     answered = false;
+    const questions = lessonSets[activeLesson];
     const question = questions[questionIndex];
     questionNumber.textContent = `Pytanie ${questionIndex + 1} z ${questions.length}`;
     quizScore.textContent = `⭐ ${lessonXp} XP`;
-    progressFill.style.width = `${(questionIndex / questions.length) * 100}%`;
+    const percent = (questionIndex / questions.length) * 100;
+    progressFill.style.width = `${percent}%`;
+    quizProgress.setAttribute("aria-valuenow", String(Math.round(percent)));
     questionText.textContent = question.word;
     answersBox.replaceChildren();
     feedback.textContent = "";
@@ -61,8 +169,7 @@ function showQuestion() {
 function chooseAnswer(answer, chosenButton) {
     if (answered) return;
     answered = true;
-
-    const question = questions[questionIndex];
+    const question = lessonSets[activeLesson][questionIndex];
     const buttons = [...answersBox.querySelectorAll("button")];
     buttons.forEach(button => {
         button.disabled = true;
@@ -80,35 +187,68 @@ function chooseAnswer(answer, chosenButton) {
     }
 
     quizScore.textContent = `⭐ ${lessonXp} XP`;
-    nextButton.textContent = questionIndex === questions.length - 1 ? "Zakończ lekcję" : "Następne pytanie";
+    nextButton.textContent = questionIndex === lessonSets[activeLesson].length - 1 ? "Zakończ lekcję" : "Następne pytanie";
     nextButton.hidden = false;
 }
 
-function nextQuestion() {
-    if (!answered) return;
-
-    if (questionIndex < questions.length - 1) {
-        questionIndex++;
-        showQuestion();
-        return;
+function finishLesson() {
+    const isFirstCompletion = !progress.completed.includes(activeLesson);
+    if (isFirstCompletion) {
+        progress.completed.push(activeLesson);
+        progress.xp += lessonXp;
+        recordStudyDay();
+        saveProgress();
     }
-
-    xp += lessonXp;
-    localStorage.setItem(xpKey, String(xp));
     updateStats();
+
     progressFill.style.width = "100%";
+    quizProgress.setAttribute("aria-valuenow", "100");
     questionNumber.textContent = "Lekcja ukończona!";
     questionText.textContent = "Bravissimo! 🎉";
     answersBox.replaceChildren();
-    feedback.textContent = `Zdobywasz ${lessonXp} XP. Możesz powtórzyć lekcję i utrwalać słówka!`;
+    feedback.textContent = isFirstCompletion
+        ? `Zdobywasz ${lessonXp} XP! Ukończono Twoją pierwszą próbę tej lekcji.`
+        : "Ta lekcja jest już zaliczona. Możesz ją powtórzyć, aby utrwalić słówka!";
     feedback.className = "quiz-feedback good";
     nextButton.hidden = true;
 }
 
-document.getElementById("start-lesson").addEventListener("click", startLesson);
+function nextQuestion() {
+    if (!answered) return;
+    if (questionIndex < lessonSets[activeLesson].length - 1) {
+        questionIndex++;
+        showQuestion();
+    } else {
+        finishLesson();
+    }
+}
+
+document.querySelectorAll(".start-lesson").forEach(button => {
+    button.addEventListener("click", () => startLesson(button.dataset.lesson));
+});
+
 nextButton.addEventListener("click", nextQuestion);
-document.getElementById("close-quiz").addEventListener("click", () => {
+byId("close-quiz").addEventListener("click", () => {
     quizPanel.hidden = true;
+});
+
+byId("speak-question").addEventListener("click", () => {
+    speakItalian(questionText.textContent);
+});
+
+document.querySelectorAll(".word-sound").forEach(button => {
+    button.addEventListener("click", () => speakItalian(button.dataset.word));
+});
+
+byId("word-search").addEventListener("input", event => {
+    const query = event.target.value.trim().toLocaleLowerCase("pl");
+    let visibleCount = 0;
+    document.querySelectorAll(".word-card").forEach(card => {
+        const match = card.dataset.search.toLocaleLowerCase("pl").includes(query);
+        card.hidden = !match;
+        if (match) visibleCount++;
+    });
+    byId("empty-search").hidden = visibleCount !== 0;
 });
 
 updateStats();
