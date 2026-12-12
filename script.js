@@ -196,9 +196,9 @@ function finishLesson() {
     if (isFirstCompletion) {
         progress.completed.push(activeLesson);
         progress.xp += lessonXp;
-        recordStudyDay();
-        saveProgress();
     }
+    recordStudyDay();
+    saveProgress();
     updateStats();
 
     progressFill.style.width = "100%";
