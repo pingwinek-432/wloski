@@ -27,16 +27,21 @@
     </header>
 
     <nav class="main-nav" aria-label="Główna nawigacja">
-        <a href="#start">Start</a>
-        <a href="#lekcje">Lekcje</a>
-        <a href="#slownik">Słownik</a>
-        <a href="#postepy">Postępy</a>
+        <button class="nav-tile is-active" type="button" data-view="learn" aria-pressed="true">
+            <span class="nav-illustration nav-illustration-learn" aria-hidden="true"><span>📖</span><i>⭐</i></span>
+            <span class="nav-tile-copy"><strong>Nauka</strong><small>Lekcje i postępy</small></span>
+        </button>
+        <button class="nav-tile" type="button" data-view="words" aria-pressed="false">
+            <span class="nav-illustration nav-illustration-words" aria-hidden="true"><span>🔤</span><i>💬</i></span>
+            <span class="nav-tile-copy"><strong>Słówka</strong><small>Słownik i wymowa</small></span>
+        </button>
+        <span class="nav-spacer"></span>
         <button class="nav-action" type="button" data-open-dialog="settings-dialog">⚙️ Ustawienia</button>
         <button class="nav-action" type="button" data-open-dialog="about-dialog">ℹ️ O stronie</button>
     </nav>
 
     <main id="main">
-        <section class="hero" id="start">
+        <section class="hero" id="start" data-app-view="learn">
             <div class="hero-content">
                 <p class="eyebrow">CIAO! BENVENUTO!</p>
                 <h1>Włoski? <span>Andiamo!</span> 🚀</h1>
@@ -52,7 +57,7 @@
             </div>
         </section>
 
-        <section class="quick-stats" aria-label="Podsumowanie nauki">
+        <section class="quick-stats" aria-label="Podsumowanie nauki" data-app-view="learn">
             <article class="quick-stat">
                 <span class="quick-stat-icon">⭐</span>
                 <div><strong id="summary-xp">0</strong><span>zdobytych XP</span></div>
@@ -67,7 +72,7 @@
             </article>
         </section>
 
-        <section class="section" id="lekcje">
+        <section class="section" id="lekcje" data-app-view="learn">
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">IL TUO PERCORSO · TWOJA ŚCIEŻKA</p>
@@ -156,7 +161,7 @@
             </section>
         </section>
 
-        <section class="section word-section" id="slownik">
+        <section class="section word-section" id="slownik" data-app-view="words" hidden>
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">PICCOLO DIZIONARIO · MAŁY SŁOWNIK</p>
@@ -213,7 +218,7 @@
             <p class="empty-search" id="empty-search" hidden>Nie znaleziono takiego słowa. Spróbuj innego hasła.</p>
         </section>
 
-        <section class="section progress-section" id="postepy">
+        <section class="section progress-section" id="postepy" data-app-view="learn">
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">I TUOI PROGRESSI · TWOJE POSTĘPY</p>
