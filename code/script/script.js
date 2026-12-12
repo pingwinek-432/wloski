@@ -398,7 +398,7 @@ function showQuestion() {
     const questions = activeQuestionSet;
     const question = questions[questionIndex];
     questionNumber.textContent = `Pytanie ${questionIndex + 1} z ${questions.length}`;
-    quizScore.textContent = `⭐ ${lessonXp} XP`;
+    quizScore.textContent = isReviewMode ? `🎯 ${lessonXp / 2} / ${questions.length}` : `⭐ ${lessonXp} XP`;
     const percent = (questionIndex / questions.length) * 100;
     progressFill.style.width = `${percent}%`;
     quizProgress.setAttribute("aria-valuenow", String(Math.round(percent)));
@@ -430,7 +430,7 @@ function chooseAnswer(answer, chosenButton) {
 
     if (answer === question.correct) {
         lessonXp += 2;
-        feedback.textContent = "Świetnie! Poprawna odpowiedź. +2 XP 🎉";
+        feedback.textContent = isReviewMode ? "Świetnie! Poprawna odpowiedź. 🎉" : "Świetnie! Poprawna odpowiedź. +2 XP 🎉";
         feedback.classList.add("good");
     } else {
         chosenButton.classList.add("wrong");
@@ -438,8 +438,10 @@ function chooseAnswer(answer, chosenButton) {
         feedback.classList.add("bad");
     }
 
-    quizScore.textContent = `⭐ ${lessonXp} XP`;
-    nextButton.textContent = questionIndex === activeQuestionSet.length - 1 ? "Zakończ powtórkę" : "Następne pytanie";
+    quizScore.textContent = isReviewMode ? `🎯 ${lessonXp / 2} / ${activeQuestionSet.length}` : `⭐ ${lessonXp} XP`;
+    nextButton.textContent = questionIndex === activeQuestionSet.length - 1
+        ? (isReviewMode ? "Zakończ powtórkę" : "Zakończ lekcję")
+        : "Następne pytanie";
     nextButton.hidden = false;
 }
 
