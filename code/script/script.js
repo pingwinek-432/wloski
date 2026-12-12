@@ -223,16 +223,7 @@ function finishLesson() {
     }
     recordStudyDay();
     saveProgress();
-    const themeSelect = byId("theme-select");
-const savedTheme = localStorage.getItem(THEME_KEY) || "light";
-document.body.dataset.theme = savedTheme;
-themeSelect.value = savedTheme;
-themeSelect.addEventListener("change", () => {
-    document.body.dataset.theme = themeSelect.value;
-    localStorage.setItem(THEME_KEY, themeSelect.value);
-});
-
-updateStats();
+    updateStats();
 
     progressFill.style.width = "100%";
     quizProgress.setAttribute("aria-valuenow", "100");
@@ -282,6 +273,15 @@ byId("word-search").addEventListener("input", event => {
         if (match) visibleCount++;
     });
     byId("empty-search").hidden = visibleCount !== 0;
+});
+
+const themeSelect = byId("theme-select");
+const savedTheme = localStorage.getItem(THEME_KEY) || "light";
+document.body.dataset.theme = savedTheme;
+themeSelect.value = savedTheme;
+themeSelect.addEventListener("change", () => {
+    document.body.dataset.theme = themeSelect.value;
+    localStorage.setItem(THEME_KEY, themeSelect.value);
 });
 
 updateStats();
