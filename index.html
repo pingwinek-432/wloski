@@ -18,14 +18,6 @@
             <span>Impara <strong>Italiano</strong></span>
         </a>
         <div class="header-tools">
-            <label class="theme-picker" for="theme-select">🎨 <span>Kolory</span>
-                <select id="theme-select" aria-label="Wybierz motyw kolorystyczny">
-                    <option value="light">Jasny</option>
-                    <option value="dark">Ciemny</option>
-                    <option value="italy">Włoska flaga</option>
-                    <option value="ocean">Ocean</option>
-                </select>
-            </label>
         <div class="header-stats" aria-label="Twoje postępy">
             <span class="stat-pill" id="xp-counter">⭐ 0 XP</span>
             <span class="stat-pill" id="level-counter">Poziom 1</span>
@@ -39,6 +31,7 @@
         <a href="#lekcje">Lekcje</a>
         <a href="#slownik">Słownik</a>
         <a href="#postepy">Postępy</a>
+        <a href="#ustawienia">Ustawienia</a>
         <a href="#o-stronie">O stronie</a>
     </nav>
 
@@ -66,7 +59,7 @@
             </article>
             <article class="quick-stat">
                 <span class="quick-stat-icon">📚</span>
-                <div><strong id="summary-lessons">0/2</strong><span>ukończonych lekcji</span></div>
+                <div><strong id="summary-lessons">0/6</strong><span>ukończonych lekcji</span></div>
             </article>
             <article class="quick-stat">
                 <span class="quick-stat-icon">🏅</span>
@@ -106,6 +99,38 @@
                         <button class="button start-lesson" data-lesson="basics">Rozpocznij</button>
                     </div>
                     <span class="lesson-complete" id="complete-basics" hidden>✓ Ukończono</span>
+                </article>
+                <article class="lesson-card">
+                    <div class="lesson-card-top"><span class="lesson-icon">🔢</span><span class="lesson-level">POZIOM A1</span></div>
+                    <p class="lesson-tag">LEKCJA 3 · LICZBY</p>
+                    <h3>Liczby od 1 do 5</h3>
+                    <p>Poznaj pierwsze liczby i naucz się je rozpoznawać.</p>
+                    <div class="lesson-card-bottom"><span>5 pytań · ⭐ 10 XP</span><button class="button start-lesson" data-lesson="numbers">Rozpocznij</button></div>
+                    <span class="lesson-complete" id="complete-numbers" hidden>✓ Ukończono</span>
+                </article>
+                <article class="lesson-card">
+                    <div class="lesson-card-top"><span class="lesson-icon">🎨</span><span class="lesson-level">POZIOM A1</span></div>
+                    <p class="lesson-tag">LEKCJA 4 · KOLORY</p>
+                    <h3>Kolory</h3>
+                    <p>Naucz się nazw podstawowych kolorów po włosku.</p>
+                    <div class="lesson-card-bottom"><span>5 pytań · ⭐ 10 XP</span><button class="button start-lesson" data-lesson="colors">Rozpocznij</button></div>
+                    <span class="lesson-complete" id="complete-colors" hidden>✓ Ukończono</span>
+                </article>
+                <article class="lesson-card">
+                    <div class="lesson-card-top"><span class="lesson-icon">👨‍👩‍👧</span><span class="lesson-level">POZIOM A1</span></div>
+                    <p class="lesson-tag">LEKCJA 5 · RODZINA</p>
+                    <h3>Rodzina</h3>
+                    <p>Poznaj słowa mama, tata, brat i siostra.</p>
+                    <div class="lesson-card-bottom"><span>5 pytań · ⭐ 10 XP</span><button class="button start-lesson" data-lesson="family">Rozpocznij</button></div>
+                    <span class="lesson-complete" id="complete-family" hidden>✓ Ukończono</span>
+                </article>
+                <article class="lesson-card">
+                    <div class="lesson-card-top"><span class="lesson-icon">🍎</span><span class="lesson-level">POZIOM A1</span></div>
+                    <p class="lesson-tag">LEKCJA 6 · JEDZENIE</p>
+                    <h3>Jedzenie i napoje</h3>
+                    <p>Naucz się zamawiać proste rzeczy do jedzenia i picia.</p>
+                    <div class="lesson-card-bottom"><span>5 pytań · ⭐ 10 XP</span><button class="button start-lesson" data-lesson="food">Rozpocznij</button></div>
+                    <span class="lesson-complete" id="complete-food" hidden>✓ Ukończono</span>
                 </article>
             </div>
 
@@ -208,6 +233,20 @@
                 <article class="badge-card" id="badge-first"><span>🌱</span><strong>Pierwszy krok</strong><small>Ukończ pierwszą lekcję</small><em>Nie zdobyto</em></article>
                 <article class="badge-card" id="badge-xp"><span>⭐</span><strong>Mały mistrz</strong><small>Zdobądź 20 XP</small><em>Nie zdobyto</em></article>
                 <article class="badge-card" id="badge-streak"><span>🔥</span><strong>Wytrwałość</strong><small>Ucz się przez 3 dni z rzędu</small><em>Nie zdobyto</em></article>
+            </div>
+        </section>
+
+        <section class="section settings-section" id="ustawienia">
+            <div class="section-heading">
+                <div><p class="eyebrow">PERSONALIZZA · DOSTOSUJ</p><h2>⚙️ Ustawienia</h2><p>Dostosuj wygląd strony do swoich upodobań.</p></div>
+            </div>
+            <div class="settings-card">
+                <div class="settings-copy"><span class="settings-icon">🎨</span><div><h3>Motyw kolorystyczny</h3><p>Wybierz jasny, ciemny albo kolorowy wygląd strony.</p></div></div>
+                <label class="settings-theme-label" for="theme-select">Wybrany motyw
+                    <select id="theme-select" aria-label="Wybierz motyw kolorystyczny">
+                        <option value="light">☀️ Jasny</option><option value="dark">🌙 Ciemny</option><option value="italy">🇮🇹 Włoska flaga</option><option value="ocean">🌊 Ocean</option>
+                    </select>
+                </label>
             </div>
         </section>
 
