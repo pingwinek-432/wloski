@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impara Italiano 🇮🇹</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7f2;
+            color: #203b2e;
+        }
+
+        header {
+            background: #087c48;
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        nav {
+            background: #ffffff;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: #087c48;
+            text-decoration: none;
+            margin: 12px;
+            font-weight: bold;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 75px 20px;
+            background: linear-gradient(120deg, #087c48, #ffffff, #ce3038);
+        }
+
+        .hero h2 {
+            font-size: 38px;
+        }
+
+        .hero button {
+            padding: 15px 28px;
+            background: #087c48;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .lessons {
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            width: 230px;
+            border-radius: 15px;
+            box-shadow: 0 3px 12px #0001;
+        }
+
+        footer {
+            background: #203b2e;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🇮🇹 Impara Italiano!</h1>
+    <p>Twoja przygoda z językiem włoskim</p>
+</header>
+
+<nav>
+    <a href="#">Strona główna</a>
+    <a href="#lekcje">Lekcje</a>
+    <a href="#slowa">Słówka</a>
+    <a href="#quiz">Quiz</a>
+</nav>
+
+<section class="hero">
+    <h2>Ciao! 👋</h2>
+    <p>Naucz się włoskiego razem z nami!</p>
+    <button onclick="document.getElementById('lekcje').scrollIntoView({behavior:'smooth'})">
+        Rozpocznij naukę
+    </button>
+</section>
+
+<section class="lessons" id="lekcje">
+    <h2>📚 Nasza szkoła włoskiego</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>🔤 Słówka</h3>
+            <p>Poznawaj nowe włoskie słowa.</p>
+        </div>
+
+        <div class="card" id="slowa">
+            <h3>💬 Zwroty</h3>
+            <p>Ucz się codziennych rozmów.</p>
+        </div>
+
+        <div class="card" id="quiz">
+            <h3>🧠 Quizy</h3>
+            <p>Sprawdź swoją wiedzę.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>🇮🇹 Impara Italiano – ucz się z przyjemnością!</p>
+</footer>
+
+</body>
+</html>
