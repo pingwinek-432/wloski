@@ -27,13 +27,17 @@
     </header>
 
     <nav class="main-nav" aria-label="Główna nawigacja">
-        <button class="nav-tile is-active" type="button" data-view="learn" aria-pressed="true">
-            <span class="nav-illustration nav-illustration-learn" aria-hidden="true"><span>📖</span><i>⭐</i></span>
-            <span class="nav-tile-copy"><strong>Nauka</strong><small>Lekcje i postępy</small></span>
+        <button class="nav-tile is-active" type="button" data-view="words" aria-pressed="true">
+            <span class="nav-illustration nav-illustration-learn" aria-hidden="true"><span>🔤</span><i>📚</i></span>
+            <span class="nav-tile-copy"><strong>Słówka</strong><small>Dotychczasowa ścieżka</small></span>
         </button>
-        <button class="nav-tile" type="button" data-view="words" aria-pressed="false">
-            <span class="nav-illustration nav-illustration-words" aria-hidden="true"><span>🔤</span><i>💬</i></span>
-            <span class="nav-tile-copy"><strong>Słówka</strong><small>Słownik i wymowa</small></span>
+        <button class="nav-tile" type="button" data-view="pronunciation" aria-pressed="false">
+            <span class="nav-illustration nav-illustration-words" aria-hidden="true"><span>🔊</span><i>🎧</i></span>
+            <span class="nav-tile-copy"><strong>Wymowa</strong><small>Słownik i nagrania</small></span>
+        </button>
+        <button class="nav-tile" type="button" data-view="lessons" aria-pressed="false">
+            <span class="nav-illustration nav-illustration-lessons" aria-hidden="true"><span>💬</span><i>🇮🇹</i></span>
+            <span class="nav-tile-copy"><strong>Lekcje</strong><small>Całe zdania i rozmowy</small></span>
         </button>
         <span class="nav-spacer"></span>
         <button class="nav-action" type="button" data-open-dialog="settings-dialog">⚙️ Ustawienia</button>
@@ -41,12 +45,12 @@
     </nav>
 
     <main id="main">
-        <section class="hero" id="start" data-app-view="learn">
+        <section class="hero" id="start" data-app-view="words">
             <div class="hero-content">
                 <p class="eyebrow">CIAO! BENVENUTO!</p>
                 <h1>Włoski? <span>Andiamo!</span> 🚀</h1>
                 <p class="hero-description">Zacznij mówić po włosku. Ucz się przydatnych słów, ćwicz wymowę i sprawdzaj swoją wiedzę w krótkich quizach.</p>
-                <a class="button button-light" href="#lekcje">Rozpocznij naukę <span aria-hidden="true">→</span></a>
+                <a class="button button-light" href="#kurs-zdan" data-open-lessons>Rozpocznij naukę <span aria-hidden="true">→</span></a>
                 <p class="hero-note">Bezpłatnie · We własnym tempie · Krok po kroku</p>
             </div>
             <div class="hero-decoration" aria-hidden="true">
@@ -57,14 +61,14 @@
             </div>
         </section>
 
-        <section class="quick-stats" aria-label="Podsumowanie nauki" data-app-view="learn">
+        <section class="quick-stats" aria-label="Podsumowanie nauki" data-app-view="words">
             <article class="quick-stat">
                 <span class="quick-stat-icon">⭐</span>
                 <div><strong id="summary-xp">0</strong><span>zdobytych XP</span></div>
             </article>
             <article class="quick-stat">
                 <span class="quick-stat-icon">📚</span>
-                <div><strong id="summary-lessons">0/51</strong><span>ukończonych lekcji</span></div>
+                <div><strong id="summary-lessons">0/126</strong><span>ukończonych lekcji</span></div>
             </article>
             <article class="quick-stat">
                 <span class="quick-stat-icon">🏅</span>
@@ -72,7 +76,7 @@
             </article>
         </section>
 
-        <section class="section" id="lekcje" data-app-view="learn">
+        <section class="section" id="lekcje" data-app-view="words">
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">IL TUO PERCORSO · TWOJA ŚCIEŻKA</p>
@@ -529,7 +533,7 @@
 
 
 
-        <section class="section word-section" id="slownik" data-app-view="words" hidden>
+        <section class="section word-section" id="slownik" data-app-view="pronunciation" hidden>
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">PICCOLO DIZIONARIO · MAŁY SŁOWNIK</p>
@@ -586,7 +590,16 @@
             <p class="empty-search" id="empty-search" hidden>Nie znaleziono takiego słowa. Spróbuj innego hasła.</p>
         </section>
 
-        <section class="section progress-section" id="postepy" data-app-view="learn">
+        <section class="section sentence-course" id="kurs-zdan" data-app-view="lessons" hidden>
+            <div class="section-heading"><div>
+                <p class="eyebrow">PARLIAMO IN ITALIANO · MÓWIMY PO WŁOSKU</p>
+                <h2>💬 Lekcje całymi zdaniami</h2>
+                <p>Trzy moduły po 25 lekcji. Ćwicz praktyczne wypowiedzi i ucz się budować własne zdania.</p>
+            </div></div>
+            <div id="sentence-modules"></div>
+        </section>
+
+        <section class="section progress-section" id="postepy" data-app-view="words">
             <div class="section-heading">
                 <div>
                     <p class="eyebrow">I TUOI PROGRESSI · TWOJE POSTĘPY</p>
