@@ -883,7 +883,7 @@ function showAppView(viewName) {
         button.classList.toggle("is-active", active);
         button.setAttribute("aria-pressed", String(active));
     });
-    try { localStorage.setItem("impara-italiano-view", safeView); } catch (error) {
+    try { localStorage.setItem("impara-italiano-view-v2", safeView); } catch (error) {
         console.warn("Nie udało się zapisać ekranu:", error);
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -894,6 +894,15 @@ document.querySelectorAll("[data-view]").forEach(button => {
 });
 
 let savedView="words";
-try { savedView=localStorage.getItem("impara-italiano-view")||"words"; } catch(error) { console.warn("Nie udało się odczytać ekranu:",error); }
-if(savedView==="learn")savedView="words";
+try {
+    const currentSavedView=localStorage.getItem("impara-italiano-view-v2");
+    if (currentSavedView) {
+        savedView=currentSavedView;
+    } else {
+        const previousSavedView=localStorage.getItem("impara-italiano-view");
+        savedView=previousSavedView==="words" ? "pronunciation" : "words";
+    }
+} catch(error) {
+    console.warn("Nie udało się odczytać ekranu:",error);
+}
 showAppView(savedView);
