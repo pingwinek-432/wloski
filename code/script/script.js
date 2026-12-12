@@ -399,6 +399,7 @@ let activeReviewLevel = null;
 let currentCorrectAnswer = "";
 let currentPromptIsItalian = true;
 let currentPromptText = "";
+let currentItalianWord = "";
 let questionIndex = 0;
 let lessonXp = 0;
 let answered = false;
@@ -634,6 +635,7 @@ function showQuestion() {
 
     const isReverse = Math.random() < 0.45;
     currentPromptIsItalian = !isReverse;
+    currentItalianWord = question.word;
     currentPromptText = isReverse ? question.correct : question.word;
     currentCorrectAnswer = isReverse ? question.word : question.correct;
 
@@ -652,7 +654,7 @@ function showQuestion() {
         ? "Wybierz włoskie słowo pasujące do polskiego tłumaczenia."
         : "Wybierz poprawne polskie tłumaczenie.";
     questionText.textContent = currentPromptText;
-    byId("speak-question").hidden = !currentPromptIsItalian;
+    byId("speak-question").hidden = false;
     answersBox.replaceChildren();
     feedback.textContent = "";
     feedback.className = "quiz-feedback";
@@ -757,7 +759,7 @@ byId("back-to-path").addEventListener("click", exitLessonScreen);
 byId("close-quiz").addEventListener("click", exitLessonScreen);
 
 byId("speak-question").addEventListener("click", () => {
-    playItalianWord(questionText.textContent);
+    playItalianWord(currentItalianWord);
 });
 
 document.querySelectorAll(".word-sound").forEach(button => {
