@@ -231,6 +231,7 @@ function loadProgress() {
             return {
                 xp: Number.isFinite(saved.xp) ? Math.max(0, saved.xp) : 0,
                 completed: Array.isArray(saved.completed) ? saved.completed : [],
+                reviews: Array.isArray(saved.reviews) ? saved.reviews : [],
                 streak: Number.isFinite(saved.streak) ? Math.max(0, saved.streak) : 0,
                 lastStudy: typeof saved.lastStudy === "string" ? saved.lastStudy : ""
             };
@@ -239,13 +240,24 @@ function loadProgress() {
         console.warn("Nie udało się odczytać postępów:", error);
     }
     const oldXp = Number(localStorage.getItem(LEGACY_XP_KEY)) || 0;
-    return { xp: Math.max(0, oldXp), completed: [], streak: 0, lastStudy: "" };
+    return { xp: Math.max(0, oldXp), completed: [], reviews: [], streak: 0, lastStudy: "" };
 }
 
 let progress = loadProgress();
+const levelLessonIds = {
+    A1: ["greetings", "basics", "numbers", "colors", "family", "food", "airport", "hotel", "directions", "transport"],
+    A2: ["sightseeing", "restaurant", "drinks", "dishes", "paying", "cafe", "school", "weekdays", "time", "routine"],
+    B1: ["weather", "shopping", "clothes", "prices", "sizes", "gifts", "home", "furniture", "sports", "hobbies", "weekend"]
+};
+const levelOrder = ["A1", "A2", "B1"];
+
 let activeLesson = "greetings";
 let activeQuestionSet = null;
 let isReviewMode = false;
+let activeReviewLevel = null;
+let currentCorrectAnswer = "";
+let currentPromptIsItalian = true;
+let currentPromptText = "";
 let questionIndex = 0;
 let lessonXp = 0;
 let answered = false;
@@ -255,6 +267,7 @@ const xpCounter = byId("xp-counter");
 const levelCounter = byId("level-counter");
 const streakCounter = byId("streak-counter");
 const quizPanel = byId("quiz");
+const lessonScreen = byId("lesson-screen");
 const questionNumber = byId("question-number");
 const quizScore = byId("quiz-score");
 const progressFill = byId("progress-fill");
@@ -301,7 +314,46 @@ function updateStats() {
     setBadge("badge-streak", progress.streak >= 3);
 
     lessonIds.forEach(id => {
-        byId(`complete-${id}`).hidden = !progress.completed.includes(id);
+        const marker = byId(`complete-${id}`);
+        if (marker) marker.hidden = !progress.completed.includes(id);
+    });
+    updateLevelPath();
+}
+
+function updateLevelPath() {
+    levelOrder.forEach((level, levelIndex) => {
+        const ids = levelLessonIds[level];
+        const section = document.querySelector(`[data-level="${level}"]`);
+        if (!section) return;
+        const completedCount = ids.filter(id => progress.completed.includes(id)).length;
+        const unlocked = levelIndex === 0 || progress.reviews.includes(levelOrder[levelIndex - 1]);
+        const reviewUnlocked = unlocked && completedCount === ids.length;
+        const fill = byId(`level-fill-${level}`);
+        const countLabel = byId(`level-progress-${level}`);
+        const unlockLabel = byId(`level-unlock-${level}`);
+        if (fill) fill.style.width = `${(completedCount / ids.length) * 100}%`;
+        if (countLabel) countLabel.textContent = `${completedCount}/${ids.length} lekcji`;
+        if (unlockLabel) unlockLabel.textContent = unlocked ? (progress.reviews.includes(level) ? "Poziom ukończony ✓" : "Dostępny") : "🔒 Ukończ poprzedni poziom";
+        section.classList.toggle("level-locked", !unlocked);
+        ids.forEach((id, index) => {
+            const button = section.querySelector(`[data-lesson="${id}"]`);
+            if (!button) return;
+            const lessonUnlocked = unlocked && (index === 0 || progress.completed.includes(ids[index - 1]));
+            button.disabled = !lessonUnlocked;
+            button.title = lessonUnlocked ? "Rozpocznij lekcję" : "Najpierw ukończ poprzednią lekcję";
+            button.textContent = progress.completed.includes(id) ? "Powtórz" : (lessonUnlocked ? "Rozpocznij" : "🔒 Zablokowano");
+        });
+        const reviewButton = section.querySelector(`[data-review-level="${level}"]`);
+        const reviewStatus = byId(`review-status-${level}`);
+        if (reviewButton) {
+            reviewButton.disabled = !reviewUnlocked;
+            reviewButton.textContent = progress.reviews.includes(level) ? "Powtórz poziom ↻" : "Rozpocznij powtórkę →";
+        }
+        if (reviewStatus) {
+            reviewStatus.textContent = progress.reviews.includes(level)
+                ? "Powtórka zaliczona ✓ Możesz ją zrobić ponownie."
+                : (reviewUnlocked ? "Odblokowano! 20 losowych zadań." : `Ukończ ${ids.length} lekcji, aby odblokować.`);
+        }
     });
 }
 
@@ -365,50 +417,90 @@ function playItalianWord(word) {
 
 preloadHeyGenAudio();
 
-function startLesson(lessonId) {
-    if (!lessonSets[lessonId]) return;
-    activeLesson = lessonId;
-    activeQuestionSet = lessonSets[lessonId];
-    isReviewMode = false;
-    questionIndex = 0;
-    lessonXp = 0;
-    quizPanel.hidden = false;
-    showQuestion();
-    quizPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+function openLessonScreen(title, label) {
+    document.querySelectorAll("[data-app-view]").forEach(section => { section.hidden = true; });
+    lessonScreen.hidden = false;
+    document.body.classList.add("lesson-mode");
+    byId("lesson-screen-title").textContent = title;
+    byId("lesson-mode-label").textContent = label;
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function startReview() {
-    const pool = Object.values(lessonSets).flat();
-    for (let i = pool.length - 1; i > 0; i--) {
+function shuffleArray(items) {
+    const copy = [...items];
+    for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [pool[i], pool[j]] = [pool[j], pool[i]];
+        [copy[i], copy[j]] = [copy[j], copy[i]];
     }
+    return copy;
+}
+
+function startLesson(lessonId) {
+    if (!lessonSets[lessonId]) return;
+    const button = document.querySelector(`[data-lesson="${lessonId}"]`);
+    if (button?.disabled) return;
+    activeLesson = lessonId;
+    activeQuestionSet = shuffleArray(lessonSets[lessonId].map(question => ({ ...question, answers: [...question.answers] })));
+    isReviewMode = false;
+    activeReviewLevel = null;
+    questionIndex = 0;
+    lessonXp = 0;
+    openLessonScreen(button?.closest(".lesson-card")?.querySelector("h3")?.textContent || "Twoja lekcja", "LEKCJA · ALLENAMENTO");
+    quizPanel.hidden = false;
+    showQuestion();
+}
+
+function startReview(level) {
+    const ids = levelLessonIds[level];
+    if (!ids || !ids.every(id => progress.completed.includes(id))) return;
+    const pool = ids.flatMap(id => lessonSets[id] || []);
     activeLesson = "review";
-    activeQuestionSet = pool.slice(0, 20);
+    activeReviewLevel = level;
+    activeQuestionSet = shuffleArray(pool).slice(0, 20);
     isReviewMode = true;
     questionIndex = 0;
     lessonXp = 0;
+    openLessonScreen(`Powtórka poziomu ${level}`, "GRANDE RIPASSO · POWTÓRKA POZIOMU");
     quizPanel.hidden = false;
     showQuestion();
-    quizPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function exitLessonScreen() {
+    lessonScreen.hidden = true;
+    quizPanel.hidden = true;
+    document.body.classList.remove("lesson-mode");
+    showAppView("learn");
 }
 
 function showQuestion() {
     answered = false;
-    const questions = activeQuestionSet;
-    const question = questions[questionIndex];
-    questionNumber.textContent = `Pytanie ${questionIndex + 1} z ${questions.length}`;
-    quizScore.textContent = isReviewMode ? `🎯 ${lessonXp / 2} / ${questions.length}` : `⭐ ${lessonXp} XP`;
-    const percent = (questionIndex / questions.length) * 100;
+    const question = activeQuestionSet[questionIndex];
+    const isReverse = Math.random() < 0.45;
+    currentPromptIsItalian = !isReverse;
+    currentPromptText = isReverse ? question.correct : question.word;
+    currentCorrectAnswer = isReverse ? question.word : question.correct;
+
+    const distractors = isReverse
+        ? activeQuestionSet.map(item => item.word).filter(word => word !== question.word)
+        : question.answers.filter(answer => answer !== question.correct);
+    const options = shuffleArray([currentCorrectAnswer, ...shuffleArray(distractors).slice(0, 3)]);
+
+    questionNumber.textContent = `Pytanie ${questionIndex + 1} z ${activeQuestionSet.length}`;
+    quizScore.textContent = isReviewMode ? `🎯 ${lessonXp / 2} / ${activeQuestionSet.length}` : `⭐ ${lessonXp} XP`;
+    const percent = (questionIndex / activeQuestionSet.length) * 100;
     progressFill.style.width = `${percent}%`;
     quizProgress.setAttribute("aria-valuenow", String(Math.round(percent)));
-    questionText.textContent = question.word;
+    byId("question-instruction").textContent = isReverse
+        ? "Wybierz włoskie słowo pasujące do polskiego tłumaczenia."
+        : "Wybierz poprawne polskie tłumaczenie.";
+    questionText.textContent = currentPromptText;
+    byId("speak-question").hidden = !currentPromptIsItalian;
     answersBox.replaceChildren();
     feedback.textContent = "";
     feedback.className = "quiz-feedback";
     nextButton.hidden = true;
 
-    question.answers.forEach(answer => {
+    options.forEach(answer => {
         const button = document.createElement("button");
         button.className = "answer-button";
         button.type = "button";
@@ -421,20 +513,19 @@ function showQuestion() {
 function chooseAnswer(answer, chosenButton) {
     if (answered) return;
     answered = true;
-    const question = activeQuestionSet[questionIndex];
     const buttons = [...answersBox.querySelectorAll("button")];
     buttons.forEach(button => {
         button.disabled = true;
-        if (button.textContent === question.correct) button.classList.add("correct");
+        if (button.textContent === currentCorrectAnswer) button.classList.add("correct");
     });
 
-    if (answer === question.correct) {
+    if (answer === currentCorrectAnswer) {
         lessonXp += 2;
         feedback.textContent = isReviewMode ? "Świetnie! Poprawna odpowiedź. 🎉" : "Świetnie! Poprawna odpowiedź. +2 XP 🎉";
         feedback.classList.add("good");
     } else {
         chosenButton.classList.add("wrong");
-        feedback.textContent = `Tym razem nie! Poprawna odpowiedź: ${question.correct}.`;
+        feedback.textContent = `Tym razem nie! Poprawna odpowiedź: ${currentCorrectAnswer}.`;
         feedback.classList.add("bad");
     }
 
@@ -447,16 +538,21 @@ function chooseAnswer(answer, chosenButton) {
 
 function finishLesson() {
     if (isReviewMode) {
+        const correctCount = lessonXp / 2;
+        const passed = correctCount >= Math.ceil(activeQuestionSet.length * 0.6);
+        if (passed && activeReviewLevel && !progress.reviews.includes(activeReviewLevel)) {
+            progress.reviews.push(activeReviewLevel);
+        }
         recordStudyDay();
         saveProgress();
         updateStats();
         progressFill.style.width = "100%";
         quizProgress.setAttribute("aria-valuenow", "100");
-        questionNumber.textContent = "Powtórka ukończona!";
-        questionText.textContent = "Bravissimo! 🎓";
+        questionNumber.textContent = passed ? "Poziom zaliczony!" : "Powtórka ukończona";
+        questionText.textContent = passed ? "Bravissimo! 🏆" : "Ottimo tentativo! 💪";
         answersBox.replaceChildren();
-        feedback.textContent = `Twój wynik: ${lessonXp / 2} z ${activeQuestionSet.length} poprawnych odpowiedzi. Powtórkę możesz uruchomić ponownie, aby poćwiczyć jeszcze raz.`;
-        feedback.className = "quiz-feedback good";
+        feedback.textContent = `Twój wynik: ${correctCount} z ${activeQuestionSet.length}. ${passed ? "Świetnie! Odblokowano kolejny poziom." : "Potrzebujesz 60%, aby zaliczyć poziom. Możesz spróbować ponownie."}`;
+        feedback.className = passed ? "quiz-feedback good" : "quiz-feedback bad";
         nextButton.hidden = true;
         return;
     }
@@ -491,16 +587,16 @@ function nextQuestion() {
     }
 }
 
-byId("start-review").addEventListener("click", startReview);
-
 document.querySelectorAll(".start-lesson").forEach(button => {
     button.addEventListener("click", () => startLesson(button.dataset.lesson));
 });
 
 nextButton.addEventListener("click", nextQuestion);
-byId("close-quiz").addEventListener("click", () => {
-    quizPanel.hidden = true;
+document.querySelectorAll("[data-review-level]").forEach(button => {
+    button.addEventListener("click", () => startReview(button.dataset.reviewLevel));
 });
+byId("back-to-path").addEventListener("click", exitLessonScreen);
+byId("close-quiz").addEventListener("click", exitLessonScreen);
 
 byId("speak-question").addEventListener("click", () => {
     playItalianWord(questionText.textContent);
@@ -561,6 +657,8 @@ document.querySelectorAll("dialog.app-dialog").forEach(dialog => {
 
 // Nawigacja między dwoma ekranami: Nauka i Słówka
 function showAppView(viewName) {
+    lessonScreen.hidden = true;
+    document.body.classList.remove("lesson-mode");
     const safeView = viewName === "words" ? "words" : "learn";
     document.querySelectorAll("[data-app-view]").forEach(section => {
         section.hidden = section.dataset.appView !== safeView;
