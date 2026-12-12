@@ -17,6 +17,8 @@ const lessonSets = {
 
 const STORAGE_KEY = "impara-italiano-progress-v2";
 const LEGACY_XP_KEY = "impara-italiano-xp";
+const THEME_KEY = "impara-italiano-theme";
+const levelNames = ["🐣 Początkujący", "🐧 Odkrywca", "🧭 Podróżnik", "🍝 Miłośnik Włoch", "🗣️ Gaduła", "🎓 Uczeń", "⭐ Mistrz słówek", "🏆 Ekspert", "🇮🇹 Ambasador", "👑 Legenda włoskiego"];
 
 function loadProgress() {
     try {
@@ -82,6 +84,7 @@ function updateStats() {
     byId("summary-lessons").textContent = `${completedCount}/2`;
     byId("summary-badges").textContent = badges;
     byId("progress-level").textContent = `Poziom ${level}`;
+    byId("level-rank").textContent = levelNames[Math.min(level - 1, levelNames.length - 1)];
     byId("progress-xp").textContent = `${levelXp} / 50 XP`;
     byId("level-progress").style.width = `${(levelXp / 50) * 100}%`;
     byId("progress-hint").textContent = `${50 - levelXp} XP do następnego poziomu.`;
@@ -220,7 +223,16 @@ function finishLesson() {
     }
     recordStudyDay();
     saveProgress();
-    updateStats();
+    const themeSelect = byId("theme-select");
+const savedTheme = localStorage.getItem(THEME_KEY) || "light";
+document.body.dataset.theme = savedTheme;
+themeSelect.value = savedTheme;
+themeSelect.addEventListener("change", () => {
+    document.body.dataset.theme = themeSelect.value;
+    localStorage.setItem(THEME_KEY, themeSelect.value);
+});
+
+updateStats();
 
     progressFill.style.width = "100%";
     quizProgress.setAttribute("aria-valuenow", "100");
