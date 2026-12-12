@@ -139,6 +139,77 @@ const lessonSets = {
         { word: "Lavorare", answers: ["Spać", "Pracować", "Czytać", "Pływać"], correct: "Pracować" },
         { word: "Dormire", answers: ["Jeść", "Pić", "Spać", "Wstawać"], correct: "Spać" }
     ],
+
+    shopping: [
+        { word: "Il negozio", answers: ["Sklep", "Szkoła", "Dworzec", "Dom"], correct: "Sklep" },
+        { word: "Il supermercato", answers: ["Apteka", "Supermarket", "Restauracja", "Hotel"], correct: "Supermarket" },
+        { word: "Vorrei questo", answers: ["Nie chcę tego", "Poproszę to", "Gdzie jest sklep?", "Ile masz lat?"], correct: "Poproszę to" },
+        { word: "La borsa", answers: ["Torba", "Książka", "Koszula", "Woda"], correct: "Torba" },
+        { word: "Aperto", answers: ["Zamknięte", "Otwarte", "Drogo", "Małe"], correct: "Otwarte" }
+    ],
+    clothes: [
+        { word: "La maglietta", answers: ["Koszulka", "Spódnica", "Kurtka", "Czapka"], correct: "Koszulka" },
+        { word: "I pantaloni", answers: ["Buty", "Spodnie", "Skarpetki", "Rękawiczki"], correct: "Spodnie" },
+        { word: "Le scarpe", answers: ["Buty", "Spodnie", "Sukienka", "Płaszcz"], correct: "Buty" },
+        { word: "La giacca", answers: ["Kurtka", "Koszula", "Czapka", "Szal"], correct: "Kurtka" },
+        { word: "Il vestito", answers: ["Sukienka", "Pasek", "Sweter", "Torebka"], correct: "Sukienka" }
+    ],
+    prices: [
+        { word: "Quanto costa?", answers: ["Gdzie to jest?", "Ile to kosztuje?", "Która godzina?", "Jak się nazywasz?"], correct: "Ile to kosztuje?" },
+        { word: "Costa dieci euro", answers: ["Kosztuje dziesięć euro", "Mam dziesięć lat", "Jest dziesiąta", "Poproszę wodę"], correct: "Kosztuje dziesięć euro" },
+        { word: "È caro", answers: ["To jest tanie", "To jest drogie", "To jest nowe", "To jest małe"], correct: "To jest drogie" },
+        { word: "Lo sconto", answers: ["Rachunek", "Zniżka", "Gotówka", "Karta"], correct: "Zniżka" },
+        { word: "I soldi", answers: ["Pieniądze", "Ubrania", "Zakupy", "Prezenty"], correct: "Pieniądze" }
+    ],
+    sizes: [
+        { word: "Grande", answers: ["Duży", "Mały", "Długi", "Krótki"], correct: "Duży" },
+        { word: "Piccolo", answers: ["Duży", "Mały", "Szeroki", "Wysoki"], correct: "Mały" },
+        { word: "La taglia", answers: ["Kolor", "Rozmiar", "Cena", "Torba"], correct: "Rozmiar" },
+        { word: "Di che colore?", answers: ["Jaki rozmiar?", "Jaki kolor?", "Ile kosztuje?", "Gdzie kupić?"], correct: "Jaki kolor?" },
+        { word: "Blu", answers: ["Czerwony", "Niebieski", "Zielony", "Żółty"], correct: "Niebieski" }
+    ],
+    gifts: [
+        { word: "Il regalo", answers: ["Prezent", "Sklep", "Bilet", "List"], correct: "Prezent" },
+        { word: "Per te", answers: ["Dla mnie", "Dla ciebie", "Dla niego", "Dla nich"], correct: "Dla ciebie" },
+        { word: "La sorpresa", answers: ["Niespodzianka", "Urodziny", "Zabawa", "Rodzina"], correct: "Niespodzianka" },
+        { word: "Buon compleanno!", answers: ["Wesołych świąt!", "Wszystkiego najlepszego!", "Dobranoc!", "Do zobaczenia!"], correct: "Wszystkiego najlepszego!" },
+        { word: "Ti piace?", answers: ["Czy ci się podoba?", "Czy to twoje?", "Gdzie idziesz?", "Co jesz?"], correct: "Czy ci się podoba?" }
+    ],
+    home: [
+        { word: "La casa", answers: ["Dom", "Szkoła", "Sklep", "Ogród"], correct: "Dom" },
+        { word: "La cucina", answers: ["Łazienka", "Kuchnia", "Sypialnia", "Salon"], correct: "Kuchnia" },
+        { word: "La camera", answers: ["Pokój", "Korytarz", "Balkon", "Garaż"], correct: "Pokój" },
+        { word: "Il bagno", answers: ["Kuchnia", "Łazienka", "Ogród", "Salon"], correct: "Łazienka" },
+        { word: "Il giardino", answers: ["Ogród", "Dom", "Dach", "Okno"], correct: "Ogród" }
+    ],
+    furniture: [
+        { word: "Il tavolo", answers: ["Stół", "Krzesło", "Łóżko", "Szafa"], correct: "Stół" },
+        { word: "La sedia", answers: ["Lampa", "Krzesło", "Drzwi", "Kanapa"], correct: "Krzesło" },
+        { word: "Il letto", answers: ["Łóżko", "Stół", "Lustro", "Biurko"], correct: "Łóżko" },
+        { word: "La porta", answers: ["Okno", "Drzwi", "Ściana", "Podłoga"], correct: "Drzwi" },
+        { word: "La finestra", answers: ["Drzwi", "Okno", "Lampa", "Szafa"], correct: "Okno" }
+    ],
+    sports: [
+        { word: "Il calcio", answers: ["Piłka nożna", "Tenis", "Pływanie", "Bieganie"], correct: "Piłka nożna" },
+        { word: "Il nuoto", answers: ["Jazda na rowerze", "Pływanie", "Taniec", "Koszykówka"], correct: "Pływanie" },
+        { word: "La corsa", answers: ["Bieganie", "Śpiewanie", "Czytanie", "Gotowanie"], correct: "Bieganie" },
+        { word: "Mi piace lo sport", answers: ["Lubię sport", "Nie lubię muzyki", "Idę do szkoły", "Lubię kawę"], correct: "Lubię sport" },
+        { word: "La squadra", answers: ["Drużyna", "Piłka", "Trener", "Mecz"], correct: "Drużyna" }
+    ],
+    hobbies: [
+        { word: "La musica", answers: ["Muzyka", "Książka", "Film", "Gra"], correct: "Muzyka" },
+        { word: "Leggere", answers: ["Czytać", "Pisać", "Biegać", "Tańczyć"], correct: "Czytać" },
+        { word: "Ascoltare", answers: ["Słuchać", "Oglądać", "Rysować", "Gotować"], correct: "Słuchać" },
+        { word: "Il film", answers: ["Film", "Koncert", "Muzeum", "Teatr"], correct: "Film" },
+        { word: "Mi piace disegnare", answers: ["Lubię rysować", "Lubię pływać", "Lubię gotować", "Lubię tańczyć"], correct: "Lubię rysować" }
+    ],
+    weekend: [
+        { word: "Il fine settimana", answers: ["Weekend", "Poniedziałek", "Wakacje", "Rano"], correct: "Weekend" },
+        { word: "Domani", answers: ["Wczoraj", "Dzisiaj", "Jutro", "Teraz"], correct: "Jutro" },
+        { word: "Andiamo al parco", answers: ["Idziemy do parku", "Wracamy do domu", "Jemy obiad", "Idziemy do szkoły"], correct: "Idziemy do parku" },
+        { word: "Voglio riposare", answers: ["Chcę odpocząć", "Chcę pracować", "Chcę biegać", "Chcę jeść"], correct: "Chcę odpocząć" },
+        { word: "Che cosa facciamo?", answers: ["Co robimy?", "Gdzie mieszkasz?", "Jak się czujesz?", "Która godzina?"], correct: "Co robimy?" }
+    ],
     weather: [
         { word: "Che tempo fa?", answers: ["Jaka jest pogoda?", "Która godzina?", "Jak się czujesz?", "Gdzie mieszkasz?"], correct: "Jaka jest pogoda?" },
         { word: "C'è il sole", answers: ["Pada deszcz", "Świeci słońce", "Jest zimno", "Wieje wiatr"], correct: "Świeci słońce" },
@@ -173,6 +244,8 @@ function loadProgress() {
 
 let progress = loadProgress();
 let activeLesson = "greetings";
+let activeQuestionSet = null;
+let isReviewMode = false;
 let questionIndex = 0;
 let lessonXp = 0;
 let answered = false;
@@ -295,6 +368,24 @@ preloadHeyGenAudio();
 function startLesson(lessonId) {
     if (!lessonSets[lessonId]) return;
     activeLesson = lessonId;
+    activeQuestionSet = lessonSets[lessonId];
+    isReviewMode = false;
+    questionIndex = 0;
+    lessonXp = 0;
+    quizPanel.hidden = false;
+    showQuestion();
+    quizPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function startReview() {
+    const pool = Object.values(lessonSets).flat();
+    for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    activeLesson = "review";
+    activeQuestionSet = pool.slice(0, 20);
+    isReviewMode = true;
     questionIndex = 0;
     lessonXp = 0;
     quizPanel.hidden = false;
@@ -304,7 +395,7 @@ function startLesson(lessonId) {
 
 function showQuestion() {
     answered = false;
-    const questions = lessonSets[activeLesson];
+    const questions = activeQuestionSet;
     const question = questions[questionIndex];
     questionNumber.textContent = `Pytanie ${questionIndex + 1} z ${questions.length}`;
     quizScore.textContent = `⭐ ${lessonXp} XP`;
@@ -330,7 +421,7 @@ function showQuestion() {
 function chooseAnswer(answer, chosenButton) {
     if (answered) return;
     answered = true;
-    const question = lessonSets[activeLesson][questionIndex];
+    const question = activeQuestionSet[questionIndex];
     const buttons = [...answersBox.querySelectorAll("button")];
     buttons.forEach(button => {
         button.disabled = true;
@@ -348,11 +439,25 @@ function chooseAnswer(answer, chosenButton) {
     }
 
     quizScore.textContent = `⭐ ${lessonXp} XP`;
-    nextButton.textContent = questionIndex === lessonSets[activeLesson].length - 1 ? "Zakończ lekcję" : "Następne pytanie";
+    nextButton.textContent = questionIndex === activeQuestionSet.length - 1 ? "Zakończ powtórkę" : "Następne pytanie";
     nextButton.hidden = false;
 }
 
 function finishLesson() {
+    if (isReviewMode) {
+        recordStudyDay();
+        saveProgress();
+        updateStats();
+        progressFill.style.width = "100%";
+        quizProgress.setAttribute("aria-valuenow", "100");
+        questionNumber.textContent = "Powtórka ukończona!";
+        questionText.textContent = "Bravissimo! 🎓";
+        answersBox.replaceChildren();
+        feedback.textContent = `Twój wynik: ${lessonXp / 2} z ${activeQuestionSet.length} poprawnych odpowiedzi. Powtórkę możesz uruchomić ponownie, aby poćwiczyć jeszcze raz.`;
+        feedback.className = "quiz-feedback good";
+        nextButton.hidden = true;
+        return;
+    }
     const isFirstCompletion = !progress.completed.includes(activeLesson);
     if (isFirstCompletion) {
         progress.completed.push(activeLesson);
@@ -376,13 +481,15 @@ function finishLesson() {
 
 function nextQuestion() {
     if (!answered) return;
-    if (questionIndex < lessonSets[activeLesson].length - 1) {
+    if (questionIndex < activeQuestionSet.length - 1) {
         questionIndex++;
         showQuestion();
     } else {
         finishLesson();
     }
 }
+
+byId("start-review").addEventListener("click", startReview);
 
 document.querySelectorAll(".start-lesson").forEach(button => {
     button.addEventListener("click", () => startLesson(button.dataset.lesson));
