@@ -1,136 +1,89 @@
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ucz się włoskiego krok po kroku: słówka, lekcje i quizy.">
     <title>Impara Italiano 🇮🇹</title>
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f5f7f2;
-            color: #203b2e;
-        }
-
-        header {
-            background: #087c48;
-            color: white;
-            padding: 22px;
-            text-align: center;
-        }
-
-        nav {
-            background: #ffffff;
-            padding: 15px;
-            text-align: center;
-        }
-
-        nav a {
-            color: #087c48;
-            text-decoration: none;
-            margin: 12px;
-            font-weight: bold;
-        }
-
-        .hero {
-            text-align: center;
-            padding: 75px 20px;
-            background: linear-gradient(120deg, #087c48, #ffffff, #ce3038);
-        }
-
-        .hero h2 {
-            font-size: 38px;
-        }
-
-        .hero button {
-            padding: 15px 28px;
-            background: #087c48;
-            color: white;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 17px;
-        }
-
-        .lessons {
-            padding: 35px 20px;
-            text-align: center;
-        }
-
-        .cards {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .card {
-            background: white;
-            padding: 25px;
-            width: 230px;
-            border-radius: 15px;
-            box-shadow: 0 3px 12px #0001;
-        }
-
-        footer {
-            background: #203b2e;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-
-<header>
-    <h1>🇮🇹 Impara Italiano!</h1>
-    <p>Twoja przygoda z językiem włoskim</p>
-</header>
-
-<nav>
-    <a href="#">Strona główna</a>
-    <a href="#lekcje">Lekcje</a>
-    <a href="#slowa">Słówka</a>
-    <a href="#quiz">Quiz</a>
-</nav>
-
-<section class="hero">
-    <h2>Ciao! 👋</h2>
-    <p>Naucz się włoskiego razem z nami!</p>
-    <button onclick="document.getElementById('lekcje').scrollIntoView({behavior:'smooth'})">
-        Rozpocznij naukę
-    </button>
-</section>
-
-<section class="lessons" id="lekcje">
-    <h2>📚 Nasza szkoła włoskiego</h2>
-
-    <div class="cards">
-        <div class="card">
-            <h3>🔤 Słówka</h3>
-            <p>Poznawaj nowe włoskie słowa.</p>
+    <header class="site-header">
+        <a class="brand" href="#" aria-label="Impara Italiano — strona główna">🇮🇹 Impara Italiano</a>
+        <div class="header-stats">
+            <span id="xp-counter">⭐ 0 XP</span>
+            <span id="level-counter">Poziom 1</span>
         </div>
+    </header>
 
-        <div class="card" id="slowa">
-            <h3>💬 Zwroty</h3>
-            <p>Ucz się codziennych rozmów.</p>
-        </div>
+    <nav class="main-nav" aria-label="Główna nawigacja">
+        <a href="#">Start</a>
+        <a href="#lekcje">Lekcje</a>
+        <a href="#slownik">Słówka</a>
+        <a href="#quiz">Quiz</a>
+    </nav>
 
-        <div class="card" id="quiz">
-            <h3>🧠 Quizy</h3>
-            <p>Sprawdź swoją wiedzę.</p>
-        </div>
-    </div>
-</section>
+    <main>
+        <section class="hero">
+            <p class="eyebrow">BENVENUTO! · WITAJ!</p>
+            <h1>Włoski? <span>Andiamo!</span> 🚀</h1>
+            <p>Ucz się włoskiego małymi krokami. Poznawaj słowa, rozwiązuj quizy i zdobywaj punkty XP.</p>
+            <a class="button button-light" href="#lekcje">Rozpocznij naukę</a>
+        </section>
 
-<footer>
-    <p>🇮🇹 Impara Italiano – ucz się z przyjemnością!</p>
-</footer>
+        <section class="section" id="lekcje">
+            <div class="section-heading">
+                <p class="eyebrow">ZACZYNAMY PRZYGODĘ</p>
+                <h2>📚 Twoje lekcje</h2>
+                <p>Wybierz lekcję i sprawdź, ile już potrafisz.</p>
+            </div>
 
+            <article class="lesson-card">
+                <div class="lesson-icon">👋</div>
+                <div class="lesson-info">
+                    <span class="lesson-tag">LEKCJA 1 · POCZĄTKUJĄCY</span>
+                    <h3>Podstawowe powitania</h3>
+                    <p>Ciao, buongiorno, arrivederci i inne przydatne zwroty.</p>
+                    <button class="button" id="start-lesson">Rozpocznij lekcję</button>
+                </div>
+                <span class="lesson-xp">⭐ +10 XP</span>
+            </article>
+
+            <section class="quiz-panel" id="quiz" hidden aria-live="polite">
+                <div class="quiz-top">
+                    <span id="question-number">Pytanie 1 z 5</span>
+                    <span id="quiz-score">⭐ 0 XP</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <p class="eyebrow">JAK TO PRZETŁUMACZYSZ?</p>
+                <h2 id="question-text">Ciao</h2>
+                <div class="answers" id="answers"></div>
+                <p class="quiz-feedback" id="quiz-feedback" role="status"></p>
+                <button class="button" id="next-question" hidden>Dalej</button>
+                <button class="button button-secondary" id="close-quiz">Zamknij lekcję</button>
+            </section>
+        </section>
+
+        <section class="section word-section" id="slownik">
+            <div class="section-heading">
+                <p class="eyebrow">PICCOLO DIZIONARIO</p>
+                <h2>🔤 Pierwsze włoskie słówka</h2>
+                <p>Kilka słów, które warto zapamiętać.</p>
+            </div>
+            <div class="word-grid">
+                <article class="word-card"><strong>Ciao</strong><span>Cześć</span></article>
+                <article class="word-card"><strong>Grazie</strong><span>Dziękuję</span></article>
+                <article class="word-card"><strong>Per favore</strong><span>Proszę</span></article>
+                <article class="word-card"><strong>Arrivederci</strong><span>Do widzenia</span></article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>🇮🇹 Impara Italiano · Ucz się z przyjemnością!</p>
+    </footer>
 </body>
 </html>
