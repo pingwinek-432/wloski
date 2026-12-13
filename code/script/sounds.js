@@ -44,6 +44,16 @@ function getAudio(word, url) {
     return audioPlayers.get(word);
 }
 
+// Dopasowuj słowa także wtedy, gdy lekcja dodaje kropkę lub znak zapytania.
+function normalizeWord(value) {
+    return String(value ?? "")
+        .normalize("NFC")
+        .toLocaleLowerCase("it-IT")
+        .replace(/[.,!?¿¡;:…]+/g, "")
+        .replace(/\\s+/g, " ")
+        .trim();
+}
+
 // Przygotuj krótkie nagrania wcześniej, aby kliknięcie nie czekało na pobranie.
 for (const [word, url] of Object.entries(audioSources)) {
     const audio = getAudio(word, url);
@@ -51,7 +61,8 @@ for (const [word, url] of Object.entries(audioSources)) {
 }
 
 export function playItalianWord(word) {
-    const url = audioSources[word];
+    const requestedKey = normalizeWord(word);
+    const match = Object.entries(audioSources).find(([savedWord]) => normalizeWord(savedWord) === requestedKey);
 
     if (activeAudio) {
         activeAudio.pause();
@@ -59,12 +70,13 @@ export function playItalianWord(word) {
         activeAudio = null;
     }
 
-    if (!url) {
+    if (!match) {
         speakItalian(word);
         return;
     }
 
-    const audio = getAudio(word, url);
+    const [savedWord, url] = match;
+    const audio = getAudio(savedWord, url);
     try { audio.currentTime = 0; } catch {}
     activeAudio = audio;
 
