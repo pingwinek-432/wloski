@@ -362,6 +362,41 @@ const lessonSets = {
 
 
 const sentenceModules = {"presentarsi":{"title":"Przedstaw się","icon":"👋","description":"Imię, wiek, pochodzenie, języki i kilka informacji o sobie.","sentences":[["Mi chiamo Anna.","Mam na imię Anna."],["Come ti chiami?","Jak masz na imię?"],["Ho tredici anni.","Mam trzynaście lat."],["Quanti anni hai?","Ile masz lat?"],["Sono polacco.","Jestem Polakiem."],["Sono polacca.","Jestem Polką."],["Vengo dalla Polonia.","Pochodzę z Polski."],["Di dove sei?","Skąd jesteś?"],["Abito a Varsavia.","Mieszkam w Warszawie."],["Dove abiti?","Gdzie mieszkasz?"],["Parlo polacco.","Mówię po polsku."],["Studio italiano.","Uczę się włoskiego."],["Parlo un po' di italiano.","Mówię trochę po włosku."],["Quali lingue parli?","Jakimi językami mówisz?"],["Sono uno studente.","Jestem uczniem."],["Sono una studentessa.","Jestem uczennicą."],["Mi piace la musica.","Lubię muzykę."],["Mi piace giocare ai videogiochi.","Lubię grać w gry komputerowe."],["Ho un fratello e una sorella.","Mam brata i siostrę."],["Vivo con la mia famiglia.","Mieszkam z moją rodziną."],["Piacere di conoscerti.","Miło cię poznać."],["Piacere, anche per me.","Mnie również miło."],["Questa è la mia amica.","To jest moja przyjaciółka."],["Lui è mio fratello.","On jest moim bratem."],["E tu, raccontami di te.","A ty opowiedz mi o sobie."]]},"dove_sei":{"title":"Opowiedz, gdzie jesteś","icon":"🗺️","description":"Mów, gdzie się znajdujesz, pytaj o drogę i opisuj okolicę.","sentences":[["Sono in Italia.","Jestem we Włoszech."],["Mi trovo a Roma.","Znajduję się w Rzymie."],["Dove sei?","Gdzie jesteś?"],["Sono in centro.","Jestem w centrum."],["Sono vicino alla stazione.","Jestem blisko dworca."],["La piazza è qui vicino.","Plac jest tutaj niedaleko."],["Dov'è il museo?","Gdzie jest muzeum?"],["Il museo è davanti alla banca.","Muzeum jest przed bankiem."],["La farmacia è a destra.","Apteka jest po prawej."],["La scuola è a sinistra.","Szkoła jest po lewej."],["Vai sempre dritto.","Idź cały czas prosto."],["Gira a destra alla prossima strada.","Skręć w prawo na następnej ulicy."],["Gira a sinistra al semaforo.","Skręć w lewo przy światłach."],["Quanto dista il centro?","Jak daleko jest centrum?"],["È molto lontano?","Czy to bardzo daleko?"],["È a cinque minuti a piedi.","To pięć minut pieszo."],["Sono in albergo.","Jestem w hotelu."],["La mia camera è al secondo piano.","Mój pokój jest na drugim piętrze."],["Cerco una fermata dell'autobus.","Szukam przystanku autobusowego."],["L'autobus arriva tra dieci minuti.","Autobus przyjedzie za dziesięć minut."],["Vorrei andare al Colosseo.","Chciałbym pojechać do Koloseum."],["Può indicarmi la strada?","Czy może mi pan wskazać drogę?"],["Mi sono perso.","Zgubiłem się."],["Ho una mappa sul telefono.","Mam mapę w telefonie."],["Grazie per il suo aiuto.","Dziękuję za pańską pomoc."]]},"al_caffe":{"title":"Zamawiaj w kawiarni","icon":"☕","description":"Zamawiaj napoje i przekąski, pytaj o ceny i rozmawiaj z obsługą.","sentences":[["Buongiorno, vorrei un cappuccino.","Dzień dobry, poproszę cappuccino."],["Vorrei un caffè, per favore.","Poproszę kawę."],["Avete un tavolo libero?","Czy macie wolny stolik?"],["Un tavolo per due, per favore.","Stolik dla dwóch osób, proszę."],["Posso vedere il menù?","Czy mogę zobaczyć menu?"],["Che cosa mi consiglia?","Co mi pan/pani poleca?"],["Prendo un tè caldo.","Wezmę gorącą herbatę."],["Vorrei anche un cornetto.","Poproszę również rogalika."],["Avete qualcosa senza latte?","Czy macie coś bez mleka?"],["Sono allergico alle noci.","Mam alergię na orzechy."],["Per me un succo d'arancia.","Dla mnie sok pomarańczowy."],["Con zucchero, per favore.","Z cukrem, proszę."],["Senza zucchero, grazie.","Bez cukru, dziękuję."],["È possibile pagare con la carta?","Czy można zapłacić kartą?"],["Quanto costa il cappuccino?","Ile kosztuje cappuccino?"],["Il conto, per favore.","Poproszę rachunek."],["Da portare via, per favore.","Na wynos, proszę."],["Vorrei un bicchiere d'acqua.","Poproszę szklankę wody."],["Possiamo sederci fuori?","Czy możemy usiąść na zewnątrz?"],["Questo tavolo è libero?","Czy ten stolik jest wolny?"],["La colazione è inclusa?","Czy śniadanie jest wliczone?"],["È tutto molto buono.","Wszystko jest bardzo dobre."],["Mi porta un altro cucchiaino?","Czy przyniesie mi pan/pani kolejną małą łyżeczkę?"],["Posso avere una bustina di zucchero?","Czy mogę prosić o saszetkę cukru?"],["Grazie, buona giornata!","Dziękuję, miłego dnia!"]]}};
+
+const writingModules = {
+ presentarsi:[
+  [["Mam na imię Roberto.","Mi chiamo Roberto."],["Jestem Polakiem.","Sono polacco."],["Pochodzę z Polski.","Vengo dalla Polonia."],["Mieszkam w Warszawie.","Abito a Varsavia."],["Uczę się włoskiego.","Studio italiano."]],
+  [["Jak masz na imię?","Come ti chiami?"],["Ile masz lat?","Quanti anni hai?"],["Skąd jesteś?","Di dove sei?"],["Gdzie mieszkasz?","Dove abiti?"],["Miło cię poznać.","Piacere di conoscerti."]],
+  [["Mam trzynaście lat.","Ho tredici anni."],["Mówię po polsku.","Parlo polacco."],["Mówię trochę po włosku.","Parlo un po' di italiano."],["Lubię muzykę.","Mi piace la musica."],["Jestem uczniem.","Sono uno studente."]],
+  [["Jakimi językami mówisz?","Quali lingue parli?"],["To jest moja przyjaciółka.","Questa è la mia amica."],["On jest moim bratem.","Lui è mio fratello."],["Mieszkam z moją rodziną.","Vivo con la mia famiglia."],["Opowiedz mi o sobie.","Raccontami di te."]],
+  [["Jestem Polką.","Sono polacca."],["Mnie również miło.","Piacere, anche per me."],["Lubię grać w gry.","Mi piace giocare ai videogiochi."],["Mam brata i siostrę.","Ho un fratello e una sorella."],["Mam na imię Anna.","Mi chiamo Anna."]]
+ ],
+ dove_sei:[
+  [["Jestem we Włoszech.","Sono in Italia."],["Gdzie jesteś?","Dove sei?"],["Jestem w centrum.","Sono in centro."],["Jestem w hotelu.","Sono in albergo."],["Plac jest niedaleko.","La piazza è qui vicino."]],
+  [["Gdzie jest muzeum?","Dov'è il museo?"],["Apteka jest po prawej.","La farmacia è a destra."],["Szkoła jest po lewej.","La scuola è a sinistra."],["Idź prosto.","Vai sempre dritto."],["Czy to daleko?","È molto lontano?"]],
+  [["Jestem w Rzymie.","Mi trovo a Roma."],["Jestem blisko dworca.","Sono vicino alla stazione."],["To pięć minut pieszo.","È a cinque minuti a piedi."],["Zgubiłem się.","Mi sono perso."],["Mam mapę w telefonie.","Ho una mappa sul telefono."]],
+  [["Szukam przystanku autobusowego.","Cerco una fermata dell'autobus."],["Autobus przyjedzie za dziesięć minut.","L'autobus arriva tra dieci minuti."],["Chcę jechać do Koloseum.","Vorrei andare al Colosseo."],["Dziękuję za pomoc.","Grazie per il suo aiuto."],["Może mi pan wskazać drogę?","Può indicarmi la strada?"]],
+  [["Muzeum jest przed bankiem.","Il museo è davanti alla banca."],["Skręć w prawo.","Gira a destra."],["Skręć w lewo.","Gira a sinistra."],["Mój pokój jest na drugim piętrze.","La mia camera è al secondo piano."],["Ile kosztuje bilet?","Quanto costa il biglietto?"]]
+ ],
+ al_caffe:[
+  [["Dzień dobry, poproszę cappuccino.","Buongiorno, vorrei un cappuccino."],["Poproszę kawę.","Vorrei un caffè, per favore."],["Poproszę herbatę.","Vorrei un tè."],["Poproszę rogalika.","Vorrei un cornetto."],["Poproszę szklankę wody.","Vorrei un bicchiere d'acqua."]],
+  [["Czy mogę zobaczyć menu?","Posso vedere il menù?"],["Co mi polecasz?","Che cosa mi consiglia?"],["Ile kosztuje cappuccino?","Quanto costa il cappuccino?"],["Poproszę rachunek.","Il conto, per favore."],["Na wynos, proszę.","Da portare via, per favore."]],
+  [["Stolik dla dwóch osób, proszę.","Un tavolo per due, per favore."],["Wezmę gorącą herbatę.","Prendo un tè caldo."],["Dla mnie sok pomarańczowy.","Per me un succo d'arancia."],["Z cukrem, proszę.","Con zucchero, per favore."],["Bez cukru, dziękuję.","Senza zucchero, grazie."]],
+  [["Czy macie wolny stolik?","Avete un tavolo libero?"],["Czy można zapłacić kartą?","È possibile pagare con la carta?"],["Możemy usiąść na zewnątrz?","Possiamo sederci fuori?"],["Wszystko jest bardzo dobre.","È tutto molto buono."],["Dziękuję, miłego dnia!","Grazie, buona giornata!"]],
+  [["Czy macie coś bez mleka?","Avete qualcosa senza latte?"],["Mam alergię na orzechy.","Sono allergico alle noci."],["Czy ten stolik jest wolny?","Questo tavolo è libero?"],["Czy śniadanie jest wliczone?","La colazione è inclusa?"],["Poproszę saszetkę cukru.","Posso avere una bustina di zucchero?"]]
+ ]
+};
+const writingModuleIds={};
+const writingLessonSets={};
+Object.entries(writingModules).forEach(([moduleId,lessons])=>{
+ writingModuleIds[moduleId]=[];
+ lessons.forEach((items,index)=>{
+  const id="write_"+moduleId+"_"+String(index+1).padStart(2,"0");
+  writingModuleIds[moduleId].push(id);
+  writingLessonSets[id]=items.map(([prompt,answer])=>({prompt,answer}));
+ });
+});
+
 const sentenceLessonSets = {};
 const sentenceModuleIds = {};
 Object.entries(sentenceModules).forEach(([moduleId, module]) => {
@@ -424,6 +459,8 @@ let currentItalianWord = "";
 let questionIndex = 0;
 let lessonXp = 0;
 let answered = false;
+let isWritingMode = false;
+let activeWritingSet = null;
 
 const byId = id => document.getElementById(id);
 const xpCounter = byId("xp-counter");
@@ -571,21 +608,28 @@ function renderSentenceModules(){
  Object.entries(sentenceModules).forEach(([moduleId,module,index])=>{
   const section=document.createElement("section"); section.className="sentence-module";
   const heading=document.createElement("div"); heading.className="sentence-module-heading";
-  heading.innerHTML=`<span class="sentence-module-icon">${module.icon}</span><div><p class="eyebrow">MODUŁ · 25 LEKCJI</p><h2>${module.title}</h2><p>${module.description}</p><div class="sentence-module-progress"><span id="sentence-progress-${moduleId}">0/25 ukończonych</span><span class="sentence-progress-track"><i id="sentence-fill-${moduleId}"></i></span></div></div>`;
+  heading.innerHTML=`<span class="sentence-module-icon">${module.icon}</span><div><p class="eyebrow">MODUŁ · 25 LEKCJI</p><h2>${module.title}</h2><p>${module.description}</p><div class="sentence-module-progress"><span id="sentence-progress-${moduleId}">0/30 ukończonych</span><span class="sentence-progress-track"><i id="sentence-fill-${moduleId}"></i></span></div></div>`;
   section.appendChild(heading); const grid=document.createElement("div"); grid.className="sentence-lesson-grid";
   sentenceModuleIds[moduleId].forEach((id,i)=>{
    const card=document.createElement("article"); card.className="sentence-lesson-card";
    card.innerHTML=`<span class="sentence-lesson-number">${i+1}</span><div class="sentence-lesson-copy"><strong>Lekcja ${i+1}</strong><small>5 ćwiczeń · całe zdania</small></div><button type="button" class="button sentence-start" data-sentence-lesson="${id}">Start</button>`;
    grid.appendChild(card);
-  }); section.appendChild(grid); root.appendChild(section);
+  });
+  const wh=document.createElement("div"); wh.className="writing-section-heading"; wh.innerHTML="<h3>✍️ Pisanie</h3><p>Wpisz włoskie zdanie samodzielnie — bez wybierania odpowiedzi.</p>"; section.appendChild(wh);
+  const wg=document.createElement("div"); wg.className="sentence-lesson-grid writing-lesson-grid";
+  writingModuleIds[moduleId].forEach((id,i)=>{const card=document.createElement("article");card.className="sentence-lesson-card writing-lesson-card";card.innerHTML='<span class="sentence-lesson-number">'+(i+1)+'</span><div class="sentence-lesson-copy"><strong>Pisanie '+(i+1)+'</strong><small>5 zdań do wpisania</small></div><button type="button" class="button sentence-start" data-writing-lesson="'+id+'">Start</button>';wg.appendChild(card);});
+  section.appendChild(grid); section.appendChild(wg); root.appendChild(section);
  }); updateSentenceModuleProgress();
 }
 function updateSentenceModuleProgress(){
  Object.entries(sentenceModuleIds).forEach(([moduleId,ids])=>{
-  const count=ids.filter(id=>progress.completed.includes(id)).length;
+  const writingIds=writingModuleIds[moduleId]||[];
+  const count=ids.filter(id=>progress.completed.includes(id)).length+writingIds.filter(id=>progress.completed.includes(id)).length;
+  const total=ids.length+writingIds.length;
   const label=byId("sentence-progress-"+moduleId),fill=byId("sentence-fill-"+moduleId);
-  if(label)label.textContent=count+"/25 ukończonych"; if(fill)fill.style.width=(count/25*100)+"%";
+  if(label)label.textContent=count+"/"+total+" ukończonych"; if(fill)fill.style.width=(count/total*100)+"%";
   ids.forEach(id=>{const b=document.querySelector('[data-sentence-lesson="'+id+'"]');if(b){const done=progress.completed.includes(id);b.textContent=done?"Powtórz":"Start";b.parentElement.querySelector("small").textContent=done?"Ukończono ✓":"5 ćwiczeń · całe zdania";}});
+  writingIds.forEach(id=>{const b=document.querySelector('[data-writing-lesson="'+id+'"]');if(b){const done=progress.completed.includes(id);b.textContent=done?"Powtórz":"Start";b.parentElement.querySelector("small").textContent=done?"Ukończono ✓":"5 zdań do wpisania";}});
  });
 }
 
@@ -595,6 +639,8 @@ function startLesson(lessonId) {
     if (button?.disabled) return;
     activeLesson = lessonId;
     activeQuestionSet = shuffleArray(allLessonSets[lessonId].map(question => ({ ...question, answers: [...question.answers] })));
+    isWritingMode = false;
+    activeWritingSet = null;
     isReviewMode = false;
     activeReviewLevel = null;
     questionIndex = 0;
@@ -604,11 +650,21 @@ function startLesson(lessonId) {
     showQuestion();
 }
 
+function startWritingLesson(lessonId){
+ const set=writingLessonSets[lessonId];if(!set)return;
+ activeLesson=lessonId;activeWritingSet=shuffleArray(set.map(x=>({...x})));activeQuestionSet=activeWritingSet;
+ isWritingMode=true;isReviewMode=false;activeReviewLevel=null;questionIndex=0;lessonXp=0;
+ const button=document.querySelector('[data-writing-lesson="'+lessonId+'"]');
+ openLessonScreen(button?.closest(".sentence-lesson-card")?.querySelector("strong")?.textContent||"Lekcja pisania","✍️ SCRITTURA · PISANIE");
+ quizPanel.hidden=false;showQuestion();
+}
 function startReview(level) {
     const ids = levelLessonIds[level];
     if (!ids || !ids.every(id => progress.completed.includes(id))) return;
     const pool = ids.flatMap(id => lessonSets[id] || []);
     activeLesson = "review";
+    isWritingMode = false;
+    activeWritingSet = null;
     activeReviewLevel = level;
     activeQuestionSet = shuffleArray(pool).slice(0, 20);
     isReviewMode = true;
@@ -628,6 +684,7 @@ function exitLessonScreen() {
 
 function showQuestion() {
     answered = false;
+    if(isWritingMode){showWritingQuestion();return;}
     const question = activeQuestionSet?.[questionIndex];
 
     // Zabezpieczenie: nie pokazuj pustego pytania, jeśli zestaw jest niekompletny.
@@ -675,6 +732,28 @@ function showQuestion() {
         button.addEventListener("click", () => chooseAnswer(answer, button));
         answersBox.appendChild(button);
     });
+}
+
+function showWritingQuestion(){
+ const task=activeWritingSet?.[questionIndex];if(!task)return;
+ questionNumber.textContent="Zdanie "+(questionIndex+1)+" z "+activeWritingSet.length;
+ quizScore.textContent="⭐ "+lessonXp+" XP";
+ const percent=questionIndex/activeWritingSet.length*100;progressFill.style.width=percent+"%";quizProgress.setAttribute("aria-valuenow",String(Math.round(percent)));
+ byId("question-instruction").textContent="PRZETŁUMACZ NA WŁOSKI I WPISZ ODPOWIEDŹ";
+ questionText.textContent=task.prompt;byId("speak-question").hidden=true;answersBox.replaceChildren();
+ const input=document.createElement("input");input.type="text";input.id="writing-answer";input.className="writing-answer-input";input.placeholder="Wpisz zdanie po włosku…";input.autocomplete="off";input.spellcheck=false;input.setAttribute("aria-label","Wpisz odpowiedź po włosku");
+ const submit=document.createElement("button");submit.type="button";submit.className="button writing-submit";submit.textContent="Sprawdź";submit.addEventListener("click",submitWritingAnswer);
+ input.addEventListener("keydown",event=>{if(event.key==="Enter")submitWritingAnswer();});answersBox.append(input,submit);
+ feedback.textContent="";feedback.className="quiz-feedback";nextButton.hidden=true;input.focus();
+}
+function submitWritingAnswer(){
+ if(answered)return;const input=byId("writing-answer");if(!input)return;
+ if(!input.value.trim()){feedback.textContent="Wpisz odpowiedź, zanim ją sprawdzisz.";feedback.className="quiz-feedback bad";return;}
+ const clean=value=>value.trim().replace(/[.!?]+$/g,"").replace(/\\s+/g," ").toLocaleLowerCase("it");
+ const task=activeWritingSet[questionIndex],correct=clean(input.value)===clean(task.answer);answered=true;input.disabled=true;answersBox.querySelector(".writing-submit").disabled=true;
+ if(correct){lessonXp+=2;feedback.textContent="Perfetto! Poprawnie napisane zdanie. +2 XP 🎉";feedback.className="quiz-feedback good";}
+ else{feedback.textContent="Poprawna odpowiedź: "+task.answer;feedback.className="quiz-feedback bad";}
+ quizScore.textContent="⭐ "+lessonXp+" XP";nextButton.textContent=questionIndex===activeWritingSet.length-1?"Zakończ lekcję":"Następne zdanie";nextButton.hidden=false;
 }
 
 function chooseAnswer(answer, chosenButton) {
@@ -758,7 +837,8 @@ document.querySelectorAll(".start-lesson").forEach(button => {
     button.addEventListener("click", () => startLesson(button.dataset.lesson));
 });
 byId("sentence-modules")?.addEventListener("click",event=>{
- const button=event.target.closest("[data-sentence-lesson]"); if(button)startLesson(button.dataset.sentenceLesson);
+ const wb=event.target.closest("[data-writing-lesson]");if(wb){startWritingLesson(wb.dataset.writingLesson);return;}
+ const button=event.target.closest("[data-sentence-lesson]");if(button)startLesson(button.dataset.sentenceLesson);
 });
 
 
