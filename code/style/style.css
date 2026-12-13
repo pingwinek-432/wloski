@@ -649,3 +649,118 @@ body[data-theme="dark"] .nav-illustration-lessons{background:linear-gradient(145
 .drag-check{min-width:130px}
 .difficulty-tag{display:inline-flex;align-items:center;width:max-content;margin-top:5px;padding:3px 8px;border-radius:7px;background:#fff0e8;color:#a33d1c;font-size:.68rem;font-weight:900;letter-spacing:.07em}
 @media(max-width:560px){.drag-answer-line{min-height:84px}.word-tile{padding:8px 11px;font-size:.9rem}.drag-controls>*{flex:1}}
+
+
+/* Układ Duolingo: menu boczne lub klasyczny pasek wybierany w ustawieniach */
+.sidebar-brand { display:none; }
+body[data-nav-layout="sidebar"] .main-nav {
+    position:fixed; inset:0 auto 0 0; z-index:30; width:252px; height:100vh;
+    display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start;
+    gap:10px; padding:24px 16px; overflow-y:auto; border:0; border-right:1px solid var(--line);
+    border-radius:0 22px 22px 0; background:var(--surface); box-shadow:8px 0 30px rgba(10,35,45,.07);
+}
+body[data-nav-layout="sidebar"] .sidebar-brand {
+    display:block; padding:4px 8px 24px; color:var(--text-main);
+    font-size:1.28rem; font-weight:850; letter-spacing:-.03em;
+}
+body[data-nav-layout="sidebar"] .sidebar-brand strong { color:var(--accent); }
+body[data-nav-layout="sidebar"] .nav-tile {
+    width:100%; min-width:0; gap:12px; padding:10px; border-radius:15px;
+}
+body[data-nav-layout="sidebar"] .nav-illustration { flex-basis:48px; width:48px; height:48px; font-size:1.55rem; }
+body[data-nav-layout="sidebar"] .nav-tile-copy { display:grid; gap:2px; }
+body[data-nav-layout="sidebar"] .nav-tile-copy strong { font-size:.98rem; }
+body[data-nav-layout="sidebar"] .nav-tile-copy small { color:var(--text-muted); font-size:.73rem; }
+body[data-nav-layout="sidebar"] .nav-spacer { flex:1; min-height:24px; }
+body[data-nav-layout="sidebar"] .nav-action {
+    width:100%; padding:12px 13px; border-radius:12px; text-align:left;
+    color:var(--text-main); background:var(--surface-soft);
+}
+body[data-nav-layout="sidebar"] .site-header,
+body[data-nav-layout="sidebar"] main,
+body[data-nav-layout="sidebar"] .site-footer { margin-left:252px; }
+body[data-nav-layout="sidebar"] .site-header { padding-left:clamp(22px,4vw,58px); padding-right:clamp(22px,4vw,58px); }
+body[data-nav-layout="sidebar"] .section { max-width:1100px; }
+body[data-nav-layout="top"] .sidebar-brand { display:none; }
+body[data-nav-layout="top"] .main-nav { position:sticky; inset:auto; width:auto; height:auto; flex-direction:row; align-items:center; justify-content:center; border-radius:0; }
+body[data-nav-layout="top"] .nav-spacer { flex:1; }
+body[data-nav-layout="top"] .site-header,
+body[data-nav-layout="top"] main,
+body[data-nav-layout="top"] .site-footer { margin-left:0; }
+
+@media (max-width:800px) {
+    body[data-nav-layout="sidebar"] .site-header,
+    body[data-nav-layout="sidebar"] main,
+    body[data-nav-layout="sidebar"] .site-footer { margin-left:0; }
+    body[data-nav-layout="sidebar"] .main-nav {
+        position:sticky; inset:auto; width:auto; height:auto; flex-direction:row;
+        align-items:center; justify-content:flex-start; gap:9px; padding:10px 12px;
+        border-radius:0; border-right:0; border-bottom:1px solid var(--line);
+    }
+    body[data-nav-layout="sidebar"] .sidebar-brand { display:none; }
+    body[data-nav-layout="sidebar"] .nav-tile { width:auto; min-width:0; flex:1 1 0; justify-content:center; padding:7px; }
+    body[data-nav-layout="sidebar"] .nav-tile-copy small { display:none; }
+    body[data-nav-layout="sidebar"] .nav-illustration { flex-basis:38px; width:38px; height:38px; }
+    body[data-nav-layout="sidebar"] .nav-action { width:auto; padding:9px 10px; white-space:nowrap; font-size:.8rem; }
+    body[data-nav-layout="sidebar"] .nav-spacer { display:none; }
+}
+
+/* 🌌 Ciemny ocean */
+body[data-theme="dark-ocean"] {
+    color-scheme:dark;
+    --page-bg:#071923; --surface:#0d2634; --surface-soft:#123849;
+    --text-main:#e5f7fb; --text-muted:#a3c4cf; --accent:#42c7dc;
+    --accent-strong:#061e2b; --line:#245064; --control-bg:#102f3d;
+    --green:#42c7dc; --green-dark:#061e2b; --green-soft:#123849;
+    --cream:#071923; --ink:#e5f7fb; --muted:#a3c4cf;
+    background:var(--page-bg); color:var(--text-main);
+}
+body[data-theme="dark-ocean"] .site-header,
+body[data-theme="dark-ocean"] .site-footer { background:#04131d; color:#e5f7fb; }
+body[data-theme="dark-ocean"] .main-nav { background:#0a202d !important; }
+body[data-theme="dark-ocean"] .hero { background:linear-gradient(115deg,#10394b 0%,#0b2939 52%,#102b46 100%); }
+body[data-theme="dark-ocean"] .hero h1 span,
+body[data-theme="dark-ocean"] .word-card strong { color:#62d8e8; }
+body[data-theme="dark-ocean"] .hero-description,
+body[data-theme="dark-ocean"] .hero-note { color:#c0dce5; }
+body[data-theme="dark-ocean"] .lesson-card,
+body[data-theme="dark-ocean"] .word-card,
+body[data-theme="dark-ocean"] .progress-card,
+body[data-theme="dark-ocean"] .badge-card,
+body[data-theme="dark-ocean"] .quiz-panel,
+body[data-theme="dark-ocean"] .quick-stat,
+body[data-theme="dark-ocean"] .settings-card,
+body[data-theme="dark-ocean"] .voice-sample,
+body[data-theme="dark-ocean"] .about-section {
+    background:var(--surface) !important; color:var(--text-main); border-color:var(--line);
+}
+body[data-theme="dark-ocean"] .lesson-card h3,
+body[data-theme="dark-ocean"] .progress-card h3,
+body[data-theme="dark-ocean"] .badge-card strong,
+body[data-theme="dark-ocean"] .word-card strong,
+body[data-theme="dark-ocean"] .quick-stat strong { color:var(--text-main); }
+body[data-theme="dark-ocean"] .lesson-card p,
+body[data-theme="dark-ocean"] .word-card span,
+body[data-theme="dark-ocean"] .section-heading p:last-child,
+body[data-theme="dark-ocean"] .settings-copy p,
+body[data-theme="dark-ocean"] .quick-stat div span { color:var(--text-muted); }
+body[data-theme="dark-ocean"] .answer-button,
+body[data-theme="dark-ocean"] .word-search,
+body[data-theme="dark-ocean"] .sound-button,
+body[data-theme="dark-ocean"] .word-sound,
+body[data-theme="dark-ocean"] .settings-theme-label select,
+body[data-theme="dark-ocean"] .writing-answer-input,
+body[data-theme="dark-ocean"] .drag-answer-line,
+body[data-theme="dark-ocean"] .drag-word-bank,
+body[data-theme="dark-ocean"] .word-tile {
+    background:var(--control-bg) !important; color:var(--text-main) !important; border-color:var(--line);
+}
+body[data-theme="dark-ocean"] .button:not(.button-light) { background:#159bb5; color:#fff; }
+body[data-theme="dark-ocean"] .button-light { background:#42c7dc; color:#06212b; }
+body[data-theme="dark-ocean"] .level-banner { background:linear-gradient(120deg,#10394b,#123448); border-color:var(--line); }
+body[data-theme="dark-ocean"] .nav-tile { background:#0d2634; color:var(--text-main); border-color:var(--line); }
+body[data-theme="dark-ocean"] .nav-tile.is-active { background:#123849; border-color:#42c7dc; }
+body[data-theme="dark-ocean"] .nav-action { color:var(--text-main); }
+body[data-theme="dark-ocean"] .eyebrow,
+body[data-theme="dark-ocean"] .lesson-tag,
+body[data-theme="dark-ocean"] .lesson-level { color:#62d8e8; }
