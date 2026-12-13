@@ -1122,7 +1122,11 @@ const miniProgressPanel = byId("mini-progress-panel");
 const miniProgressTrigger = byId("mini-progress-trigger");
 miniProgressTrigger?.addEventListener("click", () => {
     const isOpen = miniProgressPanel.classList.toggle("is-open");
+    miniProgressPanel.classList.toggle("is-dismissed", !isOpen);
     miniProgressTrigger.setAttribute("aria-expanded", String(isOpen));
+});
+miniProgressPanel?.addEventListener("pointerleave", () => {
+    miniProgressPanel.classList.remove("is-dismissed");
 });
 miniProgressPanel?.addEventListener("keydown", event => {
     if (event.key === "Escape") {
