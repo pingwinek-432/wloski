@@ -660,10 +660,14 @@ body[data-nav-layout="sidebar"] .main-nav {
     border-radius:0 22px 22px 0; background:var(--surface); box-shadow:8px 0 30px rgba(10,35,45,.07);
 }
 body[data-nav-layout="sidebar"] .sidebar-brand {
-    display:block; padding:4px 8px 24px; color:var(--text-main);
-    font-size:1.28rem; font-weight:850; letter-spacing:-.03em;
+    display:flex; align-items:center; gap:9px; width:100%; min-width:0;
+    padding:4px 8px 24px; color:var(--text-main); text-decoration:none;
+    font-size:1.28rem; font-weight:850; letter-spacing:-.03em; white-space:nowrap;
 }
-body[data-nav-layout="sidebar"] .sidebar-brand strong { color:var(--accent); }
+.sidebar-brand-flag { flex:0 0 auto; }
+.sidebar-brand-name { display:inline-flex; align-items:baseline; gap:.28em; min-width:0; }
+.sidebar-brand-name > span { display:inline; }
+body[data-nav-layout="sidebar"] .sidebar-brand strong { display:inline; color:var(--accent); }
 body[data-nav-layout="sidebar"] .nav-tile {
     width:100%; min-width:0; gap:12px; padding:10px; border-radius:15px;
 }
