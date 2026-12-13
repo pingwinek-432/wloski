@@ -701,7 +701,7 @@ body[data-nav-layout="top"] .site-footer { margin-left:0; }
         align-items:center; justify-content:flex-start; gap:9px; padding:10px 12px;
         border-radius:0; border-right:0; border-bottom:1px solid var(--line);
     }
-    body[data-nav-layout="sidebar"] .sidebar-brand { display:none; }
+    body[data-nav-layout="sidebar"] .sidebar-brand { display:flex; flex:0 0 100%; justify-content:center; padding:2px 8px 8px; font-size:1.08rem; }
     body[data-nav-layout="sidebar"] .nav-tile { width:auto; min-width:0; flex:1 1 0; justify-content:center; padding:7px; }
     body[data-nav-layout="sidebar"] .nav-tile-copy small { display:none; }
     body[data-nav-layout="sidebar"] .nav-illustration { flex-basis:38px; width:38px; height:38px; }
@@ -768,3 +768,16 @@ body[data-theme="dark-ocean"] .nav-action { color:var(--text-main); }
 body[data-theme="dark-ocean"] .eyebrow,
 body[data-theme="dark-ocean"] .lesson-tag,
 body[data-theme="dark-ocean"] .lesson-level { color:#62d8e8; }
+
+/* Ekran wyników w stylu Duolingo */
+.duolingo-results{display:grid;justify-items:center;gap:12px;max-width:620px;margin:28px auto;padding:clamp(22px,5vw,42px);text-align:center;background:var(--surface);border:1px solid var(--line);border-bottom:5px solid var(--accent);border-radius:26px;box-shadow:0 14px 36px rgba(10,35,45,.10)}
+.duolingo-result-mascot{font-size:4rem;line-height:1.1;filter:drop-shadow(0 5px 2px #0001)}
+.duolingo-results h2{margin:0;color:var(--text-main);font-size:clamp(1.7rem,4vw,2.4rem)}
+.duolingo-result-subtitle{max-width:440px;margin:0;color:var(--text-muted);line-height:1.55}
+.duolingo-result-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;margin:12px 0}
+.duolingo-result-stat{display:grid;justify-items:center;gap:4px;padding:14px 8px;border:1px solid var(--line);border-bottom:4px solid var(--accent);border-radius:16px;background:var(--surface-soft)}
+.duolingo-result-icon{font-size:1.45rem}.duolingo-result-stat strong{font-size:1.45rem;color:var(--text-main);font-weight:900}.duolingo-result-stat small{color:var(--text-muted);font-weight:750}
+.duolingo-result-progress{width:100%;height:13px;overflow:hidden;border-radius:20px;background:var(--line)}.duolingo-result-progress span{display:block;height:100%;border-radius:inherit;background:var(--accent);transition:width .35s ease}
+.duolingo-result-note{margin:0;color:var(--text-muted);font-size:.9rem;line-height:1.5}.duolingo-result-button{margin-top:8px;min-width:210px}
+body[data-theme="dark-ocean"] .duolingo-results{background:#0d2634;border-color:#235064}body[data-theme="dark-ocean"] .duolingo-result-stat{background:#123849;border-color:#235064}
+@media(max-width:480px){.duolingo-result-stats{gap:6px}.duolingo-result-stat{padding:10px 4px}.duolingo-result-stat strong{font-size:1.2rem}.duolingo-results{border-radius:18px}}
