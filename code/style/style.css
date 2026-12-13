@@ -625,3 +625,13 @@ body[data-theme="dark"] .nav-illustration-lessons{background:linear-gradient(145
 .sentence-start{padding:9px 13px;white-space:nowrap}
 @media(max-width:680px){.sentence-lesson-grid{grid-template-columns:1fr}.sentence-module{padding:17px}}
 @media(max-width:430px){.sentence-module-heading{grid-template-columns:54px 1fr;gap:12px}.sentence-module-icon{width:54px;height:54px;font-size:1.8rem;border-radius:16px}.sentence-lesson-card{gap:8px;padding:10px}.sentence-start{padding:8px 10px;font-size:.8rem}}
+
+/* Ćwiczenia pisania zdań po włosku */
+.writing-section-heading{margin:28px 0 14px;padding-top:20px;border-top:1px dashed var(--line)}
+.writing-section-heading h3{margin:0 0 5px;color:var(--text-main);font-size:1.15rem}
+.writing-section-heading p{margin:0;color:var(--text-muted);font-size:.9rem}
+.writing-lesson-grid{margin-bottom:4px}
+.writing-lesson-card{background:var(--surface)}
+.writing-answer-input{display:block;width:100%;min-height:58px;margin:12px 0;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:var(--control-bg);color:var(--text-main);font:inherit;font-size:1.05rem}
+.writing-answer-input:focus{outline:3px solid color-mix(in srgb,var(--accent) 22%,transparent);border-color:var(--accent)}
+.writing-submit{width:100%;min-height:52px;margin-top:8px}
