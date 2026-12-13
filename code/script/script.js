@@ -457,6 +457,8 @@ function loadProgress() {
                 completed: Array.isArray(saved.completed) ? saved.completed : [],
                 reviews: Array.isArray(saved.reviews) ? saved.reviews : [],
                 streak: Number.isFinite(saved.streak) ? Math.max(0, saved.streak) : 0,
+                fish: Number.isFinite(saved.fish) ? Math.max(0, saved.fish) : 0,
+                fishLessons: Array.isArray(saved.fishLessons) ? saved.fishLessons : [],
                 lastResult: Number.isFinite(saved.lastResult) ? Math.max(0, Math.min(100, saved.lastResult)) : null,
                 lastStudy: typeof saved.lastStudy === "string" ? saved.lastStudy : ""
             };
@@ -465,7 +467,7 @@ function loadProgress() {
         console.warn("Nie udało się odczytać postępów:", error);
     }
     const oldXp = Number(localStorage.getItem(LEGACY_XP_KEY)) || 0;
-    return { xp: Math.max(0, oldXp), completed: [], reviews: [], streak: 0, lastResult: null, lastStudy: "" };
+    return { xp: Math.max(0, oldXp), completed: [], reviews: [], streak: 0, fish: 0, fishLessons: [], lastResult: null, lastStudy: "" };
 }
 
 let progress = loadProgress();
@@ -534,6 +536,10 @@ function updateStats() {
     byId("mini-result").textContent = progress.lastResult === null ? "—" : `${progress.lastResult}%`;
     byId("mini-lessons").textContent = completedCount;
     byId("mini-xp").textContent = progress.xp;
+    byId("mini-streak").textContent = `🔥 ${progress.streak}`;
+    byId("mini-fish").textContent = `🐟 ${progress.fish}`;
+    byId("mini-peek-xp").textContent = `${progress.xp} XP`;
+    byId("mini-peek-fish").textContent = `🐟 ${progress.fish}`;
     byId("progress-level").textContent = `Poziom ${level}`;
     byId("level-rank").textContent = levelNames[Math.min(level - 1, levelNames.length - 1)];
     byId("progress-xp").textContent = `${levelXp} / 50 XP`;
@@ -999,7 +1005,7 @@ function showDuolingoResultView(data) {
     result.className = "duolingo-results";
     const title = data.passed ? (data.isReview ? "Powtórka zaliczona!" : "Lekcja ukończona!") : "Dobra próba!";
     const subtitle = data.passed ? "Świetna robota! Każde ćwiczenie przybliża Cię do płynnego włoskiego." : "Nie poddawaj się — powtórz lekcję i spróbuj zdobyć jeszcze więcej punktów.";
-    const note = data.isReview ? "Powtórka pomaga utrwalić cały poziom." : (data.alreadyCompleted ? "Ta lekcja była już wcześniej zaliczona — tym razem ćwiczyłeś bez dodatkowych XP." : (data.passed ? "Postęp zapisany! Kolejna lekcja jest gotowa." : "Postęp zapisany. Możesz wrócić do tej lekcji i poćwiczyć ponownie."));
+    const note = data.isReview ? "Powtórka pomaga utrwalić cały poziom." : (data.alreadyCompleted ? "Ta lekcja była już wcześniej zaliczona — tym razem ćwiczyłeś bez dodatkowych XP ani rybek." : (data.fishEarned ? "🐟 Zdobywasz 1 rybkę! Świetna lekcja — maksymalnie 2 błędy." : (data.mistakes > 2 ? "Tym razem bez rybki. Spróbuj ponownie — potrzebujesz maksymalnie 2 błędów." : "Postęp zapisany! Kolejna lekcja jest gotowa.")));
     result.innerHTML = '<div class="duolingo-result-mascot" aria-hidden="true">' + (data.passed ? '🏆' : '💪') + '</div>' + '<p class="eyebrow">PODSUMOWANIE NAUKI</p><h2>' + title + '</h2><p class="duolingo-result-subtitle">' + subtitle + '</p>' + '<div class="duolingo-result-stats"><div class="duolingo-result-stat"><span class="duolingo-result-icon">🎯</span><strong>' + data.correctCount + '/' + data.total + '</strong><small>Poprawne</small></div><div class="duolingo-result-stat"><span class="duolingo-result-icon">📊</span><strong>' + percent + '%</strong><small>Wynik</small></div><div class="duolingo-result-stat"><span class="duolingo-result-icon">⭐</span><strong>+' + data.earnedXp + '</strong><small>XP</small></div></div>' + '<div class="duolingo-result-progress"><span style="width:' + percent + '%"></span></div><p class="duolingo-result-note">' + note + '</p><button class="button duolingo-result-button" type="button">Wróć do nauki →</button>';
     result.querySelector("button").addEventListener("click", exitLessonScreen);
     quizPanel.appendChild(result);
@@ -1032,9 +1038,16 @@ function finishLesson() {
     }
 
     const isFirstCompletion = !progress.completed.includes(activeLesson);
+    const mistakes = Math.max(0, activeQuestionSet.length - correctCount);
+    let fishEarned = false;
     if (isFirstCompletion) {
         progress.completed.push(activeLesson);
         progress.xp += lessonXp;
+        if (mistakes <= 2 && !progress.fishLessons.includes(activeLesson)) {
+            progress.fish += 1;
+            progress.fishLessons.push(activeLesson);
+            fishEarned = true;
+        }
     }
     progress.lastResult = activeQuestionSet?.length ? Math.round((correctCount / activeQuestionSet.length) * 100) : 0;
     recordStudyDay();
@@ -1057,7 +1070,7 @@ function finishLesson() {
     feedback.className = passed ? "quiz-feedback good" : "quiz-feedback";
     nextButton.hidden = true;
     nextButton.disabled = true;
-    showDuolingoResultView({ passed, correctCount, total: activeQuestionSet.length, earnedXp: isFirstCompletion ? lessonXp : 0, alreadyCompleted: !isFirstCompletion });
+    showDuolingoResultView({ passed, correctCount, total: activeQuestionSet.length, earnedXp: isFirstCompletion ? lessonXp : 0, alreadyCompleted: !isFirstCompletion, fishEarned, mistakes });
 }
 function nextQuestion() {
     if (!answered || nextButton.disabled) return;
@@ -1102,6 +1115,20 @@ byId("word-search").addEventListener("input", event => {
         if (match) visibleCount++;
     });
     byId("empty-search").hidden = visibleCount !== 0;
+});
+
+const miniProgressPanel = byId("mini-progress-panel");
+const miniProgressTrigger = byId("mini-progress-trigger");
+miniProgressTrigger?.addEventListener("click", () => {
+    const isOpen = miniProgressPanel.classList.toggle("is-open");
+    miniProgressTrigger.setAttribute("aria-expanded", String(isOpen));
+});
+miniProgressPanel?.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        miniProgressPanel.classList.remove("is-open");
+        miniProgressTrigger?.setAttribute("aria-expanded", "false");
+        miniProgressTrigger?.focus();
+    }
 });
 
 const themeSelect = byId("theme-select");
