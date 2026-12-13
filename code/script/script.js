@@ -608,7 +608,7 @@ function renderSentenceModules(){
  Object.entries(sentenceModules).forEach(([moduleId,module,index])=>{
   const section=document.createElement("section"); section.className="sentence-module";
   const heading=document.createElement("div"); heading.className="sentence-module-heading";
-  heading.innerHTML=`<span class="sentence-module-icon">${module.icon}</span><div><p class="eyebrow">MODUŁ · 25 LEKCJI</p><h2>${module.title}</h2><p>${module.description}</p><div class="sentence-module-progress"><span id="sentence-progress-${moduleId}">0/30 ukończonych</span><span class="sentence-progress-track"><i id="sentence-fill-${moduleId}"></i></span></div></div>`;
+  heading.innerHTML=`<span class="sentence-module-icon">${module.icon}</span><div><p class="eyebrow">MODUŁ · 30 LEKCJI</p><h2>${module.title}</h2><p>${module.description}</p><div class="sentence-module-progress"><span id="sentence-progress-${moduleId}">0/30 ukończonych</span><span class="sentence-progress-track"><i id="sentence-fill-${moduleId}"></i></span></div></div>`;
   section.appendChild(heading); const grid=document.createElement("div"); grid.className="sentence-lesson-grid";
   sentenceModuleIds[moduleId].forEach((id,i)=>{
    const card=document.createElement("article"); card.className="sentence-lesson-card";
