@@ -1,58 +1,43 @@
 let requestId = 0;
+let italianVoice = null;
 
-function waitForItalianVoice() {
-    const synth = window.speechSynthesis;
-    const findVoice = () => {
-        const voices = synth.getVoices();
-        return voices.find(voice => voice.lang?.toLowerCase().replaceAll("_", "-") === "it-it")
-            || voices.find(voice => voice.lang?.toLowerCase().replaceAll("_", "-").startsWith("it-"))
-            || null;
-    };
-
-    const available = findVoice();
-    if (available) return Promise.resolve(available);
-
-    return new Promise(resolve => {
-        let finished = false;
-        const finish = voice => {
-            if (finished) return;
-            finished = true;
-            clearTimeout(timeout);
-            synth.removeEventListener("voiceschanged", onChanged);
-            resolve(voice);
-        };
-        const onChanged = () => {
-            const voice = findVoice();
-            if (voice) finish(voice);
-        };
-        const timeout = setTimeout(() => finish(findVoice()), 1200);
-        synth.addEventListener("voiceschanged", onChanged);
-    });
+// Zapamiętujemy głos, gdy przeglądarka go udostępni.
+// Dzięki temu nie trzeba czekać na listę głosów przy każdym kliknięciu.
+function refreshItalianVoice() {
+    if (!("speechSynthesis" in window)) return;
+    const voices = window.speechSynthesis.getVoices();
+    italianVoice =
+        voices.find(voice => voice.lang?.toLowerCase().replaceAll("_", "-") === "it-it")
+        || voices.find(voice => voice.lang?.toLowerCase().replaceAll("_", "-").startsWith("it-"))
+        || null;
 }
 
-export async function speakItalian(text) {
+if ("speechSynthesis" in window) {
+    refreshItalianVoice();
+    window.speechSynthesis.addEventListener("voiceschanged", refreshItalianVoice);
+}
+
+export function speakItalian(text) {
     if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
-        alert("Ta przeglądarka nie obsługuje odtwarzania wymowy.");
+        console.warn("Ta przeglądarka nie obsługuje odtwarzania wymowy.");
         return;
     }
+
+    const phrase = String(text ?? "").trim();
+    if (!phrase) return;
 
     const thisRequest = ++requestId;
     const synth = window.speechSynthesis;
 
-    // Wyczyść poprzednie odtwarzanie, żeby dwa słowa nie nakładały się na siebie.
+    // Zatrzymaj poprzednią wypowiedź. Nie czekamy już 220 ms
+    // ani nie pobieramy ponownie listy głosów przy każdym kliknięciu.
     synth.cancel();
-    await new Promise(resolve => setTimeout(resolve, 220));
-    if (thisRequest !== requestId) return;
 
-    const voice = await waitForItalianVoice();
-    if (thisRequest !== requestId) return;
-
-    const utterance = new SpeechSynthesisUtterance(String(text).trim());
+    const utterance = new SpeechSynthesisUtterance(phrase);
     utterance.lang = "it-IT";
-    if (voice) utterance.voice = voice;
+    if (italianVoice) utterance.voice = italianVoice;
 
-    // Nieco wolniej niż normalna mowa, ale bez nadmiernego spowalniania.
-    utterance.rate = 0.95;
+    utterance.rate = 1;
     utterance.pitch = 1;
     utterance.volume = 1;
 
@@ -62,5 +47,11 @@ export async function speakItalian(text) {
         }
     };
 
-    synth.speak(utterance);
+    // Krótki cykl kolejki pozwala przeglądarce zakończyć cancel().
+    // Jeśli w międzyczasie kliknięto inne słowo, starsze nie zostanie odtworzone.
+    setTimeout(() => {
+        if (thisRequest !== requestId) return;
+        synth.resume();
+        synth.speak(utterance);
+    }, 0);
 }
