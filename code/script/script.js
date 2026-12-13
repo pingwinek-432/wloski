@@ -1160,6 +1160,14 @@ document.querySelectorAll("[data-view]").forEach(button => {
     button.addEventListener("click", () => showAppView(button.dataset.view));
 });
 
+// Kliknięcie logo zawsze wraca do ekranu startowego (widok Słówka).
+document.querySelectorAll("[data-home-view]").forEach(link => {
+    link.addEventListener("click", event => {
+        event.preventDefault();
+        showAppView("words");
+    });
+});
+
 let savedView="words";
 try {
     const currentSavedView=localStorage.getItem("impara-italiano-view-v2");
