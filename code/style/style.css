@@ -968,3 +968,16 @@ body[data-theme="fire-dark"] .mini-progress-item,
 body[data-theme="fire-dark"] .duolingo-result-stat { background:#3c2119; border-color:#633326; }
 body[data-theme="fire-dark"] .mini-progress-tip,
 body[data-theme="fire-dark"] .mini-progress-heading small { color:#f1c8b8; }
+
+
+/* Poprawka: kliknięcie pozwala zamknąć panel także wtedy, gdy kursor nadal nad nim jest. */
+.mini-progress-panel.is-dismissed {
+    width: 176px !important;
+    box-shadow: 0 6px 20px #00000018 !important;
+}
+.mini-progress-panel.is-dismissed .mini-progress-details {
+    display: none !important;
+}
+.mini-progress-panel.is-dismissed .mini-progress-chevron {
+    transform: rotate(0deg) !important;
+}
