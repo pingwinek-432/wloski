@@ -633,12 +633,31 @@ function renderSentenceModules(){
 function updateSentenceModuleProgress(){
  Object.entries(sentenceModuleIds).forEach(([moduleId,ids])=>{
   const writingIds=writingModuleIds[moduleId]||[];
-  const count=ids.filter(id=>progress.completed.includes(id)).length+writingIds.filter(id=>progress.completed.includes(id)).length;
-  const total=ids.length+writingIds.length;
+  const orderedIds=[];
+  let regularIndex=0,writingIndex=0;
+  for(let position=1;position<=30;position++){
+   if([4,9,14,19,24].includes(position)) orderedIds.push(writingIds[writingIndex++]);
+   else orderedIds.push(ids[regularIndex++]);
+  }
+  const count=orderedIds.filter(id=>progress.completed.includes(id)).length;
+  const total=orderedIds.length;
   const label=byId("sentence-progress-"+moduleId),fill=byId("sentence-fill-"+moduleId);
-  if(label)label.textContent=count+"/"+total+" ukończonych"; if(fill)fill.style.width=(count/total*100)+"%";
-  ids.forEach(id=>{const b=document.querySelector('[data-sentence-lesson="'+id+'"]');if(b){const done=progress.completed.includes(id);b.textContent=done?"Powtórz":"Start";b.parentElement.querySelector("small").textContent=done?"Ukończono ✓":"5 ćwiczeń · całe zdania";}});
-  writingIds.forEach(id=>{const b=document.querySelector('[data-writing-lesson="'+id+'"]');if(b){const done=progress.completed.includes(id);b.textContent=done?"Powtórz pisanie":"Start pisania";b.parentElement.querySelector("small").textContent=done?"Ukończono ✓ · ćwiczenie pisemne":"5 zdań do samodzielnego wpisania";}});
+  if(label)label.textContent=count+"/"+total+" ukończonych";
+  if(fill)fill.style.width=(count/total*100)+"%";
+
+  orderedIds.forEach((id,index)=>{
+   const done=progress.completed.includes(id);
+   const unlocked=index===0||progress.completed.includes(orderedIds[index-1]);
+   const regularButton=document.querySelector('[data-sentence-lesson="'+id+'"]');
+   const writingButton=document.querySelector('[data-writing-lesson="'+id+'"]');
+   const button=regularButton||writingButton;
+   if(!button)return;
+   button.disabled=!done&&!unlocked;
+   button.title=done?"Możesz powtórzyć tę lekcję":(unlocked?"Rozpocznij lekcję":"Najpierw ukończ poprzednią lekcję");
+   button.textContent=done?(writingButton?"Powtórz pisanie":"Powtórz"):(unlocked?(writingButton?"Start pisania":"Start"):"🔒 Zablokowano");
+   const small=button.parentElement.querySelector("small");
+   if(small)small.textContent=done?"Ukończono ✓":(unlocked?(writingButton?"5 zdań do samodzielnego wpisania":"5 ćwiczeń · całe zdania"):"🔒 Ukończ poprzednią lekcję");
+  });
  });
 }
 
@@ -661,9 +680,10 @@ function startLesson(lessonId) {
 
 function startWritingLesson(lessonId){
  const set=writingLessonSets[lessonId];if(!set)return;
+ const button=document.querySelector('[data-writing-lesson="'+lessonId+'"]');
+ if(button?.disabled)return;
  activeLesson=lessonId;activeWritingSet=shuffleArray(set.map(x=>({...x})));activeQuestionSet=activeWritingSet;
  isWritingMode=true;isReviewMode=false;activeReviewLevel=null;questionIndex=0;lessonXp=0;
- const button=document.querySelector('[data-writing-lesson="'+lessonId+'"]');
  openLessonScreen(button?.closest(".sentence-lesson-card")?.querySelector("strong")?.textContent||"Lekcja pisania","✍️ SCRITTURA · PISANIE");
  quizPanel.hidden=false;showQuestion();
 }
