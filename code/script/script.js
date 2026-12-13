@@ -365,11 +365,11 @@ const sentenceModules = {"presentarsi":{"title":"Przedstaw się","icon":"👋","
 
 const writingModules = {
  presentarsi:[
-  [["Mam na imię Roberto.","Mi chiamo Roberto."],["Jestem Polakiem.","Sono polacco."],["Pochodzę z Polski.","Vengo dalla Polonia."],["Mieszkam w Warszawie.","Abito a Varsavia."],["Uczę się włoskiego.","Studio italiano."]],
+  [["Chcę się przedstawić.","Vorrei presentarmi."],["Jestem Polakiem.","Sono polacco."],["Pochodzę z Polski.","Vengo dalla Polonia."],["Mieszkam w Warszawie.","Abito a Varsavia."],["Uczę się włoskiego.","Studio italiano."]],
   [["Jak masz na imię?","Come ti chiami?"],["Ile masz lat?","Quanti anni hai?"],["Skąd jesteś?","Di dove sei?"],["Gdzie mieszkasz?","Dove abiti?"],["Miło cię poznać.","Piacere di conoscerti."]],
   [["Mam trzynaście lat.","Ho tredici anni."],["Mówię po polsku.","Parlo polacco."],["Mówię trochę po włosku.","Parlo un po' di italiano."],["Lubię muzykę.","Mi piace la musica."],["Jestem uczniem.","Sono uno studente."]],
   [["Jakimi językami mówisz?","Quali lingue parli?"],["To jest moja przyjaciółka.","Questa è la mia amica."],["On jest moim bratem.","Lui è mio fratello."],["Mieszkam z moją rodziną.","Vivo con la mia famiglia."],["Opowiedz mi o sobie.","Raccontami di te."]],
-  [["Jestem Polką.","Sono polacca."],["Mnie również miło.","Piacere, anche per me."],["Lubię grać w gry.","Mi piace giocare ai videogiochi."],["Mam brata i siostrę.","Ho un fratello e una sorella."],["Mam na imię Anna.","Mi chiamo Anna."]]
+  [["Jestem Polką.","Sono polacca."],["Mnie również miło.","Piacere, anche per me."],["Lubię grać w gry.","Mi piace giocare ai videogiochi."],["Mam brata i siostrę.","Ho un fratello e una sorella."],["Jestem tutaj nowy.","Sono nuovo qui."]]
  ],
  dove_sei:[
   [["Jestem we Włoszech.","Sono in Italia."],["Gdzie jesteś?","Dove sei?"],["Jestem w centrum.","Sono in centro."],["Jestem w hotelu.","Sono in albergo."],["Plac jest niedaleko.","La piazza è qui vicino."]],
@@ -605,21 +605,29 @@ function shuffleArray(items) {
 
 function renderSentenceModules(){
  const root=byId("sentence-modules"); if(!root)return; root.replaceChildren();
- Object.entries(sentenceModules).forEach(([moduleId,module,index])=>{
+ Object.entries(sentenceModules).forEach(([moduleId,module])=>{
   const section=document.createElement("section"); section.className="sentence-module";
   const heading=document.createElement("div"); heading.className="sentence-module-heading";
   heading.innerHTML=`<span class="sentence-module-icon">${module.icon}</span><div><p class="eyebrow">MODUŁ · 30 LEKCJI</p><h2>${module.title}</h2><p>${module.description}</p><div class="sentence-module-progress"><span id="sentence-progress-${moduleId}">0/30 ukończonych</span><span class="sentence-progress-track"><i id="sentence-fill-${moduleId}"></i></span></div></div>`;
-  section.appendChild(heading); const grid=document.createElement("div"); grid.className="sentence-lesson-grid";
-  sentenceModuleIds[moduleId].forEach((id,i)=>{
+  section.appendChild(heading);
+  const grid=document.createElement("div"); grid.className="sentence-lesson-grid";
+  const writingPositions=new Set([4,9,14,19,24]);
+  let regularIndex=0, writingIndex=0;
+  for(let position=1;position<=30;position++){
    const card=document.createElement("article"); card.className="sentence-lesson-card";
-   card.innerHTML=`<span class="sentence-lesson-number">${i+1}</span><div class="sentence-lesson-copy"><strong>Lekcja ${i+1}</strong><small>5 ćwiczeń · całe zdania</small></div><button type="button" class="button sentence-start" data-sentence-lesson="${id}">Start</button>`;
+   if(writingPositions.has(position)){
+    const id=writingModuleIds[moduleId][writingIndex];
+    card.classList.add("writing-lesson-card");
+    card.innerHTML='<span class="sentence-lesson-number">'+position+'</span><div class="sentence-lesson-copy"><strong>Lekcja '+position+' · Pisanie</strong><small>5 zdań do samodzielnego wpisania</small></div><button type="button" class="button sentence-start" data-writing-lesson="'+id+'">Start</button>';
+    writingIndex++;
+   } else {
+    const id=sentenceModuleIds[moduleId][regularIndex];
+    card.innerHTML='<span class="sentence-lesson-number">'+position+'</span><div class="sentence-lesson-copy"><strong>Lekcja '+position+'</strong><small>5 ćwiczeń · wybieranie odpowiedzi</small></div><button type="button" class="button sentence-start" data-sentence-lesson="'+id+'">Start</button>';
+    regularIndex++;
+   }
    grid.appendChild(card);
-  });
-  section.appendChild(grid);
-  const wh=document.createElement("div"); wh.className="writing-section-heading"; wh.innerHTML="<h3>✍️ Pisanie</h3><p>Wpisz włoskie zdanie samodzielnie — bez wybierania odpowiedzi.</p>"; section.appendChild(wh);
-  const wg=document.createElement("div"); wg.className="sentence-lesson-grid writing-lesson-grid";
-  writingModuleIds[moduleId].forEach((id,i)=>{const card=document.createElement("article");card.className="sentence-lesson-card writing-lesson-card";card.innerHTML='<span class="sentence-lesson-number">'+(i+1)+'</span><div class="sentence-lesson-copy"><strong>Pisanie '+(i+1)+'</strong><small>5 zdań do wpisania</small></div><button type="button" class="button sentence-start" data-writing-lesson="'+id+'">Start</button>';wg.appendChild(card);});
-  section.appendChild(wg); root.appendChild(section);
+  }
+  section.appendChild(grid); root.appendChild(section);
  }); updateSentenceModuleProgress();
 }
 function updateSentenceModuleProgress(){
