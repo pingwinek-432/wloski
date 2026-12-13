@@ -11,6 +11,7 @@ const soundFiles = {
     "Per favore": "per favore.mp3",
     "Uno": "uno.mp3",
     "Due": "due.mp3",
+    "Tre": "tre.mp3",
     "Bravissimo": "bravissimo.mp3",
     "Dove abiti": "dove abiti.mp3",
     "Sono polacca": "sono polacca.mp3",
