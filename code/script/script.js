@@ -757,6 +757,7 @@ function exitLessonScreen() {
 }
 
 function showQuestion() {
+    resetDuolingoResultView();
     answered = false;
     nextButton.disabled = true;
     if(isWritingMode){showWritingQuestion();return;}
@@ -981,6 +982,24 @@ function chooseAnswer(answer, chosenButton) {
     nextButton.hidden = false;
 }
 
+function resetDuolingoResultView() {
+    const result = byId("duolingo-results");
+    if (result) result.remove();
+    quizPanel.querySelectorAll(".quiz-top, .progress-track, #question-instruction, .question-line, #answers, #quiz-feedback, .quiz-actions").forEach(el => { el.hidden = false; });
+}
+function showDuolingoResultView(data) {
+    quizPanel.querySelectorAll(".quiz-top, .progress-track, #question-instruction, .question-line, #answers, #quiz-feedback, .quiz-actions").forEach(el => { el.hidden = true; });
+    const percent = data.total ? Math.round((data.correctCount / data.total) * 100) : 0;
+    const result = document.createElement("section");
+    result.id = "duolingo-results";
+    result.className = "duolingo-results";
+    const title = data.passed ? (data.isReview ? "Powtórka zaliczona!" : "Lekcja ukończona!") : "Dobra próba!";
+    const subtitle = data.passed ? "Świetna robota! Każde ćwiczenie przybliża Cię do płynnego włoskiego." : "Nie poddawaj się — powtórz lekcję i spróbuj zdobyć jeszcze więcej punktów.";
+    const note = data.isReview ? "Powtórka pomaga utrwalić cały poziom." : (data.alreadyCompleted ? "Ta lekcja była już wcześniej zaliczona — tym razem ćwiczyłeś bez dodatkowych XP." : (data.passed ? "Postęp zapisany! Kolejna lekcja jest gotowa." : "Postęp zapisany. Możesz wrócić do tej lekcji i poćwiczyć ponownie."));
+    result.innerHTML = '<div class="duolingo-result-mascot" aria-hidden="true">' + (data.passed ? '🏆' : '💪') + '</div>' + '<p class="eyebrow">PODSUMOWANIE NAUKI</p><h2>' + title + '</h2><p class="duolingo-result-subtitle">' + subtitle + '</p>' + '<div class="duolingo-result-stats"><div class="duolingo-result-stat"><span class="duolingo-result-icon">🎯</span><strong>' + data.correctCount + '/' + data.total + '</strong><small>Poprawne</small></div><div class="duolingo-result-stat"><span class="duolingo-result-icon">📊</span><strong>' + percent + '%</strong><small>Wynik</small></div><div class="duolingo-result-stat"><span class="duolingo-result-icon">⭐</span><strong>+' + data.earnedXp + '</strong><small>XP</small></div></div>' + '<div class="duolingo-result-progress"><span style="width:' + percent + '%"></span></div><p class="duolingo-result-note">' + note + '</p><button class="button duolingo-result-button" type="button">Wróć do nauki →</button>';
+    result.querySelector("button").addEventListener("click", exitLessonScreen);
+    quizPanel.appendChild(result);
+}
 function finishLesson() {
     const correctCount = lessonXp / 2;
     const passed = correctCount >= Math.ceil(activeQuestionSet.length * 0.6);
@@ -1003,6 +1022,7 @@ function finishLesson() {
         feedback.className = passed ? "quiz-feedback good" : "quiz-feedback";
         nextButton.hidden = true;
         nextButton.disabled = true;
+        showDuolingoResultView({ passed, correctCount, total: activeQuestionSet.length, earnedXp: 0, isReview: true });
         return;
     }
 
@@ -1031,6 +1051,7 @@ function finishLesson() {
     feedback.className = passed ? "quiz-feedback good" : "quiz-feedback";
     nextButton.hidden = true;
     nextButton.disabled = true;
+    showDuolingoResultView({ passed, correctCount, total: activeQuestionSet.length, earnedXp: isFirstCompletion ? lessonXp : 0, alreadyCompleted: !isFirstCompletion });
 }
 function nextQuestion() {
     if (!answered || nextButton.disabled) return;
