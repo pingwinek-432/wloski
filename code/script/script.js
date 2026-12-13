@@ -582,7 +582,7 @@ function recordStudyDay() {
     progress.lastStudy = today;
 }
 
-import { playItalianWord } from "./sounds.js";
+import { playItalianWord } from "./sounds.js?v=20261213-2";
 
 function openLessonScreen(title, label) {
     document.querySelectorAll("[data-app-view]").forEach(section => { section.hidden = true; });
