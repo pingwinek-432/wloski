@@ -457,6 +457,7 @@ function loadProgress() {
                 completed: Array.isArray(saved.completed) ? saved.completed : [],
                 reviews: Array.isArray(saved.reviews) ? saved.reviews : [],
                 streak: Number.isFinite(saved.streak) ? Math.max(0, saved.streak) : 0,
+                lastResult: Number.isFinite(saved.lastResult) ? Math.max(0, Math.min(100, saved.lastResult)) : null,
                 lastStudy: typeof saved.lastStudy === "string" ? saved.lastStudy : ""
             };
         }
@@ -464,7 +465,7 @@ function loadProgress() {
         console.warn("Nie udało się odczytać postępów:", error);
     }
     const oldXp = Number(localStorage.getItem(LEGACY_XP_KEY)) || 0;
-    return { xp: Math.max(0, oldXp), completed: [], reviews: [], streak: 0, lastStudy: "" };
+    return { xp: Math.max(0, oldXp), completed: [], reviews: [], streak: 0, lastResult: null, lastStudy: "" };
 }
 
 let progress = loadProgress();
@@ -530,6 +531,9 @@ function updateStats() {
     byId("summary-xp").textContent = progress.xp;
     byId("summary-lessons").textContent = `${completedCount}/${lessonIds.length}`;
     byId("summary-badges").textContent = badges;
+    byId("mini-result").textContent = progress.lastResult === null ? "—" : `${progress.lastResult}%`;
+    byId("mini-lessons").textContent = completedCount;
+    byId("mini-xp").textContent = progress.xp;
     byId("progress-level").textContent = `Poziom ${level}`;
     byId("level-rank").textContent = levelNames[Math.min(level - 1, levelNames.length - 1)];
     byId("progress-xp").textContent = `${levelXp} / 50 XP`;
@@ -1008,6 +1012,7 @@ function finishLesson() {
         if (passed && activeReviewLevel && !progress.reviews.includes(activeReviewLevel)) {
             progress.reviews.push(activeReviewLevel);
         }
+        progress.lastResult = activeQuestionSet?.length ? Math.round((correctCount / activeQuestionSet.length) * 100) : 0;
         recordStudyDay();
         saveProgress();
         updateStats();
@@ -1031,6 +1036,7 @@ function finishLesson() {
         progress.completed.push(activeLesson);
         progress.xp += lessonXp;
     }
+    progress.lastResult = activeQuestionSet?.length ? Math.round((correctCount / activeQuestionSet.length) * 100) : 0;
     recordStudyDay();
     saveProgress();
     updateStats();
