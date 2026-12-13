@@ -638,7 +638,7 @@ function updateSentenceModuleProgress(){
   const label=byId("sentence-progress-"+moduleId),fill=byId("sentence-fill-"+moduleId);
   if(label)label.textContent=count+"/"+total+" ukończonych"; if(fill)fill.style.width=(count/total*100)+"%";
   ids.forEach(id=>{const b=document.querySelector('[data-sentence-lesson="'+id+'"]');if(b){const done=progress.completed.includes(id);b.textContent=done?"Powtórz":"Start";b.parentElement.querySelector("small").textContent=done?"Ukończono ✓":"5 ćwiczeń · całe zdania";}});
-  writingIds.forEach(id=>{const b=document.querySelector('[data-writing-lesson="'+id+'"]');if(b){const done=progress.completed.includes(id);b.textContent=done?"Powtórz":"Start";b.parentElement.querySelector("small").textContent=done?"Ukończono ✓":"5 zdań do wpisania";}});
+  writingIds.forEach(id=>{const b=document.querySelector('[data-writing-lesson="'+id+'"]');if(b){const done=progress.completed.includes(id);b.textContent=done?"Powtórz pisanie":"Start pisania";b.parentElement.querySelector("small").textContent=done?"Ukończono ✓ · ćwiczenie pisemne":"5 zdań do samodzielnego wpisania";}});
  });
 }
 
