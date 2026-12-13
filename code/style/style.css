@@ -781,3 +781,40 @@ body[data-theme="dark-ocean"] .lesson-level { color:#62d8e8; }
 .duolingo-result-note{margin:0;color:var(--text-muted);font-size:.9rem;line-height:1.5}.duolingo-result-button{margin-top:8px;min-width:210px}
 body[data-theme="dark-ocean"] .duolingo-results{background:#0d2634;border-color:#235064}body[data-theme="dark-ocean"] .duolingo-result-stat{background:#123849;border-color:#235064}
 @media(max-width:480px){.duolingo-result-stats{gap:6px}.duolingo-result-stat{padding:10px 4px}.duolingo-result-stat strong{font-size:1.2rem}.duolingo-results{border-radius:18px}}
+
+
+/* Mały panel postępów w prawym górnym rogu */
+.site-header { gap: 20px; }
+.header-tools { display: flex; justify-content: flex-end; min-width: 0; }
+.mini-progress-panel {
+    width: min(390px, 100%);
+    padding: 10px 13px 11px;
+    border: 1px solid #ffffff35;
+    border-radius: 15px;
+    background: #ffffff12;
+    box-shadow: 0 5px 18px #00000012;
+}
+.mini-progress-heading {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 8px; color: #fff; font-size: .82rem; font-weight: 800;
+}
+.mini-progress-heading small {
+    color: #d7eee0; font-size: .58rem; letter-spacing: .13em; font-weight: 850;
+}
+.mini-progress-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.mini-progress-item {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    min-width: 0; padding: 7px 4px; border-radius: 10px;
+    background: #ffffff14; text-align: center;
+}
+.mini-progress-item strong { color: #fff; font-size: 1.08rem; line-height: 1.2; }
+.mini-progress-item span { color: #e2f1e7; font-size: .66rem; font-weight: 650; }
+@media (max-width: 650px) {
+    .site-header { align-items: flex-start; flex-direction: column; gap: 11px; }
+    .header-tools { width: 100%; justify-content: stretch; }
+    .mini-progress-panel { width: 100%; }
+}
+body[data-theme="dark-ocean"] .mini-progress-panel { background: #102b40; border-color: #31566b; }
+body[data-theme="dark-ocean"] .mini-progress-item { background: #193b51; }
+body[data-theme="dark-ocean"] .mini-progress-heading small,
+body[data-theme="dark-ocean"] .mini-progress-item span { color: #b7d9e8; }
