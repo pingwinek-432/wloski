@@ -1133,11 +1133,11 @@ miniProgressPanel?.addEventListener("keydown", event => {
 });
 
 const themeSelect = byId("theme-select");
-const availableThemes = ["light", "dark", "italy", "ocean", "dark-ocean"];
+const availableThemes = ["light", "dark", "italy", "ocean", "dark-ocean", "fire-light", "fire-dark"];
 function applyTheme(theme) {
     const safeTheme = availableThemes.includes(theme) ? theme : "light";
     document.body.dataset.theme = safeTheme;
-    document.documentElement.style.colorScheme = ["dark", "dark-ocean"].includes(safeTheme) ? "dark" : "light";
+    document.documentElement.style.colorScheme = ["dark", "dark-ocean", "fire-dark"].includes(safeTheme) ? "dark" : "light";
     if (themeSelect) themeSelect.value = safeTheme;
     try { localStorage.setItem(THEME_KEY, safeTheme); } catch (error) {
         console.warn("Nie udało się zapisać motywu:", error);
