@@ -1160,13 +1160,13 @@ document.querySelectorAll("[data-view]").forEach(button => {
     button.addEventListener("click", () => showAppView(button.dataset.view));
 });
 
-// Kliknięcie logo zawsze wraca do ekranu startowego (widok Słówka).
-document.querySelectorAll("[data-home-view]").forEach(link => {
-    link.addEventListener("click", event => {
-        event.preventDefault();
-        showAppView("words");
-    });
-});
+// Kliknięcie dowolnego logo zawsze wraca do ekranu startowego (widok Słówka).
+document.addEventListener("click", event => {
+    const homeLink = event.target.closest("[data-home-view]");
+    if (!homeLink) return;
+    event.preventDefault();
+    showAppView("words");
+}, true);
 
 let savedView="words";
 try {
