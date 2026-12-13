@@ -20,12 +20,23 @@
         </a>
         <div class="header-tools">
             <span id="xp-counter" hidden></span><span id="level-counter" hidden></span><span id="streak-counter" hidden></span>
-            <section class="mini-progress-panel" aria-label="Twoje wyniki">
-                <div class="mini-progress-heading"><span>📊 Twoje postępy</span><small>NAUKA</small></div>
-                <div class="mini-progress-items">
-                    <div class="mini-progress-item"><strong id="mini-result">—</strong><span>Ostatni wynik</span></div>
-                    <div class="mini-progress-item"><strong id="mini-lessons">0</strong><span>Lekcje</span></div>
-                    <div class="mini-progress-item"><strong id="mini-xp">0</strong><span>Punkty XP</span></div>
+            <section class="mini-progress-panel" id="mini-progress-panel" aria-label="Twoje wyniki">
+                <button class="mini-progress-trigger" id="mini-progress-trigger" type="button" aria-expanded="false" aria-controls="mini-progress-details">
+                    <span class="mini-progress-peek">🐧</span>
+                    <span class="mini-progress-peek-stats"><strong id="mini-peek-xp">0 XP</strong><strong id="mini-peek-fish">🐟 0</strong></span>
+                    <span class="mini-progress-chevron" aria-hidden="true">⌄</span>
+                </button>
+                <div class="mini-progress-details" id="mini-progress-details">
+                    <div class="mini-progress-heading"><span>🐧 Twoje postępy</span><small>IMPARA ITALIANO</small></div>
+                    <div class="mini-progress-items">
+                        <div class="mini-progress-item"><strong id="mini-streak">🔥 0</strong><span>Seria dni</span></div>
+                        <div class="mini-progress-item"><strong id="mini-xp">0</strong><span>Punkty XP</span></div>
+                        <div class="mini-progress-item"><strong id="mini-fish">🐟 0</strong><span>Ryby</span></div>
+                        <div class="mini-progress-item"><strong id="mini-lessons">0</strong><span>Ukończone lekcje</span></div>
+                        <div class="mini-progress-item"><strong id="mini-result">—</strong><span>Ostatni wynik</span></div>
+                        <div class="mini-progress-penguin" aria-label="Pingwin">🐧</div>
+                    </div>
+                    <p class="mini-progress-tip">Zdobądź rybkę za lekcję z maksymalnie 2 błędami!</p>
                 </div>
             </section>
         </div>
