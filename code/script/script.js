@@ -748,7 +748,9 @@ function showQuestion() {
         ? "Wybierz włoskie zdanie pasujące do polskiego tłumaczenia."
         : "Wybierz poprawne polskie tłumaczenie zdania.";
     questionText.textContent = currentPromptText;
-    byId("speak-question").hidden = false;
+    // W trybie polskie pytanie → włoskie odpowiedzi ukrywamy głośnik,
+    // aby nie podpowiadał poprawnej odpowiedzi przed wyborem.
+    byId("speak-question").hidden = isReverse;
     answersBox.replaceChildren();
     feedback.textContent = "";
     feedback.className = "quiz-feedback";
