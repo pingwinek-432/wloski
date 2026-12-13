@@ -1078,11 +1078,11 @@ byId("word-search").addEventListener("input", event => {
 });
 
 const themeSelect = byId("theme-select");
-const availableThemes = ["light", "dark", "italy", "ocean"];
+const availableThemes = ["light", "dark", "italy", "ocean", "dark-ocean"];
 function applyTheme(theme) {
     const safeTheme = availableThemes.includes(theme) ? theme : "light";
     document.body.dataset.theme = safeTheme;
-    document.documentElement.style.colorScheme = safeTheme === "dark" ? "dark" : "light";
+    document.documentElement.style.colorScheme = ["dark", "dark-ocean"].includes(safeTheme) ? "dark" : "light";
     if (themeSelect) themeSelect.value = safeTheme;
     try { localStorage.setItem(THEME_KEY, safeTheme); } catch (error) {
         console.warn("Nie udało się zapisać motywu:", error);
@@ -1094,6 +1094,23 @@ try { savedTheme = localStorage.getItem(THEME_KEY) || "light"; } catch (error) {
 }
 applyTheme(savedTheme);
 themeSelect?.addEventListener("change", () => applyTheme(themeSelect.value));
+
+// Położenie menu (domyślnie boczne, w stylu Duolingo).
+const navLayoutSelect = byId("nav-layout-select");
+function applyNavLayout(layout) {
+    const safeLayout = layout === "top" ? "top" : "sidebar";
+    document.body.dataset.navLayout = safeLayout;
+    if (navLayoutSelect) navLayoutSelect.value = safeLayout;
+    try { localStorage.setItem("impara-italiano-nav-layout", safeLayout); } catch (error) {
+        console.warn("Nie udało się zapisać układu menu:", error);
+    }
+}
+let savedNavLayout = "sidebar";
+try { savedNavLayout = localStorage.getItem("impara-italiano-nav-layout") || "sidebar"; } catch (error) {
+    console.warn("Nie udało się odczytać układu menu:", error);
+}
+applyNavLayout(savedNavLayout);
+navLayoutSelect?.addEventListener("change", () => applyNavLayout(navLayoutSelect.value));
 
 renderSentenceModules();
 updateStats();
