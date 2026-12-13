@@ -535,6 +535,7 @@ function updateStats() {
     byId("summary-badges").textContent = badges;
     byId("mini-result").textContent = progress.lastResult === null ? "—" : `${progress.lastResult}%`;
     byId("mini-lessons").textContent = completedCount;
+    byId("mini-badges").textContent = badges;
     byId("mini-xp").textContent = progress.xp;
     byId("mini-streak").textContent = `🔥 ${progress.streak}`;
     byId("mini-fish").textContent = `🐟 ${progress.fish}`;
