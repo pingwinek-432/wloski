@@ -1,4 +1,4 @@
-import { speakItalian } from "./speech.js";
+import { speakItalian } from "./speech.js?v=20261213-2";
 
 // Pliki z repozytorium są pobierane z własnego GitHub Pages,
 // zamiast z raw.githubusercontent.com.
