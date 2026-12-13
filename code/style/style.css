@@ -882,3 +882,89 @@ body[data-theme="dark-ocean"] .mini-progress-tip { color: #b7d9e8; }
     .mini-progress-panel:focus-within,
     .mini-progress-panel.is-open { width: min(360px, calc(100vw - 32px)); }
 }
+
+
+/* 🔥 Motywy ogniste */
+body[data-theme="fire-light"] {
+    color-scheme:light;
+    --page-bg:#fff4ec; --surface:#fff; --surface-soft:#ffe3d2;
+    --text-main:#492014; --text-muted:#93604c; --accent:#f05a28;
+    --accent-strong:#bd351b; --line:#f4c8b4; --control-bg:#fffaf6;
+    --green:#e94b25; --green-dark:#a92e1b; --green-soft:#ffe3d2;
+    --ink:#492014; --muted:#93604c;
+}
+body[data-theme="fire-light"] .site-header,
+body[data-theme="fire-light"] .site-footer { background:#a92e1b; color:#fff; }
+body[data-theme="fire-light"] .hero { background:linear-gradient(115deg,#ffd0a8 0%,#fff0df 52%,#ffc0a5 100%); }
+body[data-theme="fire-light"] .hero h1 span,
+body[data-theme="fire-light"] .word-card strong,
+body[data-theme="fire-light"] .eyebrow,
+body[data-theme="fire-light"] .lesson-tag { color:#d84620; }
+body[data-theme="fire-light"] .main-nav { background:#fff0e6; }
+body[data-theme="fire-light"] .nav-tile.is-active { background:#ffe0cc; border-color:#ef7040; }
+body[data-theme="fire-light"] .button:not(.button-light) { background:#e94b25; color:#fff; }
+body[data-theme="fire-light"] .level-banner { background:linear-gradient(120deg,#ffdfc8,#fff0e5); }
+body[data-theme="fire-light"] .mini-progress-panel { background:#fff0e6; border-color:#f4b99e; }
+body[data-theme="fire-light"] .mini-progress-item { background:#ffe0cf; }
+
+body[data-theme="fire-dark"] {
+    color-scheme:dark;
+    --page-bg:#1b100e; --surface:#2b1915; --surface-soft:#3c2119;
+    --text-main:#fff0e8; --text-muted:#d2a99a; --accent:#ff7848;
+    --accent-strong:#501b12; --line:#633326; --control-bg:#3a211b;
+    --green:#ff8a52; --green-dark:#391710; --green-soft:#49251c;
+    --ink:#fff0e8; --muted:#d2a99a;
+}
+body[data-theme="fire-dark"] .site-header,
+body[data-theme="fire-dark"] .site-footer { background:#160c0a; color:#fff0e8; }
+body[data-theme="fire-dark"] .main-nav { background:#24130f; border-color:#633326; }
+body[data-theme="fire-dark"] .hero { background:linear-gradient(115deg,#542619 0%,#351b17 52%,#4a1b13 100%); }
+body[data-theme="fire-dark"] .hero h1 span,
+body[data-theme="fire-dark"] .word-card strong,
+body[data-theme="fire-dark"] .eyebrow,
+body[data-theme="fire-dark"] .lesson-tag,
+body[data-theme="fire-dark"] .lesson-level { color:#ff9a6e; }
+body[data-theme="fire-dark"] .hero-description,
+body[data-theme="fire-dark"] .hero-note { color:#f1c8b8; }
+body[data-theme="fire-dark"] .lesson-card,
+body[data-theme="fire-dark"] .word-card,
+body[data-theme="fire-dark"] .progress-card,
+body[data-theme="fire-dark"] .badge-card,
+body[data-theme="fire-dark"] .quiz-panel,
+body[data-theme="fire-dark"] .quick-stat,
+body[data-theme="fire-dark"] .settings-card,
+body[data-theme="fire-dark"] .voice-sample,
+body[data-theme="fire-dark"] .about-section,
+body[data-theme="fire-dark"] .mini-progress-panel,
+body[data-theme="fire-dark"] .duolingo-results {
+    background:var(--surface) !important; color:var(--text-main); border-color:var(--line);
+}
+body[data-theme="fire-dark"] .lesson-card h3,
+body[data-theme="fire-dark"] .progress-card h3,
+body[data-theme="fire-dark"] .badge-card strong,
+body[data-theme="fire-dark"] .word-card strong,
+body[data-theme="fire-dark"] .quick-stat strong { color:var(--text-main); }
+body[data-theme="fire-dark"] .lesson-card p,
+body[data-theme="fire-dark"] .word-card span,
+body[data-theme="fire-dark"] .section-heading p:last-child,
+body[data-theme="fire-dark"] .settings-copy p,
+body[data-theme="fire-dark"] .quick-stat div span,
+body[data-theme="fire-dark"] .mini-progress-item span { color:var(--text-muted); }
+body[data-theme="fire-dark"] .answer-button,
+body[data-theme="fire-dark"] .word-search,
+body[data-theme="fire-dark"] .sound-button,
+body[data-theme="fire-dark"] .word-sound,
+body[data-theme="fire-dark"] .settings-theme-label select,
+body[data-theme="fire-dark"] .writing-answer-input,
+body[data-theme="fire-dark"] .drag-answer-line,
+body[data-theme="fire-dark"] .drag-word-bank,
+body[data-theme="fire-dark"] .word-tile { background:var(--control-bg) !important; color:var(--text-main) !important; border-color:var(--line); }
+body[data-theme="fire-dark"] .button:not(.button-light) { background:#e9572c; color:#fff; }
+body[data-theme="fire-dark"] .button-light { background:#ff9a6e; color:#35140d; }
+body[data-theme="fire-dark"] .level-banner { background:linear-gradient(120deg,#542619,#351b17); border-color:var(--line); }
+body[data-theme="fire-dark"] .nav-tile { background:#2b1915; color:var(--text-main); border-color:var(--line); }
+body[data-theme="fire-dark"] .nav-tile.is-active { background:#49251c; border-color:#ff7848; }
+body[data-theme="fire-dark"] .mini-progress-item,
+body[data-theme="fire-dark"] .duolingo-result-stat { background:#3c2119; border-color:#633326; }
+body[data-theme="fire-dark"] .mini-progress-tip,
+body[data-theme="fire-dark"] .mini-progress-heading small { color:#f1c8b8; }
