@@ -24,6 +24,8 @@ const lessonSets = {
         { word: "Otto", answers: ["Osiem","Sześć","Siedem","Dziewięć"], correct: "Osiem" },
         { word: "Nove", answers: ["Dziewięć","Siedem","Osiem","Dziesięć"], correct: "Dziewięć" },
         { word: "Dieci", answers: ["Dziesięć","Osiem","Dziewięć","Jedenaście"], correct: "Dziesięć" },
+    ],
+    numbers_teens: [
         { word: "Undici", answers: ["Jedenaście","Dziewięć","Dziesięć","Dwanaście"], correct: "Jedenaście" },
         { word: "Dodici", answers: ["Dwanaście","Dziesięć","Jedenaście","Trzynaście"], correct: "Dwanaście" },
         { word: "Tredici", answers: ["Trzynaście","Jedenaście","Dwanaście","Czternaście"], correct: "Trzynaście" },
@@ -34,6 +36,8 @@ const lessonSets = {
         { word: "Diciotto", answers: ["Osiemnaście","Szesnaście","Siedemnaście","Dziewiętnaście"], correct: "Osiemnaście" },
         { word: "Diciannove", answers: ["Dziewiętnaście","Siedemnaście","Osiemnaście","Dwadzieścia"], correct: "Dziewiętnaście" },
         { word: "Venti", answers: ["Dwadzieścia","Osiemnaście","Dziewiętnaście","Trzydzieści"], correct: "Dwadzieścia" },
+    ],
+    numbers_tens: [
         { word: "Trenta", answers: ["Trzydzieści","Dziewiętnaście","Dwadzieścia","Czterdzieści"], correct: "Trzydzieści" },
         { word: "Quaranta", answers: ["Czterdzieści","Dwadzieścia","Trzydzieści","Pięćdziesiąt"], correct: "Czterdzieści" },
         { word: "Cinquanta", answers: ["Pięćdziesiąt","Trzydzieści","Czterdzieści","Sześćdziesiąt"], correct: "Pięćdziesiąt" },
@@ -465,7 +469,7 @@ function loadProgress() {
 
 let progress = loadProgress();
 const levelLessonIds = {
-    A1: ["greetings","basics","numbers","colors","family","food","airport","hotel","directions","transport","sightseeing","restaurant","drinks","dishes","paying","cafe","school","weekdays","time","routine","weather","shopping","clothes","prices","sizes","gifts","home","furniture","sports","hobbies","weekend"],
+    A1: ["greetings","basics","numbers","numbers_teens","numbers_tens","colors","family","food","airport","hotel","directions","transport","sightseeing","restaurant","drinks","dishes","paying","cafe","school","weekdays","time","routine","weather","shopping","clothes","prices","sizes","gifts","home","furniture","sports","hobbies","weekend"],
     A2: ["a2_intro","a2_past","a2_health","a2_city","a2_hairdresser","a2_post","a2_booking","a2_compare","a2_phone","a2_seasons"],
     B1: ["b1_story","b1_opinion","b1_future","b1_work","b1_tech","b1_culture","b1_environment","b1_problems","b1_people","b1_debate"]
 };
@@ -641,11 +645,11 @@ function renderSentenceModules(){
    if(writingPositions.has(position)){
     const id=writingModuleIds[moduleId][writingIndex];
     card.classList.add("writing-lesson-card");
-    card.innerHTML='<span class="sentence-lesson-number">'+position+'</span><div class="sentence-lesson-copy"><strong>Lekcja '+position+' · Pisanie</strong><small>5 zdań do samodzielnego wpisania</small></div><button type="button" class="button sentence-start" data-writing-lesson="'+id+'">Start</button>';
+    card.innerHTML='<span class="sentence-lesson-number">'+position+'</span><div class="sentence-lesson-copy"><strong>Lekcja '+position+' · Pisanie</strong><small>5 zdań do samodzielnego wpisania</small><span class="difficulty-tag">TRUDNE</span></div><button type="button" class="button sentence-start" data-writing-lesson="'+id+'">Start</button>';
     writingIndex++;
    } else {
     const id=sentenceModuleIds[moduleId][regularIndex];
-    card.innerHTML='<span class="sentence-lesson-number">'+position+'</span><div class="sentence-lesson-copy"><strong>Lekcja '+position+'</strong><small>5 ćwiczeń · wybieranie odpowiedzi</small></div><button type="button" class="button sentence-start" data-sentence-lesson="'+id+'">Start</button>';
+    card.innerHTML='<span class="sentence-lesson-number">'+position+'</span><div class="sentence-lesson-copy"><strong>Lekcja '+position+'</strong><small>7 zadań · 5 odpowiedzi + 2 układanki</small></div><button type="button" class="button sentence-start" data-sentence-lesson="'+id+'">Start</button>';
     regularIndex++;
    }
    grid.appendChild(card);
@@ -679,9 +683,25 @@ function updateSentenceModuleProgress(){
    button.title=done?"Możesz powtórzyć tę lekcję":(unlocked?"Rozpocznij lekcję":"Najpierw ukończ poprzednią lekcję");
    button.textContent=done?(writingButton?"Powtórz pisanie":"Powtórz"):(unlocked?(writingButton?"Start pisania":"Start"):"🔒 Zablokowano");
    const small=button.parentElement.querySelector("small");
-   if(small)small.textContent=done?"Ukończono ✓":(unlocked?(writingButton?"5 zdań do samodzielnego wpisania":"5 ćwiczeń · całe zdania"):"🔒 Ukończ poprzednią lekcję");
+   if(small)small.textContent=done?"Ukończono ✓":(unlocked?(writingButton?"5 zdań do samodzielnego wpisania":"7 zadań · 5 odpowiedzi + 2 układanki"):"🔒 Ukończ poprzednią lekcję");
   });
  });
+}
+
+function makeDragQuestion(question, pool) {
+    const targetTokens = question.word.trim().split(/\s+/);
+    const used = new Set(targetTokens.map(token => token.toLocaleLowerCase("it-IT")));
+    const distractors = [];
+    for (const candidate of pool) {
+        if (candidate.word === question.word) continue;
+        for (const token of candidate.word.trim().split(/\s+/)) {
+            const key = token.toLocaleLowerCase("it-IT");
+            if (!used.has(key) && !distractors.some(item => item.toLocaleLowerCase("it-IT") === key)) distractors.push(token);
+            if (distractors.length >= 3) break;
+        }
+        if (distractors.length >= 3) break;
+    }
+    return { type: "drag", word: question.word, correct: question.correct, answers: [], distractors };
 }
 
 function startLesson(lessonId) {
@@ -689,7 +709,9 @@ function startLesson(lessonId) {
     const button = document.querySelector(`[data-lesson="${lessonId}"], [data-sentence-lesson="${lessonId}"]`);
     if (button?.disabled) return;
     activeLesson = lessonId;
-    activeQuestionSet = shuffleArray(allLessonSets[lessonId].map(question => ({ ...question, answers: [...question.answers] })));
+    const baseQuestions = shuffleArray(allLessonSets[lessonId].map(question => ({ ...question, answers: [...question.answers] })));
+    const dragQuestions = baseQuestions.slice(0, 2).map(question => makeDragQuestion(question, baseQuestions));
+    activeQuestionSet = shuffleArray([...baseQuestions, ...dragQuestions]);
     isWritingMode = false;
     activeWritingSet = null;
     isReviewMode = false;
@@ -740,6 +762,11 @@ function showQuestion() {
     if(isWritingMode){showWritingQuestion();return;}
     const question = activeQuestionSet?.[questionIndex];
 
+    if (question?.type === "drag") {
+        showDragQuestion(question);
+        return;
+    }
+
     // Zabezpieczenie: nie pokazuj pustego pytania, jeśli zestaw jest niekompletny.
     if (!question || !question.word || !question.correct || !Array.isArray(question.answers)) {
         questionText.textContent = "Nie udało się wczytać tego pytania.";
@@ -787,6 +814,122 @@ function showQuestion() {
         button.addEventListener("click", () => chooseAnswer(answer, button));
         answersBox.appendChild(button);
     });
+}
+
+function showDragQuestion(question) {
+    questionNumber.textContent = `Zadanie ${questionIndex + 1} z ${activeQuestionSet.length}`;
+    quizScore.textContent = isReviewMode ? `🎯 ${lessonXp / 2} / ${activeQuestionSet.length}` : `⭐ ${lessonXp} XP`;
+    const percent = (questionIndex / activeQuestionSet.length) * 100;
+    progressFill.style.width = `${percent}%`;
+    quizProgress.setAttribute("aria-valuenow", String(Math.round(percent)));
+    byId("question-instruction").textContent = "UŁÓŻ WŁOSKIE SŁOWA NA LINIJCE";
+    questionText.textContent = question.correct;
+    currentItalianWord = question.word;
+    byId("speak-question").hidden = true;
+    answersBox.replaceChildren();
+    feedback.textContent = "";
+    feedback.className = "quiz-feedback";
+    nextButton.hidden = true;
+
+    const area = document.createElement("div");
+    area.className = "drag-exercise";
+    const lineLabel = document.createElement("p");
+    lineLabel.className = "drag-area-label";
+    lineLabel.textContent = "Twoja odpowiedź — przeciągnij tutaj:";
+    const line = document.createElement("div");
+    line.className = "drag-answer-line";
+    line.setAttribute("aria-label", "Linijka na włoskie słowa");
+    const bankLabel = document.createElement("p");
+    bankLabel.className = "drag-area-label";
+    bankLabel.textContent = "Dostępne słowa:";
+    const bank = document.createElement("div");
+    bank.className = "drag-word-bank";
+
+    let draggedTile = null;
+    let suppressClickUntil = 0;
+    const targetTokens = question.word.trim().split(/\s+/);
+    const tileTexts = shuffleArray([...targetTokens, ...(question.distractors || [])]);
+    tileTexts.forEach((word, index) => {
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = "word-tile";
+        tile.textContent = word;
+        tile.draggable = true;
+        tile.dataset.tokenId = String(index);
+        tile.addEventListener("dragstart", event => {
+            draggedTile = tile;
+            suppressClickUntil = Date.now() + 500;
+            event.dataTransfer?.setData("text/plain", String(index));
+            if (event.dataTransfer) event.dataTransfer.effectAllowed = "move";
+        });
+        tile.addEventListener("dragend", () => {
+            draggedTile = null;
+            suppressClickUntil = Date.now() + 500;
+        });
+        tile.addEventListener("click", () => {
+            if (Date.now() < suppressClickUntil || answered) return;
+            (tile.parentElement === line ? bank : line).appendChild(tile);
+        });
+        bank.appendChild(tile);
+    });
+
+    line.addEventListener("dragover", event => event.preventDefault());
+    line.addEventListener("drop", event => {
+        event.preventDefault();
+        if (draggedTile && !answered) line.appendChild(draggedTile);
+        draggedTile = null;
+    });
+
+    const controls = document.createElement("div");
+    controls.className = "drag-controls";
+    const clear = document.createElement("button");
+    clear.type = "button";
+    clear.className = "button button-secondary";
+    clear.textContent = "Wyczyść linijkę";
+    clear.addEventListener("click", () => {
+        if (answered) return;
+        [...line.querySelectorAll(".word-tile")].forEach(tile => bank.appendChild(tile));
+    });
+    const check = document.createElement("button");
+    check.type = "button";
+    check.className = "button drag-check";
+    check.textContent = "Sprawdź";
+    check.addEventListener("click", submitDragAnswer);
+    controls.append(clear, check);
+    area.append(lineLabel, line, bankLabel, bank, controls);
+    answersBox.appendChild(area);
+}
+
+function submitDragAnswer() {
+    if (answered) return;
+    const question = activeQuestionSet?.[questionIndex];
+    const line = answersBox.querySelector(".drag-answer-line");
+    if (!question || !line) return;
+    const selected = [...line.querySelectorAll(".word-tile")].map(tile => tile.textContent);
+    if (!selected.length) {
+        feedback.textContent = "Przeciągnij lub kliknij przynajmniej jeden kafelek.";
+        feedback.className = "quiz-feedback bad";
+        return;
+    }
+
+    answered = true;
+    const expected = question.word.trim().split(/\s+/);
+    const normalize = value => value.normalize("NFC").toLocaleLowerCase("it-IT");
+    const correct = selected.length === expected.length && selected.every((word, index) => normalize(word) === normalize(expected[index]));
+    answersBox.querySelectorAll("button").forEach(button => { button.disabled = true; });
+
+    if (correct) {
+        lessonXp += 2;
+        feedback.textContent = "Perfetto! Świetnie ułożone słowa. +2 XP 🎉";
+        feedback.className = "quiz-feedback good";
+    } else {
+        feedback.textContent = `Jeszcze nie! Poprawna kolejność: ${question.word}`;
+        feedback.className = "quiz-feedback bad";
+    }
+    quizScore.textContent = isReviewMode ? `🎯 ${lessonXp / 2} / ${activeQuestionSet.length}` : `⭐ ${lessonXp} XP`;
+    nextButton.textContent = questionIndex === activeQuestionSet.length - 1 ? "Zakończ lekcję" : "Następne zadanie";
+    nextButton.disabled = false;
+    nextButton.hidden = false;
 }
 
 function showWritingQuestion(){
