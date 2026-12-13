@@ -635,3 +635,17 @@ body[data-theme="dark"] .nav-illustration-lessons{background:linear-gradient(145
 .writing-answer-input{display:block;width:100%;min-height:58px;margin:12px 0;padding:14px 16px;border:2px solid var(--line);border-radius:14px;background:var(--control-bg);color:var(--text-main);font:inherit;font-size:1.05rem}
 .writing-answer-input:focus{outline:3px solid color-mix(in srgb,var(--accent) 22%,transparent);border-color:var(--accent)}
 .writing-submit{width:100%;min-height:52px;margin-top:8px}
+
+
+/* Układanie włoskich słów z kafelków — ćwiczenie w stylu Duolingo */
+.drag-exercise{display:grid;gap:12px;margin:18px 0}
+.drag-area-label{margin:4px 0 0;color:var(--text-muted);font-size:.88rem;font-weight:800}
+.drag-answer-line{display:flex;flex-wrap:wrap;align-items:center;gap:9px;min-height:76px;padding:12px;border:2px dashed var(--accent);border-radius:16px;background:var(--surface-soft,var(--control-bg))}
+.drag-word-bank{display:flex;flex-wrap:wrap;gap:9px;min-height:58px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.word-tile{min-height:44px;padding:9px 14px;border:1px solid var(--line);border-bottom-width:3px;border-radius:12px;background:var(--control-bg);color:var(--text-main);font:inherit;font-weight:800;cursor:grab;touch-action:manipulation;user-select:none}
+.word-tile:active{cursor:grabbing;transform:translateY(1px)}
+.word-tile:disabled{cursor:default;opacity:.72}
+.drag-controls{display:flex;flex-wrap:wrap;gap:10px}
+.drag-check{min-width:130px}
+.difficulty-tag{display:inline-flex;align-items:center;width:max-content;margin-top:5px;padding:3px 8px;border-radius:7px;background:#fff0e8;color:#a33d1c;font-size:.68rem;font-weight:900;letter-spacing:.07em}
+@media(max-width:560px){.drag-answer-line{min-height:84px}.word-tile{padding:8px 11px;font-size:.9rem}.drag-controls>*{flex:1}}
