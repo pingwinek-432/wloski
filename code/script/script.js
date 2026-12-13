@@ -545,51 +545,7 @@ function recordStudyDay() {
     progress.lastStudy = today;
 }
 
-import { speakItalian } from "./speech.js";
-
-const heygenWordAudio = {
-    "Ciao": "https://resource2.heygen.ai/text_to_speech/6c77674e5b0348969c897f23c4629465/4f653609f7ae41d7a5d6dc35e4cc5dd9/id=792623287aec498a8af0c22e4238b3c8.mp3",
-    "Buongiorno": "https://resource2.heygen.ai/text_to_speech/6c77674e5b0348969c897f23c4629465/4f653609f7ae41d7a5d6dc35e4cc5dd9/id=5be95ecf66cd4bc9afeee3fa0376f9c0.mp3",
-    "Arrivederci": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/arrivederci.mp3",
-    "Scusa": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/scusa.mp3",
-    "Grazie": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/grazie.mp3",
-    "Sì": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/s%C3%AC.mp3",
-    "No": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/no.mp3",
-    "Per favore": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/per%20favore.mp3",
-    "Uno": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/uno.mp3",
-    "Due": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/due.mp3",
-    "Bravissimo": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/bravissimo.mp3",
-    "Dove abiti": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/dove%20abiti.mp3",
-    "Sono polacca": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/sono%20polacca.mp3",
-    "Sono polacco": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/sono%20polacco.mp3",
-    "Vengo dalla Polonia": "https://raw.githubusercontent.com/pingwinek-432/wloski/main/sounds/vengo%20dalla%20Polonia.mp3"
-};
-
-// Dźwięki są ładowane dopiero po kliknięciu, żeby nie spowalniać startu strony.
-const heygenAudioPlayers = {};
-
-function playItalianWord(word) {
-    const url = heygenWordAudio[word];
-    if (!url) {
-        speakItalian(word);
-        return;
-    }
-
-    let audio = heygenAudioPlayers[word];
-    if (!audio) {
-        audio = new Audio(url);
-        audio.preload = "none";
-        heygenAudioPlayers[word] = audio;
-    }
-
-    try {
-        audio.pause();
-        audio.currentTime = 0;
-    } catch (error) {
-        // Przeglądarka może jeszcze przygotowywać plik; play() obsłuży ten przypadek.
-    }
-    audio.play().catch(() => speakItalian(word));
-}
+import { playItalianWord } from "./sounds.js";
 
 function openLessonScreen(title, label) {
     document.querySelectorAll("[data-app-view]").forEach(section => { section.hidden = true; });
