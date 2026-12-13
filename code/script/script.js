@@ -615,10 +615,11 @@ function renderSentenceModules(){
    card.innerHTML=`<span class="sentence-lesson-number">${i+1}</span><div class="sentence-lesson-copy"><strong>Lekcja ${i+1}</strong><small>5 ćwiczeń · całe zdania</small></div><button type="button" class="button sentence-start" data-sentence-lesson="${id}">Start</button>`;
    grid.appendChild(card);
   });
+  section.appendChild(grid);
   const wh=document.createElement("div"); wh.className="writing-section-heading"; wh.innerHTML="<h3>✍️ Pisanie</h3><p>Wpisz włoskie zdanie samodzielnie — bez wybierania odpowiedzi.</p>"; section.appendChild(wh);
   const wg=document.createElement("div"); wg.className="sentence-lesson-grid writing-lesson-grid";
   writingModuleIds[moduleId].forEach((id,i)=>{const card=document.createElement("article");card.className="sentence-lesson-card writing-lesson-card";card.innerHTML='<span class="sentence-lesson-number">'+(i+1)+'</span><div class="sentence-lesson-copy"><strong>Pisanie '+(i+1)+'</strong><small>5 zdań do wpisania</small></div><button type="button" class="button sentence-start" data-writing-lesson="'+id+'">Start</button>';wg.appendChild(card);});
-  section.appendChild(grid); section.appendChild(wg); root.appendChild(section);
+  section.appendChild(wg); root.appendChild(section);
  }); updateSentenceModuleProgress();
 }
 function updateSentenceModuleProgress(){
