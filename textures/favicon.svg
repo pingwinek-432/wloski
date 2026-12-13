@@ -1,20 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="14" fill="#15533a"/>
-  <ellipse cx="28" cy="35" rx="20" ry="24" fill="#172b28"/>
-  <ellipse cx="28" cy="39" rx="13" ry="17" fill="#fffaf0"/>
-  <ellipse cx="21" cy="28" rx="3" ry="4" fill="#ffffff"/>
-  <ellipse cx="35" cy="28" rx="3" ry="4" fill="#ffffff"/>
-  <circle cx="22" cy="29" r="1.5" fill="#172b28"/>
-  <circle cx="36" cy="29" r="1.5" fill="#172b28"/>
-  <path d="M25 35 Q28 32 31 35 L28 40 Z" fill="#f2a72e"/>
-  <ellipse cx="9" cy="48" rx="5" ry="9" transform="rotate(-25 9 48)" fill="#172b28"/>
-  <ellipse cx="47" cy="48" rx="5" ry="9" transform="rotate(25 47 48)" fill="#172b28"/>
-  <ellipse cx="21" cy="57" rx="8" ry="3.5" fill="#f2a72e"/>
-  <ellipse cx="36" cy="57" rx="8" ry="3.5" fill="#f2a72e"/>
-  <g transform="rotate(10 49 14)">
-    <rect x="39" y="4" width="7" height="22" rx="1" fill="#009246"/>
-    <rect x="46" y="4" width="7" height="22" fill="#ffffff"/>
-    <rect x="53" y="4" width="7" height="22" rx="1" fill="#ce2b37"/>
-    <rect x="38" y="3" width="23" height="24" rx="3" fill="none" stroke="#fffaf0" stroke-width="1.5"/>
-  </g>
+  <!-- penguin -->
+  <ellipse cx="27" cy="36" rx="19" ry="24" fill="#172b28"/>
+  <ellipse cx="27" cy="40" rx="12.5" ry="16.5" fill="#fffaf0"/>
+  <ellipse cx="20" cy="28" rx="3" ry="4" fill="#ffffff"/>
+  <ellipse cx="34" cy="28" rx="3" ry="4" fill="#ffffff"/>
+  <circle cx="21" cy="29" r="1.5" fill="#172b28"/>
+  <circle cx="35" cy="29" r="1.5" fill="#172b28"/>
+  <path d="M24 35 Q27 32 30 35 L27 40 Z" fill="#f2a72e"/>
+  <!-- left flipper -->
+  <path d="M11 37 Q3 43 9 53 Q14 55 17 45 Z" fill="#172b28"/>
+  <!-- right flipper holding the flagpole -->
+  <path d="M41 36 Q49 34 49 43 Q48 49 42 47 L38 43 Z" fill="#172b28"/>
+  <ellipse cx="20" cy="58" rx="8" ry="3.5" fill="#f2a72e"/>
+  <ellipse cx="35" cy="58" rx="8" ry="3.5" fill="#f2a72e"/>
+  <!-- flagpole -->
+  <path d="M49 8 L49 53" stroke="#f4ead8" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="49" cy="7" r="2" fill="#f2a72e"/>
+  <!-- Italian tricolour flag, attached to the pole -->
+  <path d="M50 10 L62 12 L62 24 L50 22 Z" fill="#ffffff"/>
+  <path d="M50 10 L54 10.7 L54 22.7 L50 22 Z" fill="#009246"/>
+  <path d="M58 11.3 L62 12 L62 24 L58 23.3 Z" fill="#ce2b37"/>
+  <path d="M50 10 L62 12 L62 24 L50 22 Z" fill="none" stroke="#fffaf0" stroke-width="0.8" stroke-linejoin="round"/>
 </svg>
