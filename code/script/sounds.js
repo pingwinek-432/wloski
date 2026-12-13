@@ -67,8 +67,8 @@ export function playItalianWord(word) {
     try { audio.currentTime = 0; } catch {}
     activeAudio = audio;
 
-    audio.play().catch(() => {
+    audio.play().catch((error) => {
         if (activeAudio === audio) activeAudio = null;
-        speakItalian(word);
+        console.warn(`Nie udało się odtworzyć własnego nagrania dla „${word}”.`, error);
     });
 }
