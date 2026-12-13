@@ -693,6 +693,7 @@ function exitLessonScreen() {
 
 function showQuestion() {
     answered = false;
+    nextButton.disabled = true;
     if(isWritingMode){showWritingQuestion();return;}
     const question = activeQuestionSet?.[questionIndex];
 
@@ -762,7 +763,7 @@ function submitWritingAnswer(){
  const task=activeWritingSet[questionIndex],correct=clean(input.value)===clean(task.answer);answered=true;input.disabled=true;answersBox.querySelector(".writing-submit").disabled=true;
  if(correct){lessonXp+=2;feedback.textContent="Perfetto! Poprawnie napisane zdanie. +2 XP 🎉";feedback.className="quiz-feedback good";}
  else{feedback.textContent="Poprawna odpowiedź: "+task.answer;feedback.className="quiz-feedback bad";}
- quizScore.textContent="⭐ "+lessonXp+" XP";nextButton.textContent=questionIndex===activeWritingSet.length-1?"Zakończ lekcję":"Następne zdanie";nextButton.hidden=false;
+ quizScore.textContent="⭐ "+lessonXp+" XP";nextButton.textContent=questionIndex===activeWritingSet.length-1?"Zakończ lekcję":"Następne zdanie";nextButton.disabled=false;nextButton.hidden=false;
 }
 
 function chooseAnswer(answer, chosenButton) {
@@ -788,13 +789,15 @@ function chooseAnswer(answer, chosenButton) {
     nextButton.textContent = questionIndex === activeQuestionSet.length - 1
         ? (isReviewMode ? "Zakończ powtórkę" : "Zakończ lekcję")
         : "Następne pytanie";
+    nextButton.disabled = false;
     nextButton.hidden = false;
 }
 
 function finishLesson() {
+    const correctCount = lessonXp / 2;
+    const passed = correctCount >= Math.ceil(activeQuestionSet.length * 0.6);
+
     if (isReviewMode) {
-        const correctCount = lessonXp / 2;
-        const passed = correctCount >= Math.ceil(activeQuestionSet.length * 0.6);
         if (passed && activeReviewLevel && !progress.reviews.includes(activeReviewLevel)) {
             progress.reviews.push(activeReviewLevel);
         }
@@ -804,13 +807,17 @@ function finishLesson() {
         progressFill.style.width = "100%";
         quizProgress.setAttribute("aria-valuenow", "100");
         questionNumber.textContent = passed ? "Poziom zaliczony!" : "Powtórka ukończona";
-        questionText.textContent = passed ? "Bravissimo! 🏆" : "Ottimo tentativo! 💪";
+        questionText.textContent = passed ? "Bravissimo! 🏆" : "Nie przejmuj się! Każdy robi błędy. 💛";
+        currentItalianWord = passed ? "Bravissimo" : "Coraggio";
+        byId("speak-question").hidden = false;
         answersBox.replaceChildren();
-        feedback.textContent = `Twój wynik: ${correctCount} z ${activeQuestionSet.length}. ${passed ? "Świetnie! Odblokowano kolejny poziom." : "Potrzebujesz 60%, aby zaliczyć poziom. Możesz spróbować ponownie."}`;
-        feedback.className = passed ? "quiz-feedback good" : "quiz-feedback bad";
+        feedback.textContent = `Twój wynik: ${correctCount} z ${activeQuestionSet.length}. ${passed ? "Świetnie! Odblokowano kolejny poziom." : "Nie zrażaj się — błędy pomagają w nauce. Spróbuj ponownie!"}`;
+        feedback.className = passed ? "quiz-feedback good" : "quiz-feedback";
         nextButton.hidden = true;
+        nextButton.disabled = true;
         return;
     }
+
     const isFirstCompletion = !progress.completed.includes(activeLesson);
     if (isFirstCompletion) {
         progress.completed.push(activeLesson);
@@ -823,17 +830,22 @@ function finishLesson() {
     progressFill.style.width = "100%";
     quizProgress.setAttribute("aria-valuenow", "100");
     questionNumber.textContent = "Lekcja ukończona!";
-    questionText.textContent = "Bravissimo! 🎉";
+    questionText.textContent = passed ? "Bravissimo! 🎉" : "Nie przejmuj się! Każdy robi błędy. 💛";
+    currentItalianWord = passed ? "Bravissimo" : "Coraggio";
+    byId("speak-question").hidden = false;
     answersBox.replaceChildren();
-    feedback.textContent = isFirstCompletion
+    const completionMessage = isFirstCompletion
         ? `Zdobywasz ${lessonXp} XP! Ukończono Twoją pierwszą próbę tej lekcji.`
         : "Ta lekcja jest już zaliczona. Możesz ją powtórzyć, aby utrwalić materiał!";
-    feedback.className = "quiz-feedback good";
+    feedback.textContent = passed
+        ? completionMessage
+        : `Twój wynik: ${correctCount} z ${activeQuestionSet.length}. ${completionMessage} Nie zrażaj się — błędy pomagają w nauce. Spróbuj ponownie!`;
+    feedback.className = passed ? "quiz-feedback good" : "quiz-feedback";
     nextButton.hidden = true;
+    nextButton.disabled = true;
 }
-
 function nextQuestion() {
-    if (!answered) return;
+    if (!answered || nextButton.disabled) return;
     if (questionIndex < activeQuestionSet.length - 1) {
         questionIndex++;
         showQuestion();
