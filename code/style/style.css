@@ -995,3 +995,17 @@ body[data-theme="fire-dark"] .mini-progress-heading small { color:#f1c8b8; }
 .feed-penguin-status { min-height: 1.2em; margin: 6px 2px 0; color: #e2f1e7; font-size: .66rem; text-align: center; }
 body[data-theme="dark-ocean"] .feed-penguin-button { background: #1d526b; border-color: #3a7188; }
 body[data-theme="dark-ocean"] .feed-penguin-status { color: #b7d9e8; }
+
+
+/* Sklepik pingwinka */
+.penguin-shop{display:grid;gap:8px;margin-top:12px;padding:12px;border:1px solid #ffffff35;border-radius:13px;background:#ffffff0d}
+.penguin-shop h3{margin:0;color:#fff;font-size:.86rem}
+.shop-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:8px;border-radius:9px;background:#ffffff12;color:#fff;font-size:.75rem}
+.shop-row strong{white-space:nowrap;color:#fff}
+.shop-buy-button{padding:7px 10px;border:0;border-radius:8px;background:#f4c95d;color:#38270a;font:inherit;font-weight:850;cursor:pointer}
+.shop-buy-button:disabled{opacity:.5;cursor:not-allowed}
+body[data-theme="dark-ocean"] .penguin-shop{background:#102b40;border-color:#31566b}
+body[data-theme="dark-ocean"] .shop-row{background:#193b51;color:#e5f7fb}
+body[data-theme="fire-dark"] .penguin-shop{background:#3c2119;border-color:#633326}
+body[data-theme="fire-dark"] .shop-row{background:#49251c;color:#fff0e8}
+@media(max-width:420px){.shop-row{grid-template-columns:1fr auto}.shop-row span{grid-column:1}.shop-row strong{grid-column:1}.shop-buy-button{grid-column:2;grid-row:1/3}}
