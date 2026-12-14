@@ -981,3 +981,17 @@ body[data-theme="fire-dark"] .mini-progress-heading small { color:#f1c8b8; }
 .mini-progress-panel.is-dismissed .mini-progress-chevron {
     transform: rotate(0deg) !important;
 }
+
+
+/* Karmienie pingwinka — dzienny bonus XP */
+.feed-penguin-button {
+    display: block; width: 100%; margin-top: 10px; padding: 9px 12px;
+    border: 1px solid #ffffff55; border-radius: 11px;
+    background: #ffffff20; color: #fff; font: inherit; font-size: .78rem;
+    font-weight: 850; cursor: pointer; transition: transform .15s ease, opacity .15s ease;
+}
+.feed-penguin-button:not(:disabled):hover { transform: translateY(-1px); background: #ffffff30; }
+.feed-penguin-button:disabled { cursor: default; opacity: .7; }
+.feed-penguin-status { min-height: 1.2em; margin: 6px 2px 0; color: #e2f1e7; font-size: .66rem; text-align: center; }
+body[data-theme="dark-ocean"] .feed-penguin-button { background: #1d526b; border-color: #3a7188; }
+body[data-theme="dark-ocean"] .feed-penguin-status { color: #b7d9e8; }
