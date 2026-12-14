@@ -608,16 +608,16 @@ function updateStats() {
     byId("mini-fish").textContent = `🐟 ${progress.fish}`;
     byId("mini-peek-xp").textContent = `${progress.xp} XP`;
     byId("mini-peek-fish").textContent = `🐟 ${progress.fish}`;
+    const feedButton = byId("feed-penguin-button");
+    const feedStatus = byId("feed-penguin-status");
+    const fed = isPenguinFed();
+    const bonus = isPointBonusActive();
     const shopXp = byId("shop-xp-balance");
     const shopFish = byId("shop-fish-balance");
     const shopFed = byId("shop-fed-status");
     if (shopXp) shopXp.textContent = progress.xp + " XP";
     if (shopFish) shopFish.textContent = progress.fish;
     if (shopFed) shopFed.textContent = fed ? "Najedzony 🐧" : "Głodny 🐟";
-    const feedButton = byId("feed-penguin-button");
-    const feedStatus = byId("feed-penguin-status");
-    const fed = isPenguinFed();
-    const bonus = isPointBonusActive();
     const dailyFeeds = getDailyFeedCount();
     if (feedButton) {
         feedButton.disabled = fed || progress.fish < 1 || dailyFeeds >= 2;
