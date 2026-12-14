@@ -1328,3 +1328,6 @@ try {
     console.warn("Nie udało się odczytać ekranu:",error);
 }
 showAppView(savedView);
+
+// Odświeżaj pozostały czas karmienia i bonusu bez przeładowywania strony.
+window.setInterval(updateStats, 30000);
