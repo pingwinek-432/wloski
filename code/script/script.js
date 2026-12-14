@@ -1083,7 +1083,7 @@ function showDuolingoResultView(data) {
     result.className = "duolingo-results";
     const title = data.passed ? (data.isReview ? "Powtórka zaliczona!" : "Lekcja ukończona!") : "Dobra próba!";
     const subtitle = data.passed ? "Świetna robota! Każde ćwiczenie przybliża Cię do płynnego włoskiego." : "Nie poddawaj się — powtórz lekcję i spróbuj zdobyć jeszcze więcej punktów.";
-    const note = data.isReview ? "Powtórka pomaga utrwalić cały poziom." : (data.alreadyCompleted ? "Ta lekcja była już wcześniej zaliczona — tym razem ćwiczyłeś bez dodatkowych XP ani rybek." : (data.fishEarned ? "🐟 Zdobywasz 1 rybkę! Świetna lekcja — maksymalnie 2 błędy." : (data.mistakes > 2 ? "Tym razem bez rybki. Spróbuj ponownie — potrzebujesz maksymalnie 2 błędów." : "Postęp zapisany! Kolejna lekcja jest gotowa.")));
+    const note = data.isReview ? "Powtórka pomaga utrwalić cały poziom." : (data.alreadyCompleted ? "Ta lekcja była już wcześniej zaliczona — tym razem ćwiczyłeś bez dodatkowych XP ani rybek." : (data.fishEarned ? "🐟 Zdobywasz " + data.fishCount + " rybki! " + (data.fishCount === 3 ? "Perfekcyjna lekcja z nakarmionym pingwinkiem!" : "Świetna robota!") : "Postęp zapisany! Kolejna lekcja jest gotowa."));
     result.innerHTML = '<div class="duolingo-result-mascot" aria-hidden="true">' + (data.passed ? '🏆' : '💪') + '</div>' + '<p class="eyebrow">PODSUMOWANIE NAUKI</p><h2>' + title + '</h2><p class="duolingo-result-subtitle">' + subtitle + '</p>' + '<div class="duolingo-result-stats"><div class="duolingo-result-stat"><span class="duolingo-result-icon">🎯</span><strong>' + data.correctCount + '/' + data.total + '</strong><small>Poprawne</small></div><div class="duolingo-result-stat"><span class="duolingo-result-icon">📊</span><strong>' + percent + '%</strong><small>Wynik</small></div><div class="duolingo-result-stat"><span class="duolingo-result-icon">⭐</span><strong>+' + data.earnedXp + '</strong><small>XP</small></div></div>' + '<div class="duolingo-result-progress"><span style="width:' + percent + '%"></span></div><p class="duolingo-result-note">' + note + '</p><button class="button duolingo-result-button" type="button">Wróć do nauki →</button>';
     result.querySelector("button").addEventListener("click", exitLessonScreen);
     quizPanel.appendChild(result);
@@ -1118,12 +1118,14 @@ function finishLesson() {
     const isFirstCompletion = !progress.completed.includes(activeLesson);
     const mistakes = Math.max(0, activeQuestionSet.length - correctCount);
     let fishEarned = false;
+    let fishEarnedCount = 0;
     if (isFirstCompletion) {
         progress.completed.push(activeLesson);
         progress.xp += lessonXp;
         if (!progress.fishLessons.includes(activeLesson)) {
             const perfectAndFed = mistakes === 0 && isPenguinFed();
             const fishCount = perfectAndFed ? 3 : 1;
+            fishEarnedCount = fishCount;
             progress.fish += fishCount;
             progress.fishLessons.push(activeLesson);
             fishEarned = true;
@@ -1154,7 +1156,7 @@ function finishLesson() {
     nextButton.hidden = true;
     nextButton.disabled = true;
     const extraPerfectBonus = isFirstCompletion && mistakes === 0 && isPenguinFed() && isPointBonusActive() ? 10 : 0;
-    showDuolingoResultView({ passed, correctCount, total: activeQuestionSet.length, earnedXp: isFirstCompletion ? lessonXp + extraPerfectBonus : 0, alreadyCompleted: !isFirstCompletion, fishEarned, mistakes });
+    showDuolingoResultView({ passed, correctCount, total: activeQuestionSet.length, earnedXp: isFirstCompletion ? lessonXp + extraPerfectBonus : 0, alreadyCompleted: !isFirstCompletion, fishEarned, fishCount: fishEarnedCount, mistakes });
 }
 function nextQuestion() {
     if (!answered || nextButton.disabled) return;
