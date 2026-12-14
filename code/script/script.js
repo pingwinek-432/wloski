@@ -551,10 +551,11 @@ function getDailyFeedCount() {
     return progress.fedDate === getLocalDateKey() ? Number(progress.feedCount || 0) : 0;
 }
 function feedPenguin() {
-    if (isPenguinFed() || progress.fish < 1 || getDailyFeedCount() >= 2) return;
+    const dailyCount = getDailyFeedCount();
+    if (isPenguinFed() || progress.fish < 1 || dailyCount >= 2) return;
     progress.fish -= 1;
     progress.fedDate = getLocalDateKey();
-    progress.feedCount = getDailyFeedCount() + 1;
+    progress.feedCount = dailyCount + 1;
     progress.lastFeedAt = Date.now();
     progress.fedUntil = Date.now() + 3 * 60 * 60 * 1000;
     saveProgress();
