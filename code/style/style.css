@@ -1009,3 +1009,26 @@ body[data-theme="dark-ocean"] .shop-row{background:#193b51;color:#e5f7fb}
 body[data-theme="fire-dark"] .penguin-shop{background:#3c2119;border-color:#633326}
 body[data-theme="fire-dark"] .shop-row{background:#49251c;color:#fff0e8}
 @media(max-width:420px){.shop-row{grid-template-columns:1fr auto}.shop-row span{grid-column:1}.shop-row strong{grid-column:1}.shop-buy-button{grid-column:2;grid-row:1/3}}
+
+
+/* Sklepik jako osobny ekran nawigacji */
+.nav-illustration-shop{background:linear-gradient(145deg,#ffe6a8,#f4c95d)}
+.nav-illustration-shop span{font-size:1.55rem}
+.shop-page{max-width:900px;margin:0 auto;padding-top:34px}
+.shop-page .section-heading{margin-bottom:20px}
+.shop-wallet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 22px}
+.shop-wallet>div{display:grid;gap:5px;padding:17px;border:1px solid var(--line);border-radius:16px;background:var(--surface);text-align:center}
+.shop-wallet span{color:var(--text-muted);font-size:.82rem;font-weight:700}
+.shop-wallet strong{color:var(--text-main);font-size:1.25rem}
+.shop-page-card{display:grid;gap:10px;margin:14px 0;padding:clamp(18px,3vw,28px);border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--text-main);box-shadow:0 8px 24px #0000000b}
+.shop-penguin-art{font-size:4rem;text-align:center;line-height:1.1}
+.shop-page-card h2{margin:0;text-align:center;color:var(--text-main)}
+.shop-page-intro{margin:0;text-align:center;color:var(--text-muted)}
+.shop-page .feed-penguin-button{max-width:420px;margin:8px auto 0;background:var(--accent);color:white;border:0;padding:13px;font-size:.9rem}
+.shop-page .feed-penguin-status{color:var(--text-muted);font-size:.8rem}
+.shop-page .penguin-shop{background:var(--surface-soft);border-color:var(--line)}
+.shop-page .penguin-shop h2{margin-bottom:4px}
+.shop-page .shop-row{background:var(--surface-soft);color:var(--text-main);font-size:.9rem;padding:12px}
+.shop-page .shop-row strong{color:var(--text-main)}
+@media(max-width:600px){.shop-wallet{grid-template-columns:1fr}.shop-page{padding-top:22px}}
+body[data-theme="dark-ocean"] .shop-page-card,body[data-theme="fire-dark"] .shop-page-card{background:var(--surface);color:var(--text-main);border-color:var(--line)}
