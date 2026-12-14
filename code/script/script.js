@@ -460,6 +460,8 @@ function loadProgress() {
                 fish: Number.isFinite(saved.fish) ? Math.max(0, saved.fish) : 0,
                 fishLessons: Array.isArray(saved.fishLessons) ? saved.fishLessons : [],
                 fedDate: typeof saved.fedDate === "string" ? saved.fedDate : "",
+                fedUntil: Number.isFinite(saved.fedUntil) ? saved.fedUntil : 0,
+                bonusUntil: Number.isFinite(saved.bonusUntil) ? saved.bonusUntil : 0,
                 lastResult: Number.isFinite(saved.lastResult) ? Math.max(0, Math.min(100, saved.lastResult)) : null,
                 lastStudy: typeof saved.lastStudy === "string" ? saved.lastStudy : ""
             };
@@ -468,7 +470,7 @@ function loadProgress() {
         console.warn("Nie udało się odczytać postępów:", error);
     }
     const oldXp = Number(localStorage.getItem(LEGACY_XP_KEY)) || 0;
-    return { xp: Math.max(0, oldXp), completed: [], reviews: [], streak: 0, fish: 0, fishLessons: [], fedDate: "", lastResult: null, lastStudy: "" };
+    return { xp: Math.max(0, oldXp), completed: [], reviews: [], streak: 0, fish: 0, fishLessons: [], fedDate: "", fedUntil: 0, bonusUntil: 0, lastResult: null, lastStudy: "" };
 }
 
 let progress = loadProgress();
@@ -526,17 +528,41 @@ function getLocalDateKey() {
     const now = new Date();
     return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
 }
-function isPenguinFedToday() {
-    return progress.fedDate === getLocalDateKey();
+function isPenguinFed() {
+    return Number(progress.fedUntil || 0) > Date.now();
+}
+function isPointBonusActive() {
+    return Number(progress.bonusUntil || 0) > Date.now();
 }
 function getTaskXpReward() {
     if (isReviewMode) return 2;
-    return isPenguinFedToday() ? 2 : 1;
+    const baseXp = isPenguinFed() ? 2 : 1;
+    return baseXp * (isPointBonusActive() ? 2 : 1);
+}
+function formatRemainingTime(until) {
+    const remaining = Math.max(0, until - Date.now());
+    const hours = Math.floor(remaining / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    return hours > 0 ? hours + " godz. " + minutes + " min" : minutes + " min";
 }
 function feedPenguin() {
-    if (isPenguinFedToday() || progress.fish < 1) return;
+    if (isPenguinFed() || progress.fish < 1) return;
     progress.fish -= 1;
-    progress.fedDate = getLocalDateKey();
+    progress.fedUntil = Date.now() + 3 * 60 * 60 * 1000;
+    saveProgress();
+    updateStats();
+}
+function buyFish() {
+    if (progress.xp < 50) return;
+    progress.xp -= 50;
+    progress.fish += 1;
+    saveProgress();
+    updateStats();
+}
+function buyPointBonus() {
+    if (progress.xp < 100 || isPointBonusActive()) return;
+    progress.xp -= 100;
+    progress.bonusUntil = Date.now() + 60 * 60 * 1000;
     saveProgress();
     updateStats();
 }
@@ -564,15 +590,27 @@ function updateStats() {
     byId("mini-peek-fish").textContent = `🐟 ${progress.fish}`;
     const feedButton = byId("feed-penguin-button");
     const feedStatus = byId("feed-penguin-status");
-    const fedToday = isPenguinFedToday();
+    const fed = isPenguinFed();
+    const bonus = isPointBonusActive();
     if (feedButton) {
-        feedButton.disabled = fedToday || progress.fish < 1;
-        feedButton.textContent = fedToday ? "🐧 Pingwin najedzony!" : "🐟 Nakarm pingwinka (1 ryba)";
+        feedButton.disabled = fed || progress.fish < 1;
+        feedButton.textContent = fed ? "🐧 Pingwin najedzony!" : "🐟 Nakarm pingwinka (1 ryba · 3 godz.)";
     }
     if (feedStatus) {
-        feedStatus.textContent = fedToday
-            ? "Pingwin jest nakarmiony. Bonus 2 XP działa dziś!"
-            : (progress.fish > 0 ? "Nakarm go, aby zdobywać 2 XP za poprawne zadanie." : "Nie masz rybek. Bez karmienia zdobywasz 1 XP za poprawne zadanie.");
+        feedStatus.textContent = fed
+            ? "🐧 Najedzony jeszcze przez " + formatRemainingTime(progress.fedUntil) + " · zadanie daje 2 XP."
+            : (progress.fish > 0 ? "Masz rybkę! Nakarm pingwinka na 3 godziny." : "Bez karmienia zadanie daje 1 XP.");
+    }
+    const bonusStatus = byId("point-bonus-status");
+    if (bonusStatus) bonusStatus.textContent = bonus
+        ? "✨ Bonus ×2 aktywny jeszcze przez " + formatRemainingTime(progress.bonusUntil) + "."
+        : "Bonus ×2 podwaja XP przez 1 godzinę.";
+    const buyFishButton = byId("buy-fish-button");
+    if (buyFishButton) buyFishButton.disabled = progress.xp < 50;
+    const buyBonusButton = byId("buy-bonus-button");
+    if (buyBonusButton) {
+        buyBonusButton.disabled = progress.xp < 100 || bonus;
+        buyBonusButton.textContent = bonus ? "Bonus aktywny ✓" : "Kup za 100 XP";
     }
     byId("progress-level").textContent = `Poziom ${level}`;
     byId("level-rank").textContent = levelNames[Math.min(level - 1, levelNames.length - 1)];
@@ -1083,10 +1121,15 @@ function finishLesson() {
     if (isFirstCompletion) {
         progress.completed.push(activeLesson);
         progress.xp += lessonXp;
-        if (mistakes <= 2 && !progress.fishLessons.includes(activeLesson)) {
-            progress.fish += 1;
+        if (!progress.fishLessons.includes(activeLesson)) {
+            const perfectAndFed = mistakes === 0 && isPenguinFed();
+            const fishCount = perfectAndFed ? 3 : 1;
+            progress.fish += fishCount;
             progress.fishLessons.push(activeLesson);
             fishEarned = true;
+            if (perfectAndFed && isPointBonusActive()) {
+                progress.xp += 10;
+            }
         }
     }
     progress.lastResult = activeQuestionSet?.length ? Math.round((correctCount / activeQuestionSet.length) * 100) : 0;
@@ -1110,7 +1153,8 @@ function finishLesson() {
     feedback.className = passed ? "quiz-feedback good" : "quiz-feedback";
     nextButton.hidden = true;
     nextButton.disabled = true;
-    showDuolingoResultView({ passed, correctCount, total: activeQuestionSet.length, earnedXp: isFirstCompletion ? lessonXp : 0, alreadyCompleted: !isFirstCompletion, fishEarned, mistakes });
+    const extraPerfectBonus = isFirstCompletion && mistakes === 0 && isPenguinFed() && isPointBonusActive() ? 10 : 0;
+    showDuolingoResultView({ passed, correctCount, total: activeQuestionSet.length, earnedXp: isFirstCompletion ? lessonXp + extraPerfectBonus : 0, alreadyCompleted: !isFirstCompletion, fishEarned, mistakes });
 }
 function nextQuestion() {
     if (!answered || nextButton.disabled) return;
@@ -1160,6 +1204,8 @@ byId("word-search").addEventListener("input", event => {
 const miniProgressPanel = byId("mini-progress-panel");
 const miniProgressTrigger = byId("mini-progress-trigger");
 byId("feed-penguin-button")?.addEventListener("click", feedPenguin);
+byId("buy-fish-button")?.addEventListener("click", buyFish);
+byId("buy-bonus-button")?.addEventListener("click", buyPointBonus);
 miniProgressTrigger?.addEventListener("click", () => {
     const isOpen = miniProgressPanel.classList.toggle("is-open");
     miniProgressPanel.classList.toggle("is-dismissed", !isOpen);
