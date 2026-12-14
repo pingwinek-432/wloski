@@ -7,8 +7,8 @@
     <link rel="icon" type="image/svg+xml" href="textures/favicon.svg?v=20261213-4">
     <meta name="description" content="Bezpłatna nauka języka włoskiego. Ucz się słówek, ćwicz wymowę i rozwiązuj quizy.">
     <title>Impara Italiano — ucz się włoskiego 🇮🇹</title>
-    <link rel="stylesheet" href="code/style/style.css?v=20261214-2">
-    <script type="module" src="code/script/script.js?v=20261214-2"></script>
+    <link rel="stylesheet" href="code/style/style.css?v=20261214-3">
+    <script type="module" src="code/script/script.js?v=20261214-3"></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Przejdź do treści</a>
@@ -38,15 +38,7 @@
                         <div class="mini-progress-penguin" aria-label="Pingwin">🐧</div>
                     </div>
                     <p class="mini-progress-tip">Zdobądź rybkę za lekcję z maksymalnie 2 błędami!</p>
-                    <button class="feed-penguin-button" id="feed-penguin-button" type="button">🐟 Nakarm pingwinka (1 ryba)</button>
-                    <p class="feed-penguin-status" id="feed-penguin-status" aria-live="polite"></p>
-                    <div class="penguin-shop" aria-label="Sklepik z nagrodami">
-                        <h3>🛍️ Sklepik pingwinka</h3>
-                        <div class="shop-row"><span>🐟 1 ryba</span><strong>50 XP</strong><button class="shop-buy-button" id="buy-fish-button" type="button">Kup</button></div>
-                        <div class="shop-row"><span>✨ Bonus punktowy ×2</span><strong>100 XP</strong><button class="shop-buy-button" id="buy-bonus-button" type="button">Kup za 100 XP</button></div>
-                        <div class="shop-row"><span>🐧 Dodatkowe karmienie (po 2 karmieniach)</span><strong>50 XP</strong><button class="shop-buy-button" id="buy-extra-feed-button" type="button">Odblokuje się po 3 godz.</button></div>
-                        <p class="feed-penguin-status" id="point-bonus-status" aria-live="polite">Bonus ×2 podwaja XP przez 1 godzinę.</p>
-                    </div>
+
                 </div>
             </section>
         </div>
@@ -66,12 +58,40 @@
             <span class="nav-illustration nav-illustration-words" aria-hidden="true"><span>🔊</span><i>🎧</i></span>
             <span class="nav-tile-copy"><strong>Wymowa</strong><small>Słownik i nagrania</small></span>
         </button>
+        <button class="nav-tile" type="button" data-view="shop" aria-pressed="false">
+            <span class="nav-illustration nav-illustration-shop" aria-hidden="true"><span>🛍️</span><i>🐟</i></span>
+            <span class="nav-tile-copy"><strong>Sklepik</strong><small>Ryby i bonusy</small></span>
+        </button>
         <span class="nav-spacer"></span>
         <button class="nav-action" type="button" data-open-dialog="settings-dialog">⚙️ Ustawienia</button>
         <button class="nav-action" type="button" data-open-dialog="about-dialog">ℹ️ O stronie</button>
     </nav>
 
     <main id="main">
+        <section class="shop-page section" data-app-view="shop" hidden>
+            <div class="section-heading">
+                <div><p class="eyebrow">NEGOZIO DEL PINGUINO</p><h1>🛍️ Sklepik pingwinka</h1><p>Wydawaj XP na rybki, karmienie i specjalne bonusy.</p></div>
+            </div>
+            <div class="shop-wallet" aria-label="Twój portfel">
+                <div><span>⭐ Twoje punkty</span><strong id="shop-xp-balance">0 XP</strong></div>
+                <div><span>🐟 Twoje ryby</span><strong id="shop-fish-balance">0</strong></div>
+                <div><span>🐧 Pingwin</span><strong id="shop-fed-status">Głodny</strong></div>
+            </div>
+            <div class="shop-page-card">
+                <div class="shop-penguin-art" aria-hidden="true">🐧</div>
+                <h2>Opiekuj się pingwinkiem!</h2>
+                <p class="shop-page-intro">Karmienie trwa 3 godziny. W tym czasie każde poprawne zadanie daje więcej XP.</p>
+                <button class="feed-penguin-button" id="feed-penguin-button" type="button">🐟 Nakarm pingwinka (1 ryba)</button>
+                <p class="feed-penguin-status" id="feed-penguin-status" aria-live="polite"></p>
+            </div>
+            <div class="penguin-shop shop-page-card" aria-label="Sklepik z nagrodami">
+                <h2>🎁 Nagrody</h2>
+                <div class="shop-row"><span>🐟 1 ryba</span><strong>50 XP</strong><button class="shop-buy-button" id="buy-fish-button" type="button">Kup</button></div>
+                <div class="shop-row"><span>✨ Bonus punktowy ×2</span><strong>100 XP</strong><button class="shop-buy-button" id="buy-bonus-button" type="button">Kup za 100 XP</button></div>
+                <div class="shop-row"><span>🐧 Dodatkowe karmienie (po 2 karmieniach)</span><strong>50 XP</strong><button class="shop-buy-button" id="buy-extra-feed-button" type="button">Odblokuje się po 3 godz.</button></div>
+                <p class="feed-penguin-status" id="point-bonus-status" aria-live="polite">Bonus ×2 podwaja XP przez 1 godzinę.</p>
+            </div>
+        </section>
         <section class="hero" id="start" data-app-view="words">
             <div class="hero-content">
                 <p class="eyebrow">CIAO! BENVENUTO!</p>
