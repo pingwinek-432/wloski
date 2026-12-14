@@ -459,6 +459,7 @@ function loadProgress() {
                 streak: Number.isFinite(saved.streak) ? Math.max(0, saved.streak) : 0,
                 fish: Number.isFinite(saved.fish) ? Math.max(0, saved.fish) : 0,
                 fishLessons: Array.isArray(saved.fishLessons) ? saved.fishLessons : [],
+                fedDate: typeof saved.fedDate === "string" ? saved.fedDate : "",
                 lastResult: Number.isFinite(saved.lastResult) ? Math.max(0, Math.min(100, saved.lastResult)) : null,
                 lastStudy: typeof saved.lastStudy === "string" ? saved.lastStudy : ""
             };
@@ -467,7 +468,7 @@ function loadProgress() {
         console.warn("Nie udało się odczytać postępów:", error);
     }
     const oldXp = Number(localStorage.getItem(LEGACY_XP_KEY)) || 0;
-    return { xp: Math.max(0, oldXp), completed: [], reviews: [], streak: 0, fish: 0, fishLessons: [], lastResult: null, lastStudy: "" };
+    return { xp: Math.max(0, oldXp), completed: [], reviews: [], streak: 0, fish: 0, fishLessons: [], fedDate: "", lastResult: null, lastStudy: "" };
 }
 
 let progress = loadProgress();
@@ -488,6 +489,7 @@ let currentPromptText = "";
 let currentItalianWord = "";
 let questionIndex = 0;
 let lessonXp = 0;
+let correctAnswers = 0;
 let answered = false;
 let isWritingMode = false;
 let activeWritingSet = null;
@@ -520,6 +522,25 @@ function getLevel() {
     return Math.floor(progress.xp / 50) + 1;
 }
 
+function getLocalDateKey() {
+    const now = new Date();
+    return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
+}
+function isPenguinFedToday() {
+    return progress.fedDate === getLocalDateKey();
+}
+function getTaskXpReward() {
+    if (isReviewMode) return 2;
+    return isPenguinFedToday() ? 2 : 1;
+}
+function feedPenguin() {
+    if (isPenguinFedToday() || progress.fish < 1) return;
+    progress.fish -= 1;
+    progress.fedDate = getLocalDateKey();
+    saveProgress();
+    updateStats();
+}
+
 function updateStats() {
     const level = getLevel();
     const levelXp = progress.xp % 50;
@@ -541,6 +562,18 @@ function updateStats() {
     byId("mini-fish").textContent = `🐟 ${progress.fish}`;
     byId("mini-peek-xp").textContent = `${progress.xp} XP`;
     byId("mini-peek-fish").textContent = `🐟 ${progress.fish}`;
+    const feedButton = byId("feed-penguin-button");
+    const feedStatus = byId("feed-penguin-status");
+    const fedToday = isPenguinFedToday();
+    if (feedButton) {
+        feedButton.disabled = fedToday || progress.fish < 1;
+        feedButton.textContent = fedToday ? "🐧 Pingwin najedzony!" : "🐟 Nakarm pingwinka (1 ryba)";
+    }
+    if (feedStatus) {
+        feedStatus.textContent = fedToday
+            ? "Pingwin jest nakarmiony. Bonus 2 XP działa dziś!"
+            : (progress.fish > 0 ? "Nakarm go, aby zdobywać 2 XP za poprawne zadanie." : "Nie masz rybek. Bez karmienia zdobywasz 1 XP za poprawne zadanie.");
+    }
     byId("progress-level").textContent = `Poziom ${level}`;
     byId("level-rank").textContent = levelNames[Math.min(level - 1, levelNames.length - 1)];
     byId("progress-xp").textContent = `${levelXp} / 50 XP`;
@@ -729,6 +762,7 @@ function startLesson(lessonId) {
     activeReviewLevel = null;
     questionIndex = 0;
     lessonXp = 0;
+    correctAnswers = 0;
     openLessonScreen(button?.closest(".lesson-card")?.querySelector("h3")?.textContent || "Twoja lekcja", "LEKCJA · ALLENAMENTO");
     quizPanel.hidden = false;
     showQuestion();
@@ -739,7 +773,7 @@ function startWritingLesson(lessonId){
  const button=document.querySelector('[data-writing-lesson="'+lessonId+'"]');
  if(button?.disabled)return;
  activeLesson=lessonId;activeWritingSet=shuffleArray(set.map(x=>({...x})));activeQuestionSet=activeWritingSet;
- isWritingMode=true;isReviewMode=false;activeReviewLevel=null;questionIndex=0;lessonXp=0;
+ isWritingMode=true;isReviewMode=false;activeReviewLevel=null;questionIndex=0;lessonXp=0;correctAnswers=0;
  openLessonScreen(button?.closest(".sentence-lesson-card")?.querySelector("strong")?.textContent||"Lekcja pisania","✍️ SCRITTURA · PISANIE");
  quizPanel.hidden=false;showQuestion();
 }
@@ -755,6 +789,7 @@ function startReview(level) {
     isReviewMode = true;
     questionIndex = 0;
     lessonXp = 0;
+    correctAnswers = 0;
     openLessonScreen(`Powtórka poziomu ${level}`, "GRANDE RIPASSO · POWTÓRKA POZIOMU");
     quizPanel.hidden = false;
     showQuestion();
@@ -931,8 +966,10 @@ function submitDragAnswer() {
     answersBox.querySelectorAll("button").forEach(button => { button.disabled = true; });
 
     if (correct) {
-        lessonXp += 2;
-        feedback.textContent = "Perfetto! Świetnie ułożone słowa. +2 XP 🎉";
+        correctAnswers += 1;
+        const earned = getTaskXpReward();
+        lessonXp += earned;
+        feedback.textContent = `Perfetto! Świetnie ułożone słowa. +${earned} XP 🎉`;
         feedback.className = "quiz-feedback good";
     } else {
         feedback.textContent = `Jeszcze nie! Poprawna kolejność: ${question.word}`;
@@ -961,7 +998,7 @@ function submitWritingAnswer(){
  if(!input.value.trim()){feedback.textContent="Wpisz odpowiedź, zanim ją sprawdzisz.";feedback.className="quiz-feedback bad";return;}
  const clean=value=>value.trim().replace(/[.!?]+$/g,"").replace(/\\s+/g," ").toLocaleLowerCase("it");
  const task=activeWritingSet[questionIndex],correct=clean(input.value)===clean(task.answer);answered=true;input.disabled=true;answersBox.querySelector(".writing-submit").disabled=true;
- if(correct){lessonXp+=2;feedback.textContent="Perfetto! Poprawnie napisane zdanie. +2 XP 🎉";feedback.className="quiz-feedback good";}
+ if(correct){correctAnswers+=1;const earned=getTaskXpReward();lessonXp+=earned;feedback.textContent="Perfetto! Poprawnie napisane zdanie. +"+earned+" XP 🎉";feedback.className="quiz-feedback good";}
  else{feedback.textContent="Poprawna odpowiedź: "+task.answer;feedback.className="quiz-feedback bad";}
  quizScore.textContent="⭐ "+lessonXp+" XP";nextButton.textContent=questionIndex===activeWritingSet.length-1?"Zakończ lekcję":"Następne zdanie";nextButton.disabled=false;nextButton.hidden=false;
 }
@@ -976,8 +1013,10 @@ function chooseAnswer(answer, chosenButton) {
     });
 
     if (answer === currentCorrectAnswer) {
-        lessonXp += 2;
-        feedback.textContent = isReviewMode ? "Świetnie! Poprawna odpowiedź. 🎉" : "Świetnie! Poprawna odpowiedź. +2 XP 🎉";
+        correctAnswers += 1;
+        const earned = getTaskXpReward();
+        lessonXp += earned;
+        feedback.textContent = isReviewMode ? "Świetnie! Poprawna odpowiedź. 🎉" : `Świetnie! Poprawna odpowiedź. +${earned} XP 🎉`;
         feedback.classList.add("good");
     } else {
         chosenButton.classList.add("wrong");
@@ -1012,7 +1051,7 @@ function showDuolingoResultView(data) {
     quizPanel.appendChild(result);
 }
 function finishLesson() {
-    const correctCount = lessonXp / 2;
+    const correctCount = correctAnswers;
     const passed = correctCount >= Math.ceil(activeQuestionSet.length * 0.6);
 
     if (isReviewMode) {
@@ -1120,6 +1159,7 @@ byId("word-search").addEventListener("input", event => {
 
 const miniProgressPanel = byId("mini-progress-panel");
 const miniProgressTrigger = byId("mini-progress-trigger");
+byId("feed-penguin-button")?.addEventListener("click", feedPenguin);
 miniProgressTrigger?.addEventListener("click", () => {
     const isOpen = miniProgressPanel.classList.toggle("is-open");
     miniProgressPanel.classList.toggle("is-dismissed", !isOpen);
