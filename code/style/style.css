@@ -1050,7 +1050,7 @@ body[data-theme="dark-ocean"] .shop-page-card,body[data-theme="fire-dark"] .shop
 .lesson-path .lesson-card:nth-child(odd):hover{transform:translate(-78px,-3px)}
 .lesson-path .lesson-card-top,.lesson-path .lesson-tag,.lesson-path .lesson-card>p:not(.lesson-tag){display:none}
 .lesson-path .lesson-card h3{order:2;margin:7px 0 2px;color:var(--text-main);font-size:.98rem;line-height:1.25}
-.lesson-path .lesson-card-bottom{order:3;display:flex;flex-direction:column;align-items:center;gap:6px;margin:0}
+.lesson-path .lesson-card-bottom{order:1;display:flex;flex-direction:column;align-items:center;gap:6px;margin:0}
 .lesson-path .lesson-card-bottom>span{font-size:.72rem;color:var(--text-muted)}
 .lesson-path .start-lesson{
   order:1;display:grid;place-items:center;width:88px;height:88px;min-width:88px;padding:0;
