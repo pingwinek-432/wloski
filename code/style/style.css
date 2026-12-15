@@ -1032,3 +1032,88 @@ body[data-theme="fire-dark"] .shop-row{background:#49251c;color:#fff0e8}
 .shop-page .shop-row strong{color:var(--text-main)}
 @media(max-width:600px){.shop-wallet{grid-template-columns:1fr}.shop-page{padding-top:22px}}
 body[data-theme="dark-ocean"] .shop-page-card,body[data-theme="fire-dark"] .shop-page-card{background:var(--surface);color:var(--text-main);border-color:var(--line)}
+
+
+/* Pingwinowa ścieżka nauki — okrągłe węzły w stylu aplikacji językowych */
+.level-banner-art{background:linear-gradient(145deg,#d9efff,#a8d7f4)}
+.lesson-path{gap:4px;padding-top:14px;padding-bottom:34px}
+.lesson-path::before{top:26px;bottom:48px;width:10px;background:repeating-linear-gradient(to bottom,var(--line) 0 17px,transparent 17px 29px)}
+.lesson-path .lesson-card{
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;
+  width:min(92%,360px);min-height:0;padding:12px 10px 18px;
+  border:0;border-radius:0;background:transparent;box-shadow:none;text-align:center;
+}
+.lesson-path .lesson-card:nth-child(even){transform:translateX(78px)}
+.lesson-path .lesson-card:nth-child(odd){transform:translateX(-78px)}
+.lesson-path .lesson-card:hover{transform:translateY(-3px);border:0;background:transparent;box-shadow:none}
+.lesson-path .lesson-card:nth-child(even):hover{transform:translate(78px,-3px)}
+.lesson-path .lesson-card:nth-child(odd):hover{transform:translate(-78px,-3px)}
+.lesson-path .lesson-card-top,.lesson-path .lesson-tag,.lesson-path .lesson-card>p:not(.lesson-tag){display:none}
+.lesson-path .lesson-card h3{order:2;margin:7px 0 2px;color:var(--text-main);font-size:.98rem;line-height:1.25}
+.lesson-path .lesson-card-bottom{order:3;display:flex;flex-direction:column;align-items:center;gap:6px;margin:0}
+.lesson-path .lesson-card-bottom>span{font-size:.72rem;color:var(--text-muted)}
+.lesson-path .start-lesson{
+  order:1;display:grid;place-items:center;width:88px;height:88px;min-width:88px;padding:0;
+  border:0;border-radius:50%;background:linear-gradient(180deg,#70c9ee,#2999d0);
+  color:transparent;font-size:0;box-shadow:0 7px 0 #1875a8,0 10px 16px #16364b25;
+  transition:transform .15s ease,filter .15s ease,box-shadow .15s ease;
+}
+.lesson-path .start-lesson::before{content:"🐧";font-size:2.7rem;line-height:1}
+.lesson-path .start-lesson:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 10px 0 #1875a8,0 14px 18px #16364b25}
+.lesson-path .start-lesson:active:not(:disabled){transform:translateY(3px);box-shadow:0 3px 0 #1875a8}
+.lesson-path .start-lesson:disabled{background:linear-gradient(180deg,#c8d0d5,#9caab2);box-shadow:0 6px 0 #788891;opacity:.8;filter:none}
+.lesson-path .start-lesson:disabled::before{content:"🔒";font-size:2rem}
+.lesson-path .lesson-card:has(.lesson-complete:not([hidden])) .start-lesson{background:linear-gradient(180deg,#8bdc91,#48b85b);box-shadow:0 7px 0 #278a3c,0 10px 16px #16364b25}
+.lesson-path .lesson-complete{order:4;margin-top:3px;color:#26964a;font-size:.72rem;font-weight:900}
+.lesson-path .lesson-card:has(.lesson-complete:not([hidden])) .start-lesson::before{content:"🐧"}
+.level-locked .lesson-path{opacity:.88}
+
+/* Dodatkowe moduły zdań: też pingwinkowe kółka zamiast zwykłych kafelków */
+.sentence-lesson-grid{
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;
+  max-width:560px;margin:10px auto 8px;padding:10px 0 22px;
+}
+.sentence-lesson-grid::before{
+  content:"";position:absolute;top:42px;bottom:56px;left:50%;width:9px;
+  border-radius:12px;transform:translateX(-50%);
+  background:repeating-linear-gradient(to bottom,var(--line) 0 16px,transparent 16px 27px);
+}
+.sentence-lesson-card{
+  position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;width:100%;min-height:0;padding:13px 10px;border:0;border-radius:0;
+  background:transparent;text-align:center;
+}
+.sentence-lesson-card:nth-child(even){transform:translateX(72px)}
+.sentence-lesson-card:nth-child(odd){transform:translateX(-72px)}
+.sentence-lesson-number{
+  position:relative;display:grid;place-items:center;flex:0 0 78px;width:78px;height:78px;
+  border:0;border-radius:50%;background:linear-gradient(180deg,#70c9ee,#2999d0);
+  color:transparent;font-size:0;box-shadow:0 7px 0 #1875a8,0 10px 16px #16364b20;
+}
+.sentence-lesson-number::before{content:"🐧";font-size:2.45rem}
+.sentence-lesson-number::after{
+  content:attr(data-lesson-number);position:absolute;right:-3px;bottom:-2px;
+  display:grid;place-items:center;width:25px;height:25px;border:2px solid var(--surface);
+  border-radius:50%;background:var(--surface);color:var(--text-main);font-size:.72rem;font-weight:900;
+}
+.sentence-lesson-copy{display:grid;gap:3px;max-width:230px}
+.sentence-lesson-copy strong{font-size:.92rem;color:var(--text-main)}
+.sentence-lesson-copy small{font-size:.72rem;color:var(--text-muted)}
+.sentence-start{
+  min-width:92px;margin-top:3px;padding:7px 15px;border:0;border-radius:20px;
+  background:var(--accent);color:white;font-weight:850;box-shadow:0 3px 0 color-mix(in srgb,var(--accent) 70%,#000);
+}
+.sentence-start:disabled{background:var(--line);color:var(--text-muted);box-shadow:none;opacity:1}
+.writing-lesson-card .sentence-lesson-number{background:linear-gradient(180deg,#ffd27b,#f0a83b);box-shadow:0 7px 0 #c88725}
+.writing-lesson-card .sentence-lesson-number::before{content:"🐧✏️";font-size:1.9rem}
+.sentence-lesson-card:has(.sentence-start:disabled) .sentence-lesson-number{background:linear-gradient(180deg,#c8d0d5,#9caab2);box-shadow:0 6px 0 #788891}
+.sentence-lesson-card:has(.sentence-start:disabled) .sentence-lesson-number::before{content:"🔒";font-size:1.8rem}
+@media(max-width:520px){
+ .lesson-path .lesson-card:nth-child(even){transform:translateX(48px)}
+ .lesson-path .lesson-card:nth-child(odd){transform:translateX(-48px)}
+ .lesson-path .lesson-card:nth-child(even):hover{transform:translate(48px,-2px)}
+ .lesson-path .lesson-card:nth-child(odd):hover{transform:translate(-48px,-2px)}
+ .lesson-path .start-lesson{width:76px;height:76px;min-width:76px}
+ .sentence-lesson-card:nth-child(even){transform:translateX(48px)}
+ .sentence-lesson-card:nth-child(odd){transform:translateX(-48px)}
+}
