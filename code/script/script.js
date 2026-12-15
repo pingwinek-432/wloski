@@ -762,7 +762,7 @@ function renderSentenceModules(){
    if(writingPositions.has(position)){
     const id=writingModuleIds[moduleId][writingIndex];
     card.classList.add("writing-lesson-card");
-    card.innerHTML='<span class="sentence-lesson-number">'+position+'</span><div class="sentence-lesson-copy"><strong>Lekcja '+position+' · Pisanie</strong><small>5 zdań do samodzielnego wpisania</small><span class="difficulty-tag">TRUDNE</span></div><button type="button" class="button sentence-start" data-writing-lesson="'+id+'">Start</button>';
+    card.innerHTML='<span class="sentence-lesson-number" data-lesson-number="'+position+'">'+position+'</span><div class="sentence-lesson-copy"><strong>Lekcja '+position+' · Pisanie</strong><small>5 zdań do samodzielnego wpisania</small><span class="difficulty-tag">TRUDNE</span></div><button type="button" class="button sentence-start" data-writing-lesson="'+id+'">Start</button>';
     writingIndex++;
    } else {
     const id=sentenceModuleIds[moduleId][regularIndex];
